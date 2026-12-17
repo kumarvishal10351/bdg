@@ -1,0 +1,15 @@
+# Unused template & raw source media
+logo.png
+images/9kicon.png
+images/dhaniicon.png
+images/rajaicon.png
+images/bdggame.jpg
+images/bdgwin.jpg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
