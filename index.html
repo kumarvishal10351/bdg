@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BDG · Official Access Hub</title>
+<link rel="icon" href="images/bdggame.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   THEME  —  Black & Golden
+   ============================================================ */
+:root{
+  --brand:#F7BE45; --brand-deep:#C98212; --brand-bright:#FFE28A;
+  --gold-1:#FFF0B8; --gold-2:#F7BE45; --gold-3:#D88C16;
+  --surface:#1A1713; --surface-2:#252019; --ink:#FFF6E0; --ink-2:#C4B08A;
+  --line:rgba(247,190,69,.18); --on-brand:#FFF6E0;
+  --ok:#27C46E; --ok-bg:rgba(31,168,92,.16); --bad:#F0544C; --bad-bg:rgba(226,59,50,.16);
+  --tg:#29A9EA; --wa:#25D366; --fb:#1877F2; --ig:#E1306C;
+  --shell:#14120F; --shell-2:#0C0A08;
+  --page-bg:#0A0A0C; --page-bg-2:#040406;
+  --card-shadow:0 8px 20px -10px rgba(0,0,0,.75), inset 0 0 0 1px rgba(247,190,69,.16);
+  --page-max:480px; --radius:20px; --radius-sm:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink); min-height:100dvh; -webkit-font-smoothing:antialiased;
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, var(--page-bg) 0%, var(--page-bg-2) 100%);
+  background-attachment:fixed;
+}
+body.lang-hi{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+body.lang-hi h2, body.lang-hi .gobtn,
+body.lang-hi .verify-btn, body.lang-hi .tile-name, body.lang-hi .refresh{
+  font-family:"Noto Sans Devanagari",sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+:focus-visible{outline:3px solid var(--gold-1);outline-offset:2px;border-radius:6px}
+
+.wrap{width:100%;max-width:var(--page-max);margin:0 auto;
+  padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
+
+/* ===== SHELL ===== */
+.shell{
+  background:linear-gradient(180deg, var(--shell) 0%, var(--shell-2) 100%);
+  border-radius:26px;
+  padding:6px 12px 16px;
+  box-shadow:0 24px 60px -18px rgba(0,0,0,.9), 0 0 0 1px rgba(247,190,69,.22), inset 0 1px 0 rgba(255,226,138,.2);
+}
+
+/* ===== TOP BAR ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 12px}
+.brandmark{font-family:"Fredoka",sans-serif;font-weight:700;font-size:30px;letter-spacing:1.2px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.75))}
+.logo-box{display:flex;align-items:center;position:relative}
+
+/* ===== HERO GROUP 2 LOGOS ===== */
+.group{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:290px;margin:4px auto 0}
+.glogo{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;transform:translateY(12px);animation:glogo-in .55s cubic-bezier(.2,.7,.3,1.3) forwards}
+.glogo:nth-child(1){animation-delay:.06s}
+.glogo:nth-child(2){animation-delay:.16s}
+@keyframes glogo-in{to{opacity:1;transform:translateY(0)}}
+.glogo-sq{position:relative;width:100%;aspect-ratio:1/1;border-radius:18px;overflow:hidden;
+  background:#080706;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 10px 22px -10px rgba(0,0,0,.85), inset 0 0 0 1.5px rgba(247,190,69,.35);
+  transition:box-shadow .25s, transform .25s}
+.glogo-sq img{width:100%;height:100%;object-fit:contain;padding:6%;display:block}
+.glogo-sq .fallback{font-family:"Fredoka",sans-serif;font-weight:700;font-size:26px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold-3));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.glogo-sq::before{content:"";position:absolute;top:0;left:-130%;width:55%;height:100%;z-index:2;
+  background:linear-gradient(100deg,transparent,rgba(255,240,184,.55),transparent);transform:skewX(-18deg)}
+.glogo:hover .glogo-sq{transform:translateY(-5px) scale(1.04);
+  box-shadow:0 16px 30px -10px rgba(247,190,69,.45), inset 0 0 0 2px rgba(255,226,138,.75)}
+.glogo:hover .glogo-sq::before{animation:glogo-sheen .7s ease}
+@keyframes glogo-sheen{from{left:-130%}to{left:170%}}
+.glogo-name{font-weight:800;font-size:12px;color:var(--gold-1);text-align:center;letter-spacing:.3px}
+
+/* ===== RIPPLE ===== */
+.ripple{position:relative;overflow:hidden}
+.ripple .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);
+  transform:translate(-50%,-50%) scale(0);animation:rp .55s ease-out;pointer-events:none}
+@keyframes rp{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.langtog{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(247,190,69,.32);
+  border-radius:999px;padding:3px;backdrop-filter:blur(4px)}
+.langtog button{padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;color:var(--ink-2);opacity:.9}
+.langtog button.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#261600;opacity:1}
+
+/* ===== MARQUEE ===== */
+.marquee{display:flex;align-items:center;gap:10px;background:var(--surface);
+  border-radius:14px;padding:10px 12px;overflow:hidden;
+  box-shadow:var(--card-shadow)}
+.marquee .horn{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#2b1800}
+.marquee .horn svg{width:16px;height:16px}
+.marquee-view{flex:1;overflow:hidden}
+.marquee-track{display:inline-flex;white-space:nowrap;animation:marq 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-weight:700;font-size:13px;color:var(--ink);padding:0 26px;position:relative}
+.marquee-track span::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);
+  width:5px;height:5px;border-radius:50%;background:var(--gold-2)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;background:var(--surface);border-radius:24px;
+  padding:24px 22px 22px;text-align:center;margin-top:14px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.85), inset 0 0 0 1px rgba(247,190,69,.2)}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto -20%;height:70%;
+  background:radial-gradient(60% 100% at 50% 0%, rgba(247,190,69,.22), transparent 70%);pointer-events:none}
+.hero-sub{position:relative;margin-top:14px;color:var(--ink-2);font-weight:600;font-size:14px}
+.verified{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:14px;
+  background:var(--ok-bg);border:1px solid rgba(39,196,110,.35);color:var(--ok);
+  font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:999px}
+.verified svg{width:15px;height:15px}
+
+/* ===== TICKET CTA ===== */
+.ticket-cta{position:relative;overflow:hidden;display:flex;align-items:center;gap:13px;margin-top:16px;padding:16px;border-radius:20px;color:#fff;
+  background:linear-gradient(120deg,#9E1F19 0%,#C94A14 55%,#D88C16 100%);
+  box-shadow:0 16px 34px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,240,184,.35),inset 0 0 0 1px rgba(255,200,90,.28);
+  animation:ctaPulse 2.4s ease-in-out infinite;transition:transform .15s}
+.ticket-cta:active{transform:scale(.985)}
+@keyframes ctaPulse{0%,100%{box-shadow:0 16px 34px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,240,184,.35)}50%{box-shadow:0 18px 42px -10px rgba(247,190,69,.38),inset 0 1px 0 rgba(255,240,184,.35)}}
+.ticket-cta::before{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:ctaShine 3.2s ease 1s infinite}
+@keyframes ctaShine{to{left:140%}}
+.tc-ic{position:relative;flex:0 0 auto;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#9E1F19;background:linear-gradient(180deg,#FFF0B8,#F7BE45);box-shadow:0 8px 16px -6px rgba(0,0,0,.45)}
+.tc-ic svg{width:28px;height:28px}
+.tc-body{position:relative;flex:1;min-width:0}
+.tc-title{font-family:"Fredoka",sans-serif;font-weight:700;font-size:16.5px;line-height:1.15;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tc-badge{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:9.5px;letter-spacing:.5px;background:#fff;color:#B8251E;padding:2px 7px;border-radius:999px;animation:ctaBlink 1.3s infinite}
+@keyframes ctaBlink{50%{opacity:.4}}
+.tc-sub{margin-top:4px;font-weight:600;font-size:12px;color:rgba(255,255,255,.94);line-height:1.35}
+.tc-go{position:relative;flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff}
+.tc-go svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.ticket-cta{animation:none}.ticket-cta::before{display:none}.tc-badge{animation:none}}
+
+/* ===== SECTION ===== */
+.sect{margin-top:16px}
+.wg-box{position:relative;border-radius:var(--radius-sm);overflow:hidden;background:#12100d;min-height:220px;box-shadow:0 16px 34px -18px rgba(0,0,0,.85),inset 0 0 0 1px rgba(247,190,69,.2);animation:wg-in .35s ease}
+@keyframes wg-in{from{transform:translateY(-10px);opacity:.5}}
+.wg-box iframe{display:block;width:100%;height:640px;border:0;background:transparent}
+.wg-load{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;color:#f0cf93;font-weight:700;font-size:13px}
+.wg-spin{width:30px;height:30px;border-radius:50%;border:3px solid rgba(255,255,255,.22);border-top-color:#F7BE45;animation:wg-rot .8s linear infinite}
+@keyframes wg-rot{to{transform:rotate(360deg)}}
+.tile.on{box-shadow:0 0 0 2px var(--gold-2),0 10px 22px -10px rgba(0,0,0,.8)}
+.sect-head{display:flex;align-items:center;gap:9px;margin:0 4px 12px;color:var(--on-brand)}
+.sect-head .dot{width:9px;height:9px;border-radius:50%;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-3));box-shadow:0 0 0 4px rgba(247,190,69,.18)}
+.sect-head h2{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;letter-spacing:.3px;flex:1;color:var(--gold-1)}
+.refresh{display:inline-flex;align-items:center;gap:6px;color:var(--gold-1);font-weight:700;font-size:12.5px;
+  background:rgba(247,190,69,.12);border:1px solid rgba(247,190,69,.32);padding:6px 12px;border-radius:999px}
+.refresh svg{width:14px;height:14px;transition:transform .5s}
+.refresh.spin svg{transform:rotate(360deg)}
+
+/* ===== DOMAIN VERIFY ===== */
+.verify{background:var(--surface);border-radius:var(--radius);padding:16px;
+  box-shadow:var(--card-shadow)}
+.verify-desc{color:var(--ink-2);font-size:13px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.verify-row{display:flex;gap:8px}
+.verify-input{flex:1;min-width:0;background:#110F0C;border:1.5px solid rgba(247,190,69,.25);
+  border-radius:12px;padding:12px 14px;font-weight:600;font-size:14px;color:var(--ink)}
+.verify-input::placeholder{color:#78674b}
+.verify-input:focus{border-color:var(--gold-2);outline:none;background:#0C0A08}
+.verify-btn{flex:0 0 auto;font-family:"Fredoka",sans-serif;font-weight:700;font-size:15px;color:#261600;
+  padding:0 20px;border-radius:12px;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  box-shadow:0 8px 18px -6px rgba(247,190,69,.45)}
+.verify-result{margin-top:12px;border-radius:12px;padding:12px 14px;font-weight:700;font-size:13.5px;
+  display:none;align-items:center;gap:9px;line-height:1.4}
+.verify-result.show{display:flex}
+.verify-result.ok{background:var(--ok-bg);color:var(--ok)}
+.verify-result.bad{background:var(--bad-bg);color:var(--bad)}
+.verify-result.warn{background:var(--surface-2);color:var(--ink-2)}
+.verify-result b{font-weight:800;word-break:break-all}
+
+/* ===== VERIFY MODAL ===== */
+.vm-overlay{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;
+  background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vm-overlay.show{display:flex;animation:vmFade .22s ease}
+@keyframes vmFade{from{opacity:0}to{opacity:1}}
+.vm-card{position:relative;width:100%;max-width:344px;background:var(--surface);border-radius:26px;overflow:hidden;
+  box-shadow:0 28px 64px -16px rgba(0,0,0,.85), 0 0 0 1px rgba(247,190,69,.25);text-align:center;animation:vmPop .34s cubic-bezier(.34,1.56,.64,1)}
+@keyframes vmPop{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.vm-head{position:relative;height:138px;border-radius:0 0 26px 26px;overflow:hidden}
+.vm-card.ok .vm-head{background:linear-gradient(160deg,#2fcf79,#15a159)}
+.vm-card.bad .vm-head{background:linear-gradient(160deg,#f1554c,#d62f27)}
+.vm-head::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 2px,transparent 2px 13px),
+    radial-gradient(2px 2px at 18% 32%,rgba(255,255,255,.9),transparent),
+    radial-gradient(2px 2px at 72% 22%,rgba(255,255,255,.8),transparent),
+    radial-gradient(1.5px 1.5px at 44% 60%,rgba(255,255,255,.75),transparent),
+    radial-gradient(2px 2px at 86% 55%,rgba(255,255,255,.7),transparent),
+    radial-gradient(1.5px 1.5px at 30% 78%,rgba(255,255,255,.7),transparent)}
+.vm-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;
+  background:#1A1713;display:flex;align-items:center;justify-content:center;z-index:2;
+  box-shadow:0 10px 24px -6px rgba(0,0,0,.45)}
+.vm-ring::before,.vm-ring::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.55)}
+.vm-ring::before{inset:-10px}
+.vm-ring::after{inset:-20px;border-color:rgba(255,255,255,.3)}
+.vm-ring svg{width:46px;height:46px;stroke-width:3.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.vm-card.ok .vm-ring svg{stroke:var(--ok)}
+.vm-card.bad .vm-ring svg{stroke:var(--bad)}
+.vm-body{padding:18px 22px 22px}
+.vm-title{font-family:"Fredoka",sans-serif;font-weight:700;font-size:22px;margin-bottom:10px}
+.vm-card.ok .vm-title{color:var(--ok)}
+.vm-card.bad .vm-title{color:var(--bad)}
+.vm-domain{display:inline-flex;align-items:center;gap:7px;max-width:100%;font-weight:800;font-size:14.5px;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:8px 15px;margin-bottom:12px;word-break:break-all}
+.vm-domain svg{width:15px;height:15px;flex:0 0 auto;opacity:.7}
+.vm-msg{color:var(--ink-2);font-size:13.5px;font-weight:600;line-height:1.55;margin-bottom:16px}
+.vm-list{text-align:left;border-radius:14px;padding:12px 14px;margin-bottom:18px;display:flex;flex-direction:column;gap:9px}
+.vm-card.ok .vm-list{background:var(--ok-bg)}
+.vm-card.bad .vm-list{background:var(--bad-bg)}
+.vm-li{display:flex;align-items:flex-start;gap:9px;font-weight:700;font-size:12.8px;line-height:1.4}
+.vm-card.ok .vm-li{color:#69e89f}
+.vm-card.bad .vm-li{color:#ff8a84}
+.vm-li svg{width:16px;height:16px;flex:0 0 auto;margin-top:1px}
+.vm-btns{display:flex;flex-direction:column;gap:10px}
+.vm-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;font-family:"Fredoka",sans-serif;font-weight:600;
+  font-size:15.5px;border-radius:14px;padding:14px;transition:transform .14s;cursor:pointer}
+.vm-btn:active{transform:scale(.97)}
+.vm-btn svg{width:17px;height:17px}
+.vm-btn.primary{color:#fff;box-shadow:0 12px 24px -8px rgba(0,0,0,.45)}
+.vm-card.ok .vm-btn.primary{background:linear-gradient(180deg,#25c56e,#12924f)}
+.vm-card.bad .vm-btn.primary{background:linear-gradient(180deg,#ef4b42,#cc2a22)}
+.vm-btn.ghost{font-weight:700}
+.vm-card.ok .vm-btn.ghost{background:var(--ok-bg);color:var(--ok)}
+.vm-card.bad .vm-btn.ghost{background:var(--bad-bg);color:var(--bad)}
+.vm-close{position:absolute;top:12px;right:12px;z-index:3;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.35);color:#fff;font-size:16px;line-height:1;backdrop-filter:blur(3px)}
+.vm-close:hover{background:rgba(0,0,0,.55)}
+
+/* ===== OFFICIAL LINKS ===== */
+.lines{background:var(--surface);border-radius:var(--radius);padding:8px;
+  box-shadow:var(--card-shadow)}
+.line{display:flex;align-items:center;gap:12px;padding:12px}
+.line + .line{border-top:1px solid var(--line)}
+.line-rank{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  font-family:"Fredoka",sans-serif;font-weight:700;font-size:14px;color:#261600;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2))}
+.line-body{min-width:0;flex:1}
+.line-name{font-weight:800;font-size:14.5px;word-break:break-all;color:var(--ink)}
+.line-sub{display:flex;align-items:center;gap:6px;margin-top:2px;color:var(--ink-2);font-size:11.5px;font-weight:700}
+.line-sub i{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(39,196,110,.18)}
+.line-msg{padding:22px 14px;text-align:center;color:var(--ink-2);font-weight:700;font-size:13px}
+.line-retry{margin-left:8px;font-weight:800;font-size:12.5px;color:#261600;border:0;border-radius:10px;
+  padding:7px 14px;cursor:pointer;background:linear-gradient(180deg,var(--gold-1),var(--gold-2))}
+.line-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.icobtn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);transition:.15s}
+.icobtn:hover{background:#322a1f;color:var(--gold-1)}
+.icobtn svg{width:16px;height:16px}
+.gobtn{display:inline-flex;align-items:center;gap:5px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:13.5px;color:#261600;
+  padding:9px 14px;border-radius:11px;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  box-shadow:0 6px 14px -6px rgba(247,190,69,.5)}
+.gobtn svg{width:14px;height:14px}
+
+/* ===== GUIDES ===== */
+.guides{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{background:var(--surface);border-radius:var(--radius-sm);padding:16px 14px;display:flex;align-items:center;gap:12px;
+  box-shadow:var(--card-shadow);transition:transform .14s}
+.tile:hover{transform:translateY(-3px)}
+.tile-ic{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#302514,#22190C);border:1px solid rgba(247,190,69,.25)}
+.tile-ic svg{width:24px;height:24px;color:var(--gold-2)}
+.tile-name{font-weight:800;font-size:13px;line-height:1.25;color:var(--ink)}
+
+/* ===== VIDEO ===== */
+.video-box{position:relative;border-radius:var(--radius);overflow:hidden;background:#0a0806;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.85), inset 0 0 0 1px rgba(247,190,69,.22)}
+.video-box video{display:block;width:100%;height:auto}
+.video-sound{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;color:#261600;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-3));
+  box-shadow:0 6px 16px -4px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .15s}
+.video-sound:active{transform:scale(.92)}
+.video-sound svg{width:20px;height:20px}
+
+/* ===== CHANNELS ===== */
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.chan{background:var(--surface);border-radius:var(--radius-sm);padding:14px 6px 11px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:7px;box-shadow:var(--card-shadow);transition:transform .14s}
+.chan:hover{transform:translateY(-3px)}
+.chan-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.chan-ic svg{width:24px;height:24px}
+.chan-name{font-weight:700;font-size:11px;color:var(--ink-2)}
+
+/* ===== FAQ ===== */
+.faq{background:var(--surface);border-radius:var(--radius);padding:16px;box-shadow:var(--card-shadow)}
+.faq-intro{color:var(--ink-2);font-size:13.5px;font-weight:600;line-height:1.6}
+.faq-list{margin-top:4px}
+.faq-item{border-top:1px solid var(--line)}
+.faq-q{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:13px 2px;font-weight:800;font-size:13.5px;color:var(--ink)}
+.faq-q .qmark{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+  font-family:"Fredoka",sans-serif;font-weight:700;font-size:12px;color:#261600;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2))}
+.faq-q .chev{margin-left:auto;flex:0 0 auto;color:var(--gold-2);transition:transform .25s}
+.faq-q .chev svg{width:16px;height:16px;display:block}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-item.open .faq-a{max-height:340px}
+.faq-a-inner{padding:0 2px 14px 34px;color:var(--ink-2);font-size:12.8px;font-weight:600;line-height:1.6}
+
+/* ===== FOOTER ===== */
+.note{margin-top:22px;background:rgba(247,190,69,.08);border:1px solid rgba(247,190,69,.24);
+  border-radius:var(--radius-sm);padding:14px 16px;color:var(--ink-2);font-size:12.5px;font-weight:600;
+  line-height:1.55;display:flex;gap:10px;align-items:flex-start;backdrop-filter:blur(3px)}
+.note svg{width:18px;height:18px;flex:0 0 auto;margin-top:1px;color:var(--gold-2)}
+.foot{margin-top:14px;text-align:center;color:rgba(255,246,224,.65);font-size:11.5px;font-weight:600;line-height:1.7}
+.foot .age{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;
+  border:1.5px solid rgba(247,190,69,.55);color:var(--gold-1);font-size:9px;font-weight:900;vertical-align:middle;margin-right:6px}
+
+/* ===== FLOATING STACK ===== */
+.float-stack{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:40;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  animation:floaty 3s ease-in-out infinite}
+.float-btn{display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-3));color:#261600;
+  padding:12px 9px;border-radius:16px;box-shadow:0 12px 26px -8px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .15s}
+.float-btn:active{transform:scale(.94)}
+.float-btn svg{width:26px;height:26px}
+.float-btn span{font-weight:800;font-size:10px;writing-mode:vertical-rl;letter-spacing:1px}
+@keyframes floaty{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 6px))}}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:#261f14;border:1px solid rgba(247,190,69,.4);color:var(--gold-1);font-weight:700;font-size:13px;padding:11px 18px;border-radius:999px;
+  box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .glogo{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="logo-box">
+      <span class="brandmark" id="brandmark">BDG</span>
+    </div>
+    <div class="langtog" id="langtog">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="hi">हिं</button>
+    </div>
+  </header>
+
+  <!-- 1. MARQUEE -->
+  <div class="marquee">
+    <span class="horn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15 9a3 3 0 0 1 0 6M17.5 7a6 6 0 0 1 0 10"></path></svg></span>
+    <div class="marquee-view"><div class="marquee-track" id="marquee"></div></div>
+  </div>
+
+  <!-- CHRISTMAS GREETING BANNER -->
+  <button class="xmas-banner" id="xmasBanner" type="button">
+    <span class="xb-tree">🎄</span>
+    <span class="xb-text">
+      <span class="xb-title" data-i18n="xmas_hi_title">Merry Christmas!</span>
+      <span class="xb-sub" data-i18n="xmas_hi_sub">Happy holidays from BDG 🎁</span>
+    </span>
+    <span class="xb-gift">🎁</span>
+  </button>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="group" id="groupLogos"></div>
+    <div class="hero-sub" data-i18n="brand_sub">Timeless trust and a premium gaming experience</div>
+    <span class="verified">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2l2.4 1.8 3-.3 1 2.8 2.6 1.6-.9 2.9.9 2.9-2.6 1.6-1 2.8-3-.3L12 22l-2.4-1.9-3 .3-1-2.8L3 16.1l.9-2.9L3 10.3l2.6-1.6 1-2.8 3 .3z"></path><path d="M8.5 12.2l2.3 2.3 4.7-4.7"></path></svg>
+      <span data-i18n="verified_badge">Trusted by millions</span>
+    </span>
+  </section>
+
+  <!-- 2. CHECK A DOMAIN -->
+  <section class="sect">
+    <div class="sect-head"><span class="dot"></span><h2 data-i18n="verify_title">Check a Domain</h2></div>
+    <div class="verify">
+      <p class="verify-desc" data-i18n="verify_desc">Paste any link you received and we'll tell you instantly if it's an official BDG domain.</p>
+      <div class="verify-row">
+        <input class="verify-input" id="verifyInput" type="text" autocomplete="off" spellcheck="false" inputmode="url" placeholder="e.g. bdg3.cc">
+        <button class="verify-btn ripple" id="verifyBtn" data-i18n="verify_btn">Verify</button>
+      </div>
+      <div class="verify-result" id="verifyResult"></div>
+    </div>
+  </section>
+
+  <!-- 3. OFFICIAL LINKS -->
+  <section class="sect" id="linksSec" style="scroll-margin-top:16px">
+    <div class="sect-head"><span class="dot"></span><h2 data-i18n="links_title">Official Links</h2>
+      <button class="refresh" id="refreshBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg><span data-i18n="refresh">Refresh</span></button>
+    </div>
+    <div class="lines" id="lines"></div>
+  </section>
+
+  <!-- 4. GETTING STARTED -->
+  <section class="sect">
+    <div class="sect-head"><span class="dot"></span><h2 data-i18n="guide_title">Getting Started</h2></div>
+    <a class="ticket-cta ripple" href="https://9kclub.pages.dev/guide-ticket.html">
+      <span class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2 2 0 0 0 0 3.6V15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2 2 0 0 0 0-3.6z"></path><path d="M14 5v14"></path></svg></span>
+      <span class="tc-body">
+        <span class="tc-title"><span data-i18n="ticket_cta_title">Deposit / Withdrawal not received?</span><span class="tc-badge" data-i18n="ticket_cta_badge">TICKET</span></span>
+        <span class="tc-sub" data-i18n="ticket_cta_sub">Submit a ticket — most are solved in 3–10 min. Tap to start.</span>
+      </span>
+      <span class="tc-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></span>
+    </a>
+    <div class="guides" id="guides" style="margin-top:12px"></div>
+  </section>
+
+  <!-- WINGO TREND INLINE EMBED -->
+  <section class="sect" id="wgSect" hidden="">
+    <div class="sect-head"><span class="dot"></span><h2 data-i18n="guide_wingo">WinGo Trend</h2>
+      <button class="refresh" id="wgClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg><span data-i18n="wg_close">Close</span></button>
+    </div>
+    <div class="wg-box" id="wgBox"></div>
+  </section>
+
+  <!-- 5. PROMO VIDEO -->
+  <section class="sect">
+    <div class="video-box">
+      <video id="homeVideo" src="videos/website.mp4" muted="" autoplay="" loop="" playsinline="" preload="metadata"></video>
+      <button class="video-sound" id="soundBtn" aria-label="Sound">
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"></path><path d="M22 9l-6 6M16 9l6 6"></path></svg>
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5L6 9H2v6h4l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"></path></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 6. ABOUT US / FAQ -->
+  <section class="sect">
+    <div class="sect-head"><span class="dot"></span><h2 id="faqTitle" data-i18n="faq_title">About Us</h2></div>
+    <div class="faq">
+      <p class="faq-intro" data-i18n="intro"></p>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- 7. OFFICIAL CHANNELS -->
+  <section class="sect">
+    <div class="sect-head"><span class="dot"></span><h2 data-i18n="channels_title">Official Channels</h2></div>
+    <div class="channels" id="channels"></div>
+  </section>
+
+  <!-- FOOTER NOTE -->
+  <div class="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+    <span data-i18n="note">Bookmark this page. Always verify a domain before logging in — this page only lists official links.</span>
+  </div>
+
+  </div><!-- /.shell -->
+
+  <div class="foot"><span class="age">18+</span><span data-i18n="responsible">Play responsibly.</span><br>© <span id="year">2026</span> BDG · Official.</div>
+</div>
+
+<!-- FLOATING ACTION STACK -->
+<div class="float-stack">
+  <a class="float-btn" id="supportFloat" href="https://cs.9kclub.com" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"></path><rect x="2.5" y="13" width="4" height="6" rx="1.6"></rect><rect x="17.5" y="13" width="4" height="6" rx="1.6"></rect><path d="M20 19a5 5 0 0 1-5 4h-2"></path></svg>
+    <span data-i18n="support_float">Support</span>
+  </a>
+  <a class="float-btn" href="https://9kclub.pages.dev/guide-app.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M8 11l4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+    <span data-i18n="app_float">App</span>
+  </a>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- DOMAIN VERIFICATION MODAL -->
+<div class="vm-overlay" id="vmOverlay">
+  <div class="vm-card" id="vmCard">
+    <button class="vm-close" id="vmClose" aria-label="Close">✕</button>
+    <div class="vm-head"><div class="vm-ring"><svg id="vmIcon" viewBox="0 0 24 24"></svg></div></div>
+    <div class="vm-body">
+      <div class="vm-title" id="vmTitle"></div>
+      <div class="vm-domain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span id="vmDomain"></span></div>
+      <div class="vm-msg" id="vmMsg"></div>
+      <div class="vm-list" id="vmList"></div>
+      <div class="vm-btns">
+        <a class="vm-btn primary" id="vmBtnPrimary" href="#"></a>
+        <a class="vm-btn ghost" id="vmBtnGhost" href="#"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const BRAND = "BDG";
+
+const GROUP = [
+  { name:"BDG Game", short:"BDG", img:"images/bdggame.png", url:"https://bdg3.cc//#/register?invitationCode=8143320885067" },
+  { name:"BDG WIN",  short:"WIN", img:"images/bdgwin.png",  url:"https://bdgwin89.com/#/register?invitationCode=7516816233314" },
+];
+
+const API_BASE = "";
+const HAS_API = API_BASE !== "" || (!/^(localhost|127\.0\.0\.1|)$/.test(location.hostname) && location.protocol !== "file:");
+
+const DEFAULT_DOMAINS = [
+  { domain:"bdg3.cc",      url:"https://bdg3.cc//#/register?invitationCode=8143320885067" },
+  { domain:"bdgwin89.com", url:"https://bdgwin89.com/#/register?invitationCode=7516816233314" },
+];
+
+const OFFICIAL_DOMAIN_SET = new Set([
+  "bdg3.cc", "bdgwin89.com", "bdggame.com", "bdgwin.com"
+]);
+
+const DEFAULT_CONTENT = {
+  news: [
+    {
+      en: "🏆 Welcome to BDG — voted by Indian players as the Best Gaming Experience & Most Trusted Platform of 2026!",
+      hi: "🏆 BDG में आपका स्वागत है — भारतीय खिलाड़ियों द्वारा 2026 का सर्वश्रेष्ठ गेमिंग अनुभव और सबसे भरोसेमंद प्लेटफ़ॉर्म चुना गया!"
+    },
+    {
+      en: "📱 For the best gaming experience, we recommend downloading the official BDG App.",
+      hi: "📱 बेहतरीन गेमिंग अनुभव के लिए, हम आधिकारिक BDG ऐप डाउनलोड करने की सलाह देते हैं।"
+    },
+    {
+      en: "🔐 Using BDG on the web? Always verify the domain through our official checker before visiting to ensure you are accessing the official website.",
+      hi: "🔐 वेब पर BDG का उपयोग कर रहे हैं? आधिकारिक वेबसाइट सुनिश्चित करने के लिए विज़िट करने से पहले हमेशा हमारे आधिकारिक चेकर से डोमेन सत्यापित करें।"
+    }
+  ],
+  faq: {
+    title: { en: "About Us", hi: "हमारे बारे में" },
+    intro: {
+      en: "BDG is a premier Indian online gaming platform. We put player experience and interests first, delivering smoother gameplay and competitive rewards through continuously evolving technology, while prioritizing player privacy, fund security, and Responsible Gaming.",
+      hi: "BDG एक प्रमुख भारतीय ऑनलाइन गेमिंग प्लेटफ़ॉर्म है। हम खिलाड़ी के अनुभव और हितों को सबसे पहले रखते हैं, और खिलाड़ी की गोपनीयता, धन की सुरक्षा और ज़िम्मेदार गेमिंग को प्राथमिकता देते हैं।"
+    },
+    items: [
+      {
+        q: { en: "🎯 Why choose us?", hi: "🎯 हमें क्यों चुनें?" },
+        a: {
+          en: "Backed by a strong and trusted reputation, we have operated continuously since 2019. We provide military-grade protection for customer funds and private information, while our industry-leading win-win partnership program has helped create countless success stories.",
+          hi: "एक मजबूत और भरोसेमंद प्रतिष्ठा के साथ, हम 2019 से लगातार काम कर रहे हैं। हम ग्राहकों के धन और निजी जानकारी के लिए मिलिट्री-ग्रेड सुरक्षा प्रदान करते हैं।"
+        }
+      },
+      {
+        q: { en: "🔐 Bank-Level Data Protection", hi: "🔐 बैंक-स्तरीय डेटा सुरक्षा" },
+        a: {
+          en: "Your privacy and fund security are our top priorities. We use military-grade encryption and international security standards to protect your personal and financial information, backed by 24/7 security monitoring.",
+          hi: "आपकी गोपनीयता और धन की सुरक्षा हमारी सर्वोच्च प्राथमिकता है। हम 24/7 सुरक्षा निगरानी के साथ मिलिट्री-ग्रेड एन्क्रिप्शन और अंतरराष्ट्रीय सुरक्षा मानकों का उपयोग करते हैं।"
+        }
+      },
+      {
+        q: { en: "🛡️ Security & Reliability You Can Trust", hi: "🛡️ भरोसेमंद सुरक्षा और विश्वसनीयता" },
+        a: {
+          en: "With advanced security infrastructure and a proven track record, BDG guarantees a gaming experience that is both enjoyable and completely secure. Our platform serves millions of satisfied users across Asia with a 99.9% uptime guarantee.",
+          hi: "उन्नत सुरक्षा बुनियादी ढांचे और सिद्ध ट्रैक रिकॉर्ड के साथ, BDG 99.9% अपटाइम गारंटी के साथ पूरी तरह सुरक्षित गेमिंग अनुभव की गारंटी देता है।"
+        }
+      },
+      {
+        q: { en: "💰 Leading Commission Rates Up to 2%", hi: "💰 2% तक अग्रणी कमीशन दरें" },
+        a: {
+          en: "Join thousands of successful partners who have made BDG their platform of choice. Enjoy exclusive benefits, expert support, and the highest commission rates in the industry.",
+          hi: "हजारों सफल भागीदारों से जुड़ें जिन्होंने BDG को अपना पसंदीदा प्लेटफ़ॉर्म बनाया है। उद्योग में उच्चतम कमीशन दरों और विशेषज्ञ सहायता का आनंद लें।"
+        }
+      },
+      {
+        q: { en: "🌟 Award-Winning Customer Support", hi: "🌟 पुरस्कार विजेता ग्राहक सहायता" },
+        a: {
+          en: "Our multilingual support team is available 24/7. With an average response time of under 30 seconds and a 98% satisfaction rate, we guarantee your questions are answered quickly and professionally.",
+          hi: "हमारी बहुभाषी सहायता टीम 24/7 उपलब्ध है। 30 सेकंड से कम के औसत प्रतिक्रिया समय और 98% संतुष्टि दर के साथ, हम त्वरित और पेशेवर उत्तर की गारंटी देते हैं।"
+        }
+      }
+    ]
+  },
+  social: {
+    facebook: "https://facebook.com/",
+    instagram: "https://instagram.com/",
+    whatsapp: "https://wa.me/",
+    telegram: "https://t.me/"
+  },
+  support: "https://t.me/"
+};
+
+const GUIDES = [
+  { icon:"wingo",  key:"guide_wingo",  url:"https://9kclub.pages.dev/wingo.html", embed:true },
+  { icon:"player", key:"guide_player", url:"https://9kclub.pages.dev/guide-player.html" },
+  { icon:"agent",  key:"guide_agent",  url:"https://9kclub.pages.dev/guide-agent.html" },
+  { icon:"app",    key:"guide_app",    url:"https://9kclub.pages.dev/guide-app.html" },
+  { icon:"bonus",  key:"guide_bonus",  url:"https://9kclub.pages.dev/guide-bonus.html" },
+  { icon:"vip",    key:"guide_vip",    url:"https://9kclub.pages.dev/guide-vip.html" },
+];
+
+const CHANNELS = [
+  { icon:"facebook",  name:"Facebook",  url:"https://facebook.com/",  color:"var(--fb)" },
+  { icon:"instagram", name:"Instagram", url:"https://instagram.com/", color:"linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7)" },
+  { icon:"whatsapp",  name:"WhatsApp",  url:"https://wa.me/",         color:"var(--wa)" },
+  { icon:"telegram",  name:"Telegram",  url:"https://t.me/",          color:"var(--tg)" },
+];
+
+const SUPPORT_URL = "https://t.me/";
+
+/* ============================================================
+   I18N
+   ============================================================ */
+const I18N = {
+  en:{
+    brand_sub:"Timeless trust and a premium gaming experience",
+    verified_badge:"Trusted by millions",
+    enter_site:"Enter Site",
+    verify_title:"Check a Domain",
+    ticket_cta_title:"Deposit / Withdrawal not received?",
+    ticket_cta_badge:"TICKET",
+    ticket_cta_sub:"Submit a ticket — most are solved in 3–10 min. Tap to start.",
+    xmas_hi_title:"Merry Christmas!",
+    xmas_hi_sub:"Happy holidays from BDG 🎁",
+    verify_desc:"Paste any link you received and we'll tell you instantly if it's an official BDG domain.",
+    verify_placeholder:"e.g. bdg3.cc",
+    verify_btn:"Verify",
+    verify_ok:"This domain is verified by BDG. It's safe to log in, deposit and withdraw here.",
+    verify_bad:"This domain is NOT on our official list. It may be a fake or phishing site.",
+    verify_ok_title:"Official Domain",
+    verify_bad_title:"Not an Official Domain",
+    verify_ok_p1:"Officially verified & secure",
+    verify_ok_p2:"Your account and funds are protected",
+    verify_bad_p1:"Do not log in or enter your password",
+    verify_bad_p2:"Do not deposit or share OTP codes",
+    verify_bad_p3:"Only use the official links on this page",
+    verify_visit:"Visit Site",
+    verify_copy:"Copy Link",
+    verify_links:"View Official Links",
+    verify_support:"Contact Support",
+    verify_empty:"Please enter a domain to check.",
+    links_title:"Official Links",
+    refresh:"Refresh",
+    online:"Online",
+    lines_loading:"Loading official links…",
+    lines_error:"Couldn't load links. ",
+    verify_checking:"Checking…",
+    verify_errmsg:"Couldn't verify right now, please try again.",
+    guide_title:"Getting Started",
+    guide_player:"Help Center",
+    guide_wingo:"WinGo Trend",
+    wg_close:"Close", wg_loading:"Loading live trend…",
+    guide_agent:"Agent Guide",
+    guide_app:"App Download",
+    guide_bonus:"Mystery Bonus Guide",
+    guide_vip:"VIP Club",
+    guide_events:"Daily Events",
+    channels_title:"Official Channels",
+    support_float:"Support",
+    app_float:"App",
+    faq_title:"About Us & FAQ",
+    intro:"BDG is one of India's most trusted online gaming platforms — slots, live casino and instant games, with fast deposits and instant withdrawals. This page is our official access hub: always verify your link here before you log in.",
+    faq:[
+      { q:"How do I register?", a:"Tap any official link above to open the register page — your invite code is already attached. Fill in your details and your account is ready in under a minute." },
+      { q:"How do I know a link is real?", a:"Use the \u201cCheck a Domain\u201d tool above. If it shows verified, the link is official and safe. If it doesn't, do not log in or deposit there." },
+      { q:"The site won't open — what should I do?", a:"A line may be temporarily blocked. Tap Refresh and switch to a backup line above, or reach us through live support." },
+      { q:"How fast are deposits and withdrawals?", a:"Deposits are instant. Most withdrawals are processed within minutes, around the clock." },
+      { q:"How do I contact support?", a:"Tap the support button on the right edge of the screen, or use any official channel below. We're here 24/7." },
+    ],
+    note:"Bookmark this page. Always verify a domain before logging in — this page only lists official links.",
+    responsible:"Play responsibly.",
+    toast_copied:"Copied",
+    news:[
+      "Welcome to BDG — India's most trusted gaming platform 🎉",
+      "Only use officially verified domains. Check any link above before you log in.",
+      "Daily recharge bonus up to 25% — claim it in your account now!",
+      "24/7 live support — tap the support button anytime for help.",
+    ],
+  },
+  hi:{
+    brand_sub:"अटूट भरोसा और बेहतरीन गेमिंग अनुभव",
+    verified_badge:"लाखों का भरोसा",
+    enter_site:"साइट में प्रवेश करें",
+    verify_title:"डोमेन जांचें",
+    ticket_cta_title:"डिपॉजिट / निकासी नहीं आई?",
+    ticket_cta_badge:"टिकट",
+    ticket_cta_sub:"टिकट सबमिट करें — ज़्यादातर 3–10 मिनट में हल। शुरू करने के लिए टैप करें।",
+    xmas_hi_title:"मेरी क्रिसमस!",
+    xmas_hi_sub:"BDG की ओर से हैप्पी हॉलिडेज़ 🎁",
+    verify_desc:"आपको मिला कोई भी लिंक यहां डालें — हम तुरंत बताएंगे कि यह आधिकारिक BDG डोमेन है या नहीं।",
+    verify_placeholder:"उदा. bdg3.cc",
+    verify_btn:"सत्यापित करें",
+    verify_ok:"यह डोमेन BDG द्वारा सत्यापित है। यहां लॉगिन, जमा और निकासी सुरक्षित है।",
+    verify_bad:"यह डोमेन हमारी आधिकारिक सूची में नहीं है। यह नकली या फ़िशिंग साइट हो सकती है।",
+    verify_ok_title:"आधिकारिक डोमेन",
+    verify_bad_title:"आधिकारिक डोमेन नहीं",
+    verify_ok_p1:"आधिकारिक रूप से सत्यापित और सुरक्षित",
+    verify_ok_p2:"आपका खाता और धनराशि सुरक्षित है",
+    verify_bad_p1:"लॉगिन न करें, पासवर्ड न डालें",
+    verify_bad_p2:"जमा न करें, OTP किसी से साझा न करें",
+    verify_bad_p3:"केवल इस पेज के आधिकारिक लिंक का उपयोग करें",
+    verify_visit:"साइट पर जाएं",
+    verify_copy:"लिंक कॉपी करें",
+    verify_links:"आधिकारिक लिंक देखें",
+    verify_support:"सहायता से संपर्क करें",
+    verify_empty:"कृपया जांचने के लिए एक डोमेन दर्ज करें।",
+    links_title:"आधिकारिक लिंक",
+    refresh:"रीफ्रेश",
+    online:"ऑनलाइन",
+    lines_loading:"आधिकारिक लिंक लोड हो रहे हैं…",
+    lines_error:"लिंक लोड नहीं हो सके। ",
+    verify_checking:"जांच हो रही है…",
+    verify_errmsg:"अभी सत्यापित नहीं हो सका, कृपया फिर से प्रयास करें।",
+    guide_title:"शुरुआत करें",
+    guide_player:"सहायता केंद्र",
+    guide_wingo:"WinGo ट्रेंड",
+    wg_close:"बंद करें", wg_loading:"लाइव ट्रेंड लोड हो रहा है…",
+    guide_agent:"एजेंट गाइड",
+    guide_app:"ऐप डाउनलोड",
+    guide_bonus:"रहस्यमय बोनस गाइड",
+    guide_vip:"VIP क्लब",
+    guide_events:"डेली इवेंट्स",
+    channels_title:"आधिकारिक चैनल",
+    support_float:"सहायता",
+    app_float:"ऐप",
+    faq_title:"हमारे बारे में और सामान्य प्रश्न",
+    intro:"BDG भारत के सबसे भरोसेमंद ऑनलाइन गेमिंग प्लेटफ़ॉर्म में से एक है — स्लॉट, लाइव कैसीनो और इंस्टेंट गेम्स, तेज़ जमा और तुरंत निकासी के साथ। यह पेज हमारा आधिकारिक प्रवेश केंद्र है: लॉगिन से पहले हमेशा यहां अपना लिंक सत्यापित करें।",
+    faq:[
+      { q:"मैं रजिस्टर कैसे करूं?", a:"रजिस्टर पेज खोलने के लिए ऊपर किसी भी आधिकारिक लिंक पर टैप करें — आपका इनवाइट कोड पहले से जुड़ा है। अपनी जानकारी भरें और एक मिनट से भी कम में अकाउंट तैयार।" },
+      { q:"कैसे पता करें कि लिंक असली है?", a:"ऊपर \u201cडोमेन जांचें\u201d टूल का उपयोग करें। अगर यह सत्यापित दिखाता है, तो लिंक आधिकारिक और सुरक्षित है। अगर नहीं, तो वहां लॉगिन या जमा न करें।" },
+      { q:"साइट नहीं खुल रही — क्या करूं?", a:"कोई लाइन अस्थायी रूप से ब्लॉक हो सकती है। रीफ्रेश करें और ऊपर किसी बैकअप लाइन पर जाएं, या लाइव सहायता से संपर्क करें।" },
+      { q:"जमा और निकासी कितनी तेज़ है?", a:"जमा तुरंत होती है। ज़्यादातर निकासी मिनटों में, चौबीसों घंटे प्रोसेस होती है।" },
+      { q:"सहायता से कैसे संपर्क करूं?", a:"स्क्रीन के दाईं ओर सपोर्ट बटन दबाएं, या नीचे किसी आधिकारिक चैनल का उपयोग करें। हम 24/7 उपलब्ध हैं।" },
+    ],
+    note:"इस पेज को बुकमार्क करें। लॉगिन से पहले हमेशा डोमेन सत्यापित करें — यह पेज केवल आधिकारिक लिंक दिखाता है।",
+    responsible:"जिम्मेदारी से खेलें।",
+    toast_copied:"कॉपी हो गया",
+    news:[
+      "BDG में आपका स्वागत है — भारत का सबसे भरोसेमंद गेमिंग प्लेटफ़ॉर्म 🎉",
+      "केवल आधिकारिक रूप से सत्यापित डोमेन का उपयोग करें। लॉगिन से पहले ऊपर कोई भी लिंक जांचें।",
+      "रोज़ाना 25% तक रिचार्ज बोनस — अभी अपने अकाउंट में क्लेम करें!",
+      "24/7 लाइव सहायता — मदद के लिए कभी भी सपोर्ट बटन दबाएं।",
+    ],
+  },
+};
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+const ICONS = {
+  player:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+  agent:'<circle cx="8" cy="8" r="3"/><path d="M2.5 19a5.5 5.5 0 0 1 11 0"/><path d="M17 8l2 2 3.2-3.2"/><circle cx="18" cy="14.5" r="2.5"/>',
+  app:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 6v6M9.5 9.5L12 12l2.5-2.5"/><circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"/>',
+  bonus:'<rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M3 13h18M12 9v12"/><path d="M12 9C10 5 6 5 6 7.5S9 9 12 9zM12 9c2-4 6-4 6-1.5S15 9 12 9z"/>',
+  vip:'<path d="M3 8l4 3 5-6 5 6 4-3-2 11H5z"/><path d="M5 20h14"/>',
+  events:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  facebook:'<path d="M14.5 8.5V7c0-.8.5-1 1-1H17V3h-2.5C12 3 11 4.6 11 6.8v1.7H9v3h2V21h3.5v-9.5H17l.5-3z" fill="currentColor" stroke="none"/>',
+  instagram:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.1" fill="currentColor" stroke="none"/>',
+  whatsapp:'<path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.2c.2-.5.5-.5.7-.5h.6c.2 0 .4 0 .6.5l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6a6 6 0 0 0 2.6 2.3c.3.1.5.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5s0 1-.4 1.4c-.4.4-1.2.9-1.7.9-1.4.1-3.4-.9-5-2.5s-2.5-3.6-2.5-5c0-.5.4-1.3.9-1.6z" fill="currentColor" stroke="none"/>',
+  telegram:'<path d="M21.5 4.3L2.8 11.5c-.9.4-.9 1.6 0 1.9l4.6 1.5 1.8 5.4c.3.8 1.3 1 1.9.3l2.4-2.5 4.5 3.3c.7.5 1.7.1 1.9-.8L23 5.6c.2-1-.7-1.7-1.5-1.3z" fill="currentColor" stroke="none"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
+  arrow:'<path d="M5 12h13M13 6l6 6-6 6"/>',
+  wingo:'<path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/>',
+};
+const svg=(p,w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+/* ============================================================
+   STATE + HELPERS
+   ============================================================ */
+let lang = "en";
+try{ const s=localStorage.getItem("dw_lang"); if(s&&I18N[s]) lang=s; }catch(_){}
+const t = k => (I18N[lang][k] ?? I18N.en[k] ?? k);
+
+let LINES = DEFAULT_DOMAINS;
+let linesState = "ok";
+let CONTENT = DEFAULT_CONTENT;
+function pick(o){ return o ? (o[lang] ?? o.en ?? "") : ""; }
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+document.getElementById("brandmark").textContent = BRAND;
+
+function renderGroup(){
+  document.getElementById("groupLogos").innerHTML=GROUP.map(g=>{
+    const inner = g.img
+      ? `<img class="${g.fit||""}" src="${g.img}" alt="${g.name}" onerror="this.parentNode.innerHTML='<span class=&quot;fallback&quot;>${g.short||g.name}</span>'">`
+      : `<span class="fallback">${g.short||g.name}</span>`;
+    const sq = `<div class="glogo-sq ripple">${inner}</div>`;
+    const body = `${sq}<span class="glogo-name">${g.name}</span>`;
+    return g.url && g.url!=="#"
+      ? `<a class="glogo" href="${g.url}" target="_blank" rel="noopener">${body}</a>`
+      : `<div class="glogo">${body}</div>`;
+  }).join("");
+}
+
+document.getElementById("year").textContent=new Date().getFullYear();
+function renderSupport(){
+  const href = (CONTENT && CONTENT.support) || SUPPORT_URL;
+  document.getElementById("supportFloat").href = href;
+}
+renderSupport();
+
+function applyStatic(){
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.getElementById("verifyInput").placeholder=t("verify_placeholder");
+}
+
+function renderNews(){
+  let items;
+  if(CONTENT && Array.isArray(CONTENT.news) && CONTENT.news.length){
+    items = CONTENT.news.map(m=>pick(m)).filter(Boolean);
+  } else {
+    items = t("news");
+  }
+  if(!items || !items.length){ document.getElementById("marquee").innerHTML=""; return; }
+  const row=items.map(m=>`<span>${m}</span>`).join("");
+  document.getElementById("marquee").innerHTML=row+row;
+}
+
+async function loadLines(){
+  if(!HAS_API){
+    LINES = DEFAULT_DOMAINS;
+    linesState = "ok";
+    renderLines();
+    return;
+  }
+  linesState="loading"; renderLines();
+  try{
+    const res = await fetch(API_BASE + "/api/domains", { cache:"no-store" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if(data && data.ok && Array.isArray(data.links) && data.links.length){
+      LINES = data.links; linesState="ok";
+    } else { LINES = DEFAULT_DOMAINS; linesState="ok"; }
+  }catch(e){
+    LINES = DEFAULT_DOMAINS;
+    linesState = "ok";
+  }
+  renderLines();
+}
+
+async function loadContent(){
+  if(!HAS_API) return;
+  try{
+    const res = await fetch(API_BASE + "/api/content", { cache:"no-store" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if(data && data.ok){
+      CONTENT = { news:data.news, faq:data.faq, social:data.social, support:data.support };
+      renderNews(); renderFaq(); renderChannels(); renderSupport();
+    }
+  }catch(e){ /* keep DEFAULT_CONTENT fallback */ }
+}
+
+function renderLines(){
+  const box=document.getElementById("lines");
+  if(linesState==="loading"){
+    box.innerHTML = `<div class="line-msg">${t("lines_loading")}</div>`; return;
+  }
+  if(linesState==="error"||linesState==="empty"){
+    box.innerHTML = `<div class="line-msg">${t("lines_error")}
+      <button class="line-retry ripple" id="linesRetry">${t("refresh")}</button></div>`;
+    const r=document.getElementById("linesRetry"); if(r) r.onclick=loadLines;
+    return;
+  }
+  box.innerHTML=LINES.map((d,i)=>`
+    <div class="line">
+      <div class="line-rank">${i+1}</div>
+      <div class="line-body">
+        <div class="line-name">${d.domain}</div>
+        <div class="line-sub"><i></i>${t("online")}</div>
+      </div>
+      <div class="line-actions">
+        <button class="icobtn" data-copy="${d.url}" aria-label="Copy">${svg(ICONS.copy)}</button>
+        <a class="gobtn ripple" href="${d.url}" target="_blank" rel="noopener">${svg(ICONS.arrow,2.4)}</a>
+      </div>
+    </div>`).join("");
+}
+
+let wgFrame=null, wgRO=null;
+function renderGuides(){
+  document.getElementById("guides").innerHTML=GUIDES.map(g=>`
+    <a class="tile${g.embed&&wgFrame?" on":""}" href="${g.url}"${g.embed?' data-embed="wingo"':''}>
+      <span class="tile-ic">${svg(ICONS[g.icon])}</span>
+      <span class="tile-name">${t(g.key)}</span>
+    </a>`).join("");
+}
+
+const WG_URL = "https://9kclub.pages.dev/wingo.html?embed=1&theme=orange";
+function wgFit(){ try{ const h=wgFrame.contentDocument.body.offsetHeight; if(h>100) wgFrame.style.height=h+"px"; }catch(_){} }
+function openWingo(scroll){
+  const sec=document.getElementById("wgSect"), box=document.getElementById("wgBox");
+  sec.hidden=false;
+  if(!wgFrame){
+    box.innerHTML=`<div class="wg-load" id="wgLoad"><div class="wg-spin"></div><span>${t("wg_loading")}</span></div>`;
+    wgFrame=document.createElement("iframe");
+    wgFrame.title="WinGo Trend";
+    wgFrame.src=WG_URL+"&lang="+lang;
+    wgFrame.addEventListener("load",()=>{ const l=document.getElementById("wgLoad"); if(l)l.remove(); wgFit(); try{ wgRO=new ResizeObserver(wgFit); wgRO.observe(wgFrame.contentDocument.body); }catch(_){} });
+    box.appendChild(wgFrame);
+    renderGuides();
+  }
+  if(scroll!==false) setTimeout(()=>sec.scrollIntoView({behavior:"smooth",block:"start"}),60);
+}
+function closeWingo(){
+  if(wgRO){ wgRO.disconnect(); wgRO=null; }
+  wgFrame=null;
+  document.getElementById("wgBox").innerHTML="";
+  document.getElementById("wgSect").hidden=true;
+  renderGuides();
+}
+document.getElementById("wgClose").addEventListener("click",()=>{ closeWingo(); document.getElementById("guides").scrollIntoView({behavior:"smooth",block:"center"}); });
+document.getElementById("guides").addEventListener("click",e=>{ const a=e.target.closest('[data-embed="wingo"]'); if(!a) return; if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1) return; e.preventDefault(); openWingo(true); });
+
+function renderChannels(){
+  const social = (CONTENT && CONTENT.social) || {};
+  document.getElementById("channels").innerHTML=CHANNELS.map(c=>{
+    const href = social[c.icon] || c.url;
+    return `
+    <a class="chan" href="${href}" target="_blank" rel="noopener">
+      <span class="chan-ic" style="background:${c.color}">${svg(ICONS[c.icon],1.6)}</span>
+      <span class="chan-name">${c.name}</span>
+    </a>`;
+  }).join("");
+}
+
+const chevIcon=svg('<path d="M6 9l6 6 6-6"/>',2.4);
+function renderFaq(){
+  const cf = CONTENT && CONTENT.faq;
+  const titleEl=document.getElementById("faqTitle");
+  const cTitle = cf && pick(cf.title);
+  if(titleEl) titleEl.textContent = cTitle || t("faq_title");
+  const introEl=document.querySelector(".faq-intro");
+  const cIntro = cf && pick(cf.intro);
+  if(introEl) introEl.textContent = cIntro || t("intro");
+  let items;
+  if(cf && Array.isArray(cf.items) && cf.items.length){
+    items = cf.items.map(it=>({ q:pick(it.q), a:pick(it.a) })).filter(x=>x.q);
+  } else {
+    items = t("faq")||[];
+  }
+  document.getElementById("faqList").innerHTML=items.map((f,i)=>`
+    <div class="faq-item" data-i="${i}">
+      <button class="faq-q" aria-expanded="false">
+        <span class="qmark">Q</span><span>${f.q}</span><span class="chev">${chevIcon}</span>
+      </button>
+      <div class="faq-a"><div class="faq-a-inner">${f.a}</div></div>
+    </div>`).join("");
+}
+document.getElementById("faqList").addEventListener("click",e=>{
+  const q=e.target.closest(".faq-q"); if(!q) return;
+  const item=q.closest(".faq-item"); const open=item.classList.toggle("open");
+  q.setAttribute("aria-expanded", open?"true":"false");
+});
+
+let lastVerify=null;
+let lastVerifyDomain="";
+function showVerify(state, domain){
+  lastVerify=state; lastVerifyDomain=domain||"";
+  if(state==="ok"||state==="bad"){ openVerifyModal(state, domain); return; }
+  const box=document.getElementById("verifyResult");
+  box.className="verify-result show warn";
+  if(state==="empty"){ box.innerHTML=t("verify_empty"); return; }
+  if(state==="checking"){ box.innerHTML=t("verify_checking"); return; }
+  if(state==="error"){ box.innerHTML=t("verify_errmsg"); return; }
+}
+const VM_ICON={
+  ok:'<path d="M5 13l4 4L19 7"/>',
+  bad:'<path d="M7 7l10 10M17 7L7 17"/>'
+};
+const VM_SVG={
+  shield:'<path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/>',
+  ext:'<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 13v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>',
+  copy:'<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/>'
+};
+function vmLi(icon,txt){return `<div class="vm-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><span>${txt}</span></div>`;}
+function vmBtnLabel(icon,txt){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><span>${txt}</span>`;}
+function openVerifyModal(state, domain){
+  const card=document.getElementById("vmCard");
+  card.className="vm-card "+state;
+  document.getElementById("vmIcon").innerHTML=VM_ICON[state];
+  document.getElementById("vmTitle").textContent=t(state==="ok"?"verify_ok_title":"verify_bad_title");
+  document.getElementById("vmDomain").textContent=domain||"";
+  document.getElementById("vmMsg").textContent=t(state==="ok"?"verify_ok":"verify_bad");
+  const list=document.getElementById("vmList");
+  const pri=document.getElementById("vmBtnPrimary");
+  const gho=document.getElementById("vmBtnGhost");
+  const clean="https://"+(domain||"").replace(/^https?:\/\//,"");
+  if(state==="ok"){
+    list.innerHTML=vmLi(VM_SVG.shield,t("verify_ok_p1"))+vmLi(VM_SVG.shield,t("verify_ok_p2"));
+    pri.innerHTML=vmBtnLabel(VM_SVG.ext,t("verify_visit"));
+    pri.href=clean; pri.target="_blank"; pri.rel="noopener"; pri.onclick=null;
+    gho.innerHTML=vmBtnLabel(VM_SVG.copy,t("verify_copy"));
+    gho.href="#"; gho.removeAttribute("target");
+    gho.onclick=(e)=>{ e.preventDefault(); copyText((domain||"").replace(/^https?:\/\//,"")); };
+  }else{
+    list.innerHTML=vmLi(VM_SVG.warn,t("verify_bad_p1"))+vmLi(VM_SVG.warn,t("verify_bad_p2"))+vmLi(VM_SVG.warn,t("verify_bad_p3"));
+    pri.innerHTML=vmBtnLabel(VM_SVG.list,t("verify_links"));
+    pri.href="#"; pri.removeAttribute("target");
+    pri.onclick=(e)=>{ e.preventDefault(); closeVerifyModal(); const s=document.getElementById("linksSec"); if(s) s.scrollIntoView({behavior:"smooth",block:"start"}); };
+    gho.innerHTML=vmBtnLabel(VM_SVG.chat,t("verify_support"));
+    gho.href=(CONTENT&&CONTENT.support)||SUPPORT_URL; gho.target="_blank"; gho.rel="noopener"; gho.onclick=null;
+  }
+  const box=document.getElementById("verifyResult"); box.className="verify-result";
+  document.getElementById("vmOverlay").classList.add("show");
+}
+function closeVerifyModal(){ document.getElementById("vmOverlay").classList.remove("show"); }
+document.getElementById("vmClose").addEventListener("click",closeVerifyModal);
+document.getElementById("vmOverlay").addEventListener("click",e=>{ if(e.target.id==="vmOverlay") closeVerifyModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeVerifyModal(); });
+
+function normalizeDomain(input){
+  return input.trim().toLowerCase()
+    .replace(/^https?:\/\//,"")
+    .replace(/^www\./,"")
+    .split(/[/?#]/)[0]
+    .split(":")[0];
+}
+
+async function runVerify(){
+  const raw=document.getElementById("verifyInput").value.trim();
+  if(!raw){ showVerify("empty"); return; }
+  if(!HAS_API){
+    const clean = normalizeDomain(raw);
+    const verified = OFFICIAL_DOMAIN_SET.has(clean);
+    showVerify(verified ? "ok" : "bad", clean || raw);
+    return;
+  }
+  showVerify("checking");
+  try{
+    const res=await fetch(API_BASE + "/api/verify?d="+encodeURIComponent(raw), { cache:"no-store" });
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const data=await res.json();
+    if(!data || data.ok===false){ showVerify("error"); return; }
+    showVerify(data.verified?"ok":"bad", data.domain || raw);
+  }catch(e){
+    const clean = normalizeDomain(raw);
+    const verified = OFFICIAL_DOMAIN_SET.has(clean);
+    showVerify(verified ? "ok" : "bad", clean || raw);
+  }
+}
+document.getElementById("verifyBtn").addEventListener("click",runVerify);
+document.getElementById("verifyInput").addEventListener("keydown",e=>{ if(e.key==="Enter") runVerify(); });
+
+let toastTimer;
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1700);}
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(_){ const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove(); }
+  toast(t("toast_copied"));
+}
+document.getElementById("lines").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copy]"); if(!b) return;
+  const url=b.dataset.copy;
+  try{ await navigator.clipboard.writeText(url); toast(t("toast_copied")); }
+  catch(_){ const ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast(t("toast_copied")); }
+});
+
+document.getElementById("refreshBtn").addEventListener("click",e=>{
+  const btn=e.currentTarget; btn.classList.add("spin"); setTimeout(()=>btn.classList.remove("spin"),500);
+  loadLines();
+});
+
+function setLang(l){
+  lang=l; try{ localStorage.setItem("dw_lang",l); }catch(_){}
+  document.documentElement.lang = (l==="hi"?"hi":"en");
+  document.body.classList.toggle("lang-hi", l==="hi");
+  document.querySelectorAll("#langtog button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  applyStatic(); renderNews(); renderGuides(); renderLines(); renderChannels(); renderFaq();
+  if(wgFrame){ try{ wgFrame.contentWindow.postMessage({type:"lang",lang:l},location.origin); }catch(_){} }
+  if(lastVerify==="ok"||lastVerify==="bad"){
+    if(document.getElementById("vmOverlay").classList.contains("show")) openVerifyModal(lastVerify,lastVerifyDomain);
+  }else if(lastVerify){ showVerify(lastVerify,lastVerifyDomain); }
+}
+document.getElementById("langtog").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-lang]"); if(b) setLang(b.dataset.lang);
+});
+
+document.addEventListener("pointerdown",e=>{
+  const el=e.target.closest(".ripple"); if(!el) return;
+  const rect=el.getBoundingClientRect();
+  const rp=document.createElement("span"); rp.className="rp";
+  const size=Math.max(rect.width,rect.height)*2;
+  rp.style.width=rp.style.height=size+"px";
+  rp.style.left=(e.clientX-rect.left)+"px";
+  rp.style.top=(e.clientY-rect.top)+"px";
+  el.appendChild(rp); setTimeout(()=>rp.remove(),560);
+});
+
+(function(){
+  const v=document.getElementById("homeVideo"), b=document.getElementById("soundBtn");
+  if(!v||!b) return;
+  const on=b.querySelector(".ic-on"), off=b.querySelector(".ic-off");
+  b.addEventListener("click",()=>{
+    v.muted=!v.muted;
+    if(!v.muted){ v.play().catch(()=>{}); }
+    on.style.display=v.muted?"none":"block";
+    off.style.display=v.muted?"block":"none";
+  });
+})();
+
+/* INIT */
+setLang(lang);
+renderGroup();
+loadLines();
+loadContent();
+</script>
+
+<!-- CHRISTMAS DECORATIONS -->
+<style>
+.xmas-snow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(0,0,0,.4);animation:xsnow linear infinite;will-change:transform}
+@keyframes xsnow{0%{transform:translateY(-24px) rotate(0)}100%{transform:translateY(104vh) rotate(360deg)}}
+.xmas-edge{position:fixed;top:0;left:0;right:0;height:6px;z-index:88;pointer-events:none;background:repeating-linear-gradient(45deg,#d82a24 0 14px,#fff 14px 28px,#1a8a42 28px 42px,#fff 42px 56px);box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.xmas-lights{position:fixed;top:6px;left:0;right:0;height:16px;z-index:86;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.xmas-lights s{position:relative;width:9px;height:9px;border-radius:50%;margin-top:4px;animation:xglow 1.8s ease-in-out infinite}
+.xmas-lights s::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:3px;height:4px;background:#6a4a2a;border-radius:1px}
+@keyframes xglow{0%,100%{opacity:.45;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.xmas-orn{position:fixed;top:8px;right:16px;z-index:75;pointer-events:none;display:flex;gap:17px}
+.xmas-orn b{position:relative;display:block;width:2px;background:rgba(255,255,255,.65);transform-origin:top center;animation:xsway 3.4s ease-in-out infinite}
+.xmas-orn b:nth-child(1){height:26px}
+.xmas-orn b:nth-child(2){height:44px;animation-delay:.6s}
+.xmas-orn b:nth-child(3){height:34px;animation-delay:1.1s}
+.xmas-orn b::after{content:"";position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.55)}
+.xmas-orn b:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#ff7a6f,#c41e16)}
+.xmas-orn b:nth-child(2)::after{background:radial-gradient(circle at 35% 30%,#86e09a,#1a8a42)}
+.xmas-orn b:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#ffe39a,#f0a30f)}
+@keyframes xsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-hat{position:absolute;top:-13px;left:-11px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;z-index:6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.xmas-corner{position:fixed;left:10px;bottom:10px;z-index:75;pointer-events:none;display:flex;gap:2px;align-items:flex-end;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.xmas-corner span{line-height:1;animation:xbob 3s ease-in-out infinite}
+.xmas-corner span:nth-child(1){font-size:32px}
+.xmas-corner span:nth-child(2){font-size:22px;animation-delay:.8s}
+@keyframes xbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+.xmas-banner{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border:0;border-radius:18px;cursor:pointer;text-align:left;overflow:hidden;color:#fff;font:inherit;background:linear-gradient(135deg,#184f2b,#0f381d);box-shadow:0 14px 30px -12px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1.5px rgba(247,190,69,.28);transition:transform .15s}
+.xmas-banner:active{transform:scale(.98)}
+.xmas-banner::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.7),transparent),radial-gradient(2px 2px at 60% 62%,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 82% 25%,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 40% 78%,rgba(255,255,255,.5),transparent)}
+.xb-tree,.xb-gift{position:relative;font-size:30px;line-height:1;flex:0 0 auto}
+.xb-gift{animation:xbob 3s ease-in-out infinite}
+.xb-text{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.xb-title{font-family:"Fredoka",sans-serif;font-weight:700;font-size:19px;color:#ffe39a;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.xb-sub{font-weight:600;font-size:12.5px;color:rgba(255,255,255,.95)}
+.xmas-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.7);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.xmas-modal.show{display:flex;animation:xmFade .22s ease}
+@keyframes xmFade{from{opacity:0}to{opacity:1}}
+.xm-card{position:relative;width:100%;max-width:340px;padding:34px 24px 24px;border-radius:28px;text-align:center;animation:xmPop .34s cubic-bezier(.34,1.56,.64,1);
+  background:radial-gradient(rgba(255,255,255,.13) 1.4px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#2c8c4c,#166033);
+  box-shadow:0 30px 64px -16px rgba(0,0,0,.85),0 0 0 2px rgba(255,220,130,.55),0 0 26px rgba(255,220,130,.3)}
+@keyframes xmPop{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+.xm-hat{position:absolute;top:-20px;left:-16px;z-index:2;line-height:0;transform:rotate(-6deg);filter:drop-shadow(0 3px 5px rgba(0,0,0,.32))}
+.xm-gift{font-size:52px;line-height:1;margin-bottom:8px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.28))}
+.xm-title{font-family:"Fredoka",sans-serif;font-weight:700;font-size:30px;letter-spacing:.3px;color:#ffd98a;text-shadow:0 2px 3px rgba(0,0,0,.3);margin-bottom:10px}
+.xm-msg{color:#eaf6ee;font-size:15px;font-weight:600;line-height:1.5;margin:0 2px 22px}
+.xm-btn{width:100%;font-family:"Fredoka",sans-serif;font-weight:700;font-size:18px;color:#6b3d00;border:0;border-radius:16px;padding:16px;cursor:pointer;background:linear-gradient(180deg,#ffe7a6,#ffc23e);box-shadow:0 10px 22px -8px rgba(0,0,0,.4),0 0 16px rgba(255,210,100,.5),inset 0 1px 0 rgba(255,255,255,.65)}
+.xm-btn:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.xmas-snow,.xmas-orn b,.xmas-lights s,.xmas-corner span,.xb-gift{animation:none}}
+</style>
+<div class="xmas-edge" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<div class="xmas-orn" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="xmas-snow" aria-hidden="true" id="xmasSnow"></div>
+<div class="xmas-corner" aria-hidden="true"><span>🎄</span><span>🎁</span></div>
+<div class="xmas-modal" id="xmasModal" aria-hidden="true">
+  <div class="xm-card">
+    <span class="xm-hat" aria-hidden="true"><svg viewBox="0 0 80 64" width="76" height="60"><path d="M12 54 C14 28 42 10 68 18 C62 38 40 54 18 58 Z" fill="#D82A24"></path><path d="M8 52 q20 -10 38 6 q-20 11 -40 4 Z" fill="#fff"></path><ellipse cx="12" cy="55" rx="10" ry="8" fill="#fff"></ellipse><circle cx="69" cy="17" r="9" fill="#fff"></circle></svg></span>
+    <div class="xm-gift">🎁</div>
+    <div class="xm-title" id="xmasModalTitle"></div>
+    <div class="xm-msg" id="xmasModalMsg"></div>
+    <button class="xm-btn" id="xmasModalBtn" type="button"></button>
+  </div>
+</div>
+<script>(function(){
+  var n=document.getElementById("xmasSnow");
+  if(n){var N=window.innerWidth<520?20:30,g="❄❅❆·";for(var i=0;i<N;i++){var s=document.createElement("i");s.textContent=g[i%g.length];s.style.left=(Math.random()*100).toFixed(2)+"vw";s.style.fontSize=(Math.random()*13+7).toFixed(1)+"px";s.style.animationDuration=(Math.random()*7+6).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*10).toFixed(1)+"s";s.style.opacity=(Math.random()*.5+.4).toFixed(2);n.appendChild(s);}}
+  var lw=document.getElementById("xmasLights");
+  if(lw){var cols=["#ff5a4f","#ffd23e","#54c96a","#59a8ff","#ff8ad1"],L=window.innerWidth<520?12:18;for(var k=0;k<L;k++){var b=document.createElement("s");var c=cols[k%cols.length];b.style.background="radial-gradient(circle at 35% 30%,#fff6,"+c+")";b.style.boxShadow="0 0 8px "+c;b.style.animationDelay=(-(k%5)*0.3).toFixed(2)+"s";lw.appendChild(b);}}
+  var box=document.querySelector(".logo-box, .brand, .logo");
+  if(box){if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var hat=document.createElement("span");hat.className="xmas-hat";hat.setAttribute("aria-hidden","true");
+    hat.innerHTML='<svg viewBox="0 0 64 56" width="30" height="26"><path d="M10 46 C12 24 34 10 55 15 C50 32 33 46 15 50 Z" fill="#D82A24"/><path d="M6 45 q16 -8 30 5 q-16 9 -31 3 Z" fill="#fff"/><circle cx="56" cy="14" r="7.5" fill="#fff"/></svg>';
+    box.appendChild(hat);}
+  var XT={en:{t:"Coming Soon",m:"A mystery Christmas event is being prepared. Stay tuned!",b:"OK"},hi:{t:"जल्द आ रहा है",m:"एक रहस्यमय क्रिसमस इवेंट तैयार किया जा रहा है। जुड़े रहें!",b:"ठीक है"}};
+  function xLang(){try{return localStorage.getItem("dw_lang")==="hi"?"hi":"en";}catch(e){return "en";}}
+  var modal=document.getElementById("xmasModal"),banner=document.getElementById("xmasBanner");
+  function xFill(){var d=XT[xLang()],T=document.getElementById("xmasModalTitle"),M=document.getElementById("xmasModalMsg"),B=document.getElementById("xmasModalBtn");if(T)T.textContent=d.t;if(M)M.textContent=d.m;if(B)B.textContent=d.b;}
+  function xOpen(){xFill();if(modal)modal.classList.add("show");}
+  function xClose(){if(modal)modal.classList.remove("show");}
+  if(banner)banner.addEventListener("click",xOpen);
+  var mc=document.getElementById("xmasModalClose"),mb=document.getElementById("xmasModalBtn");
+  if(mc)mc.addEventListener("click",xClose);
+  if(mb)mb.addEventListener("click",xClose);
+  if(modal)modal.addEventListener("click",function(e){if(e.target===modal)xClose();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")xClose();});
+  var lt=document.getElementById("langtog");if(lt)lt.addEventListener("click",function(){if(modal&&modal.classList.contains("show"))setTimeout(xFill,0);});
+})();</script>
+</body>
+</html>
