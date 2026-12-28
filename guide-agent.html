@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  var isLocal = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+  if(!isLocal) return;
+  var origFetch = window.fetch;
+  window.fetch = function(input, init){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if(url.indexOf("/api/domains") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({
+        ok:true,
+        links:[
+          {domain:"bdg3.cc", url:"https://bdg3.cc//#/register?invitationCode=8143320885067"},
+          {domain:"bdgwin89.com", url:"https://bdgwin89.com/#/register?invitationCode=7516816233314"}
+        ]
+      }), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    if(url.indexOf("/api/content") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({ok:false}), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    return origFetch.apply(this, arguments);
+  };
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Agent Guide · BDG</title>
+<link rel="icon" href="images/bdggame.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#F5811F; --brand-deep:#E1611A; --brand-bright:#FB9D2B;
+  --gold-1:#FFE39A; --gold-2:#FFC02E; --gold-3:#F59A15;
+  --surface:#FFFFFF; --surface-2:#FFF5EA; --ink:#3B2413; --ink-2:#8A6A4F;
+  --line:#F1DEC7; --ok:#1FA85C; --ok-bg:#E9F8EF; --page-max:480px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#EC7A1B}
+body.lang-hi{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+body.lang-hi h1,body.lang-hi h2,body.lang-hi .support span,body.lang-hi .back,body.lang-hi .tabpill,body.lang-hi .p-tag{font-family:"Noto Sans Devanagari",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:left}
+:focus-visible{outline:3px solid var(--gold-1);outline-offset:2px;border-radius:8px}
+
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#F79A3D 0%,#EC6E17 46%,#8f3a10 100%)}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
+.bg::before{width:70vw;height:70vw;top:-20vw;left:-15vw;background:radial-gradient(circle,rgba(255,210,110,.9),transparent 60%);animation:d1 18s ease-in-out infinite}
+.bg::after{width:60vw;height:60vw;bottom:-15vw;right:-20vw;background:radial-gradient(circle,rgba(255,150,40,.8),transparent 60%);animation:d2 22s ease-in-out infinite}
+@keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,6vw)}}
+@keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(-7vw,-5vw)}}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(90,30,0,.35))}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--gold-1),var(--gold-3));box-shadow:0 0 10px rgba(255,192,46,.8)}
+.wrap{width:100%;max-width:var(--page-max);margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom))}
+
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 2px;transition:padding .25s}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .25s;background:rgba(220,105,20,.82);backdrop-filter:blur(10px);box-shadow:0 6px 20px -8px rgba(90,30,0,.5)}
+.top.stuck::before{opacity:1}.top.stuck{padding:9px 12px;margin:0 -12px;max-width:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);padding:8px 13px;border-radius:999px;backdrop-filter:blur(4px);transition:transform .15s,background .15s}
+.back:hover{background:rgba(255,255,255,.28);transform:translateX(-2px)}.back:active{transform:scale(.96)}
+.back svg{width:15px;height:15px}
+.brand{margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:21px;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 50%,var(--gold-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(90,40,0,.45))}
+.brand img{height:30px;width:auto;display:none;filter:drop-shadow(0 1px 2px rgba(90,40,0,.4))}
+.brand #brandTxt{-webkit-text-fill-color:#fff!important;color:#fff!important;background:none!important;text-shadow:0 1px 3px rgba(90,30,0,.5)}
+.langtog{display:flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:3px;backdrop-filter:blur(4px)}
+.langtog button{padding:5px 10px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;opacity:.8;transition:.15s}
+.langtog button.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;opacity:1}
+
+.hero{text-align:center;padding:14px 6px 8px}
+.hero h1{font-family:"Fredoka",sans-serif;font-weight:700;font-size:26px;color:#fff;text-shadow:0 3px 10px rgba(90,30,0,.4)}
+.hero p{margin-top:6px;color:rgba(255,255,255,.92);font-weight:600;font-size:13px;text-shadow:0 1px 4px rgba(90,30,0,.3)}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tabpill{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:9px 14px;border-radius:999px;backdrop-filter:blur(4px);transition:.18s;scroll-snap-align:center}
+.tabpill .em{font-size:14px}
+.tabpill.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;border-color:transparent;box-shadow:0 8px 16px -8px rgba(240,150,10,.9)}
+
+.p-hero{background:rgba(255,255,255,.97);border-radius:18px;padding:18px;margin-top:12px;box-shadow:0 14px 30px -18px rgba(60,20,0,.6)}
+.p-tag{display:inline-block;font-weight:800;font-size:11px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2));padding:4px 11px;border-radius:999px}
+.p-h2{font-family:"Fredoka",sans-serif;font-weight:600;font-size:18px;color:var(--ink);line-height:1.25;margin-top:10px}
+.p-p{color:var(--ink-2);font-weight:600;font-size:13px;line-height:1.6;margin-top:8px}
+
+.faq{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.faq-item{background:rgba(255,255,255,.97);border-radius:16px;overflow:hidden;box-shadow:0 12px 26px -18px rgba(60,20,0,.6)}
+.faq-q{display:flex;align-items:center;gap:12px;width:100%;padding:15px;font-weight:800;font-size:14px;color:var(--ink)}
+.faq-num{flex:0 0 auto;min-width:30px;height:26px;padding:0 8px;border-radius:8px;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:12px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2))}
+.faq-q .txt{flex:1;line-height:1.35}
+.faq-chev{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--gold-3);transition:transform .3s,background .3s}
+.faq-chev svg{width:15px;height:15px}
+.faq-item.open .faq-chev{transform:rotate(180deg);background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1)}
+.faq-item.open .faq-a{max-height:1600px}
+.faq-a-in{padding:0 15px 16px 15px;color:var(--ink-2);font-weight:600;font-size:13px;line-height:1.75}
+
+.faq-a-in p+p{margin-top:9px}
+.faq-a-in strong{color:var(--ink);font-weight:800}
+.faq-a-in ul{margin:8px 0 0 16px}.faq-a-in li{margin:4px 0}
+.faq-a-in a{color:var(--gold-3);font-weight:800}
+.faq-a-in button{display:inline-flex;align-items:center;gap:6px;margin:10px 0;font-weight:800;font-size:12.5px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2));border-radius:999px;padding:7px 15px}
+.faq-a-in .tag{display:inline-block;font-weight:800;font-size:11px;padding:3px 9px;border-radius:999px;margin:3px 5px 0 0;background:var(--surface-2);color:var(--gold-3);border:1px solid var(--line)}
+.faq-a-in .tag-green{background:var(--ok-bg);color:var(--ok);border-color:#CFEBD9}
+.faq-a-in .steps{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.faq-a-in .step{display:flex;gap:11px}
+.faq-a-in .step .sn{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:12px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2))}
+.faq-a-in .step .sb{display:flex;flex-direction:column;gap:2px}
+.faq-a-in .step .sb strong{font-size:13px}
+.faq-a-in .step .sb span{color:var(--ink-2);font-size:12px;line-height:1.5}
+.faq-a-in .tools{display:flex;flex-direction:column;gap:9px;margin-top:10px}
+.faq-a-in .tool{display:flex;align-items:center;gap:11px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.faq-a-in .tool-icon{font-size:20px;flex:0 0 auto}
+.faq-a-in .tool-name{font-weight:800;font-size:13px;color:var(--ink)}
+.faq-a-in .tool-desc{color:var(--ink-2);font-size:11.5px;margin-top:1px;line-height:1.45}
+.faq-a-in .ic-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.faq-a-in .ic{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px}
+.faq-a-in .ic-label{color:var(--ink-2);font-size:11px;font-weight:700}
+.faq-a-in .ic-val{font-family:"Fredoka",sans-serif;font-weight:700;font-size:16px;color:var(--gold-3);margin-top:2px}
+.faq-a-in .ic-note{color:var(--ink-2);font-size:10.5px;margin-top:2px;line-height:1.4}
+
+.support{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:24px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:18px;color:#5a2c00;padding:17px;border-radius:17px;overflow:hidden;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));box-shadow:0 16px 30px -10px rgba(240,150,10,1),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+.support:hover{transform:translateY(-2px)}.support:active{transform:translateY(1px)}
+.support svg{width:22px;height:22px}
+.support .glow{position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:shine 3s ease 1.2s infinite}
+@keyframes shine{to{left:130%}}
+.foot{margin-top:16px;text-align:center;color:rgba(255,255,255,.75);font-size:11.5px;font-weight:600}
+.ripple{position:relative;overflow:hidden}
+.ripple .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:translate(-50%,-50%) scale(0);animation:rp .6s ease-out;pointer-events:none}
+@keyframes rp{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 代理工具入口 */
+.agent-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
+.atool{display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(255,255,255,.97);border-radius:14px;padding:13px 6px;box-shadow:0 12px 26px -20px rgba(60,20,0,.6);transition:transform .14s;text-align:center}
+.atool:hover{transform:translateY(-3px)}
+.atool .ai{font-size:22px}
+.atool .al{font-weight:800;font-size:11px;color:var(--ink);line-height:1.2}
+/* 弹窗 */
+.modal-ov{position:fixed;inset:0;z-index:200;background:rgba(20,8,0,.7);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-ov.show{display:flex}
+.modal{width:100%;max-width:var(--page-max);max-height:86vh;overflow-y:auto;background:var(--surface);border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:sheet .3s cubic-bezier(.2,.7,.3,1)}
+@keyframes sheet{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.modal-title{font-family:"Fredoka",sans-serif;font-weight:700;font-size:18px;color:var(--ink);flex:1}
+.modal-x{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink-2);font-size:16px;font-weight:800;flex:0 0 auto}
+.lv-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.lv-tabs::-webkit-scrollbar{display:none}
+.lvt{flex:0 0 auto;font-weight:800;font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.lvt.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;border-color:transparent}
+.ctable{width:100%;border-collapse:collapse;font-size:11.5px}
+.ctable th,.ctable td{padding:8px 3px;text-align:center;border-bottom:1px solid var(--line)}
+.ctable th{color:var(--ink-2);font-weight:800;font-size:10.5px}
+.ctable td:first-child,.ctable th:first-child{text-align:left;font-weight:800;color:var(--ink)}
+.ctable tr.hl td{background:var(--surface-2);color:var(--gold-3);font-weight:800}
+.modal-note{color:var(--ink-2);font-size:11.5px;font-weight:600;margin-top:12px;line-height:1.55}
+.calc-grid{display:flex;flex-direction:column;gap:11px}
+.calc-f label{display:block;font-weight:800;font-size:12px;color:var(--ink-2);margin-bottom:5px}
+.calc-f input{width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-weight:700;color:var(--ink)}
+.calc-f input:focus{outline:none;border-color:var(--gold-2);background:#fff}
+.calc-res{display:none;margin-top:14px;text-align:center;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.calc-res.show{display:block}
+.calc-res .lv{font-family:"Fredoka",sans-serif;font-weight:700;font-size:38px;color:var(--gold-3);line-height:1}
+.calc-res .nt{color:var(--ink-2);font-size:11.5px;font-weight:600;margin-top:6px;line-height:1.5}
+.pyr{display:flex;flex-direction:column;gap:8px}
+.pl{display:flex;align-items:center;gap:11px;border-radius:12px;padding:12px 14px;color:#fff;cursor:pointer;transition:transform .14s;box-shadow:0 8px 18px -12px rgba(0,0,0,.5)}
+.pl:hover{transform:scale(1.02)}
+.pl.active{box-shadow:0 0 0 3px var(--gold-2)}
+.pl .pln{font-family:"Fredoka",sans-serif;font-weight:700;font-size:15px}
+.pl .pld{flex:1;font-size:12px;font-weight:700}
+.pl .plc{font-size:15px;font-weight:800;opacity:.85}
+.pyr-detail{margin-top:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px;display:none}
+.pyr-detail.show{display:block}
+.pyr-detail .pd-desc{color:var(--ink);font-weight:600;font-size:13px;line-height:1.6}
+.pyr-detail .pd-desc strong{font-weight:800}
+.pyr-rates{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.pyr-rates .rc{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 3px;text-align:center}
+.pyr-rates .rk{font-size:9px;color:var(--ink-2);font-weight:700}
+.pyr-rates .rv{font-family:"Fredoka",sans-serif;font-weight:700;font-size:12.5px;color:var(--gold-3);margin-top:2px}
+.pd-ex{background:var(--surface);border-radius:10px;padding:11px;margin-top:8px}
+.pd-ex .exr{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink-2);padding:3px 0}
+.pd-ex .exr.tot{border-top:1px dashed var(--line);margin-top:4px;padding-top:6px;color:var(--gold-3);font-weight:800}
+.pd-tip{margin-top:8px;color:var(--ink-2);font-size:11.5px;font-weight:600;line-height:1.5}
+
+
+.faq-a-in .atable{width:100%;border-collapse:collapse;font-size:11.5px;margin:10px 0}
+.faq-a-in .atable th,.faq-a-in .atable td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}
+.faq-a-in .atable th:first-child,.faq-a-in .atable td:first-child{text-align:left}
+.faq-a-in .atable th{color:var(--ink-2);font-size:10.5px;font-weight:800}
+.faq-a-in .atable td:first-child{font-weight:800;color:var(--ink)}
+.faq-a-in .atable tr.tot td{background:var(--surface-2);color:var(--gold-3);font-weight:800;border-bottom:none}
+.faq-a-in .vslot{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;margin:10px 0;background:#160a03;cursor:pointer;display:grid;place-items:center}
+.faq-a-in .vslot iframe,.faq-a-in .vslot video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.faq-a-in .vslot .vph{display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,220,160,.85);font-size:11px;font-weight:700;z-index:1}
+.faq-a-in .vslot .vplay{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-1),var(--gold-3));color:#5a2c00;box-shadow:0 8px 20px rgba(240,150,10,.6)}
+.faq-a-in .vslot .vplay svg{width:23px;height:23px;margin-left:3px}
+.faq-a-in .open-tier,.faq-a-in .open-net,.faq-a-in .reg-link{cursor:pointer;text-decoration:underline}
+
+</style>
+<style id="bdg-black-gold-theme">
+:root{
+  --brand:#F7BE45!important; --brand-deep:#C98212!important; --brand-bright:#FFE28A!important;
+  --gold-1:#FFF0B8!important; --gold-2:#F7BE45!important; --gold-3:#D88C16!important;
+  --surface:#1A1713!important; --surface-2:#252019!important; --ink:#FFF6E0!important; --ink-2:#C4B08A!important;
+  --line:rgba(247,190,69,.18)!important; --ok:#27C46E!important; --ok-bg:rgba(31,168,92,.16)!important;
+}
+body{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+  background-attachment:fixed!important;
+  color:#FFF6E0!important;
+}
+.bg{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+}
+.bg::before{background:radial-gradient(circle,rgba(247,190,69,.22),transparent 60%)!important;opacity:.45!important}
+.bg::after{background:radial-gradient(circle,rgba(216,140,22,.18),transparent 60%)!important;opacity:.4!important}
+.vignette{background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(0,0,0,.55))!important}
+.top::before{background:rgba(16,14,11,.88)!important;box-shadow:0 6px 20px -8px rgba(0,0,0,.85)!important;border-bottom:1px solid rgba(247,190,69,.18)!important}
+.back{color:#FFF0B8!important;background:rgba(247,190,69,.12)!important;border:1px solid rgba(247,190,69,.32)!important}
+.back:hover{background:rgba(247,190,69,.24)!important}
+.brand #brandTxt{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#F7BE45!important;
+  text-shadow:none!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.75))!important;
+}
+.langtog{background:rgba(255,255,255,.07)!important;border:1px solid rgba(247,190,69,.32)!important}
+.langtog button{color:#C4B08A!important}
+.langtog button.active{background:linear-gradient(180deg,#FFF0B8,#F7BE45)!important;color:#261600!important}
+.hero h1{color:#FFF6E0!important;text-shadow:0 3px 10px rgba(0,0,0,.6)!important}
+.hero h1 b,.hero p b{color:#FFE28A!important}
+.hero p{color:#C4B08A!important}
+.sec-h{color:#FFF0B8!important;text-shadow:none!important}
+.sec-h .dot{box-shadow:0 0 0 4px rgba(247,190,69,.18)!important}
+.sec-sub{color:#C4B08A!important}
+.card,.topic,.faq-item,.step,.panel,.box,.tier,.rule-card,.os-card,.tip,.callout,.cta-card,.table-wrap,.tab-bar,.tabs{
+  background:#1A1713!important;color:#FFF6E0!important;
+  border-color:rgba(247,190,69,.18)!important;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.85), inset 0 0 0 1px rgba(247,190,69,.16)!important;
+}
+.topic-head,.t-head,.faq-q,.step-head,.tier-head{color:#FFF6E0!important}
+.t-ic,.step-num,.step-n,.badge,.num-badge,.ic-box{
+  background:linear-gradient(180deg,#302514,#22190C)!important;
+  color:#F7BE45!important;border:1px solid rgba(247,190,69,.28)!important;
+}
+.chip,.cta-btn,.btn-primary,.go-btn,.dl-btn,.tab.active,.os-tab.active,.mode-btn.active{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;border-color:transparent!important;
+}
+.tab,.os-tab,.mode-btn,.btn-ghost,.copy-btn{
+  background:#252019!important;color:#C4B08A!important;border:1px solid rgba(247,190,69,.22)!important;
+}
+.support{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;box-shadow:0 14px 30px -10px rgba(0,0,0,.85)!important;
+}
+.note,.warn,.info-box,.hint,.sub-box,.example,.code-box{
+  background:#252019!important;border-color:rgba(247,190,69,.22)!important;color:#C4B08A!important;
+}
+.note b,.warn b,.info-box b,.hint b,.card b,.topic b,.step b,.faq-a b{color:#FFF0B8!important}
+table th{background:#252019!important;color:#FFF0B8!important;border-color:rgba(247,190,69,.18)!important}
+table td{color:#C4B08A!important;border-color:rgba(247,190,69,.14)!important}
+.foot,.footer,.footer-text{color:rgba(255,246,224,.65)!important}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="vignette"></div>
+<div class="progress" id="progress"></div>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span id="backTxt">Back</span></a>
+    <div class="brand"><img id="brandImg" alt="BDG"><span id="brandTxt">BDG</span></div>
+    <div class="langtog" id="langtog"><button data-lang="en" class="active">EN</button><button data-lang="hi">हिं</button></div>
+  </header>
+
+  <section class="hero"><h1 id="pageTitle"></h1><p id="pageSub"></p></section>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panel"></div>
+
+  <a class="support ripple" id="supportBtn" href="#" target="_blank" rel="noopener">
+    <span class="glow"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M20 19a5 5 0 0 1-5 4h-2"/></svg>
+    <span id="supportTxt">Live Support</span>
+  </a>
+  <div class="foot">© <span id="year"></span> BDG · Official</div>
+</div>
+
+
+<div class="modal-ov" id="m-tier"><div class="modal">
+  <div class="modal-head"><span class="modal-title" id="tierTitle"></span><button class="modal-x" onclick="closeM('m-tier')">✕</button></div>
+  <div class="lv-tabs" id="lvTabs"></div>
+  <table class="ctable"><thead id="cthead"></thead><tbody id="ctbody"></tbody></table>
+  <div class="modal-note" id="tierNote"></div>
+</div></div>
+<div class="modal-ov" id="m-calc"><div class="modal">
+  <div class="modal-head"><span class="modal-title" id="calcTitle"></span><button class="modal-x" onclick="closeM('m-calc')">✕</button></div>
+  <div class="calc-grid" id="calcGrid"></div>
+  <div class="calc-res" id="calcRes"><div class="lv" id="calcLv">L0</div><div class="nt" id="calcNt"></div><div id="calcTable"></div></div>
+</div></div>
+<div class="modal-ov" id="m-net"><div class="modal">
+  <div class="modal-head"><span class="modal-title" id="netTitle"></span><button class="modal-x" onclick="closeM('m-net')">✕</button></div>
+  <div class="pyr" id="pyr"></div>
+  <div class="pyr-detail" id="pyrDetail"></div>
+</div></div>
+
+<script>
+/* 代理 FAQ 数据（从代理页整合，双语；改文案在这里） */
+const DATA = [{"id":"join","icon":"🚀","name":{"en":"How to Join","hi":"कैसे जुड़ें"},"tag":{"en":"Step 01","hi":"Step 01"},"h2":{"en":"Register & Become an Agent — Start Earning Today","hi":"रजिस्टर करें और एजेंट बनें — आज से कमाई शुरू"},"p":{"en":"No approval, no fees, no referral needed. The moment you register a BDG account, your agent status is instantly activated.","hi":"कोई अनुमोदन नहीं, कोई शुल्क नहीं, कोई रेफरल नहीं। BDG में रजिस्टर होते ही आपकी एजेंट स्थिति तुरंत सक्रिय हो जाती है।"},"faqs":[{"q":{"en":"Do I need to pay or get a referral to become an agent?","hi":"क्या एजेंट बनने के लिए पैसे देने या किसी का रेफरल लेना जरूरी है?"},"a":{"en":"<p><strong>Absolutely not.</strong> Once you register, your agent status is automatically activated — no hidden conditions whatsoever.</p> <p><span class=\"tag tag-green\">✓ Free to join</span><span class=\"tag tag-green\">✓ No referral needed</span><span class=\"tag tag-green\">✓ No minimum deposit</span><span class=\"tag tag-green\">✓ Instant activation</span></p>","hi":"<p><strong>बिल्कुल नहीं।</strong> रजिस्टर करते ही आपकी एजेंट स्थिति अपने आप सक्रिय हो जाती है — कोई छिपी शर्त नहीं।</p> <p><span class=\"tag tag-green\">✓ मुफ्त जॉइन</span><span class=\"tag tag-green\">✓ रेफरल की जरूरत नहीं</span><span class=\"tag tag-green\">✓ न्यूनतम जमा नहीं</span><span class=\"tag tag-green\">✓ तुरंत सक्रिय</span></p>"}},{"q":{"en":"How do I go from registration to earning?","hi":"रजिस्टर से कमाई तक का प्रोसेस क्या है?"},"a":{"en":"<div class=\"steps\"> <div class=\"step\"><div class=\"sn\">1</div><div class=\"sb\"><strong><a class=\"reg-link\" href=\"#\" target=\"_blank\" rel=\"noopener\">Register a BDG Account ↗</a></strong><span>Click the link to register. Agent status is activated instantly.</span></div></div> <div class=\"step\"><div class=\"sn\">2</div><div class=\"sb\"><strong>Log in and tap \"Earn\"</strong><span>Find it in the bottom navigation — this is your agent data centre</span></div></div> <div class=\"step\"><div class=\"sn\">3</div><div class=\"sb\"><strong>▶ Get Your Exclusive Referral Link</strong><span>Tap to watch the tutorial video. The system tracks every registration automatically.</span></div></div> <div class=\"vslot\"></div><div class=\"step\"><div class=\"sn\">4</div><div class=\"sb\"><strong>Promote → Commission Auto-Credited</strong><span>When your downline recharges or bets, commission is credited at 1AM the next day</span></div></div> </div>","hi":"<div class=\"steps\"> <div class=\"step\"><div class=\"sn\">1</div><div class=\"sb\"><strong><a class=\"reg-link\" href=\"#\" target=\"_blank\" rel=\"noopener\">BDG अकाउंट रजिस्टर करें ↗</a></strong><span>लिंक पर क्लिक करें और रजिस्टर करें। एजेंट स्थिति तुरंत सक्रिय हो जाती है।</span></div></div> <div class=\"step\"><div class=\"sn\">2</div><div class=\"sb\"><strong>लॉगिन करें और \"Earn\" टैप करें</strong><span>नीचे के नेविगेशन में मिलेगा — यही आपका एजेंट डेटा सेंटर है</span></div></div> <div class=\"step\"><div class=\"sn\">3</div><div class=\"sb\"><strong>▶ अपना विशेष रेफरल लिंक पाएं</strong><span>ट्यूटोरियल वीडियो देखने के लिए टैप करें।</span></div></div> <div class=\"vslot\"></div><div class=\"step\"><div class=\"sn\">4</div><div class=\"sb\"><strong>प्रमोट करें → कमीशन अपने आप जमा</strong><span>जब आपकी डाउनलाइन रिचार्ज या बेट करे, कमीशन अगले दिन रात 1 बजे जमा होता है</span></div></div> </div>"}},{"q":{"en":"What promotional tools does the platform provide?","hi":"प्लेटफॉर्म एजेंट को कौन से प्रचार टूल देता है?"},"a":{"en":"<div class=\"tools\"> <div class=\"tool\"><div class=\"tool-icon\">🎯</div><div><div class=\"tool-name\">Generous Ad Budget</div><div class=\"tool-desc\">BDG covers all your advertising costs — as long as you promote in good faith.</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">🛠️</div><div><div class=\"tool-name\">Strong Tech Support</div><div class=\"tool-desc\">Got an idea? Our tech team will work to make it happen for you.</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">💎</div><div><div class=\"tool-name\">Transparent Payouts</div><div class=\"tool-desc\">Unlike shady operators, every commission we owe you is fully transparent.</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">🎁</div><div><div class=\"tool-name\">Rich Agent Support</div><div class=\"tool-desc\">Daily-salary rewards / video production fees / ad budget / head-count bonuses… promote seriously and we bring them to you.</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">🧑‍🏫</div><div><div class=\"tool-name\">Experienced Mentors</div><div class=\"tool-desc\">Whether it is attracting attention or maximising earnings, our mentors guide you.</div></div></div> </div>","hi":"<div class=\"tools\"> <div class=\"tool\"><div class=\"tool-icon\">🎯</div><div><div class=\"tool-name\">भरपूर विज्ञापन बजट</div><div class=\"tool-desc\">जब तक आप सच्चे मन से प्रमोट करें, BDG आपके सभी विज्ञापन खर्च उठाता है।</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">🛠️</div><div><div class=\"tool-name\">मजबूत तकनीकी सहायता</div><div class=\"tool-desc\">कोई भी आइडिया हो — हमारी टेक टीम उसे साकार करने में आपकी मदद करेगी।</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">💎</div><div><div class=\"tool-name\">पारदर्शी भुगतान</div><div class=\"tool-desc\">घटिया कंपनियों के विपरीत, आपका बनता हर कमीशन पूरी तरह पारदर्शी है।</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">🎁</div><div><div class=\"tool-name\">भरपूर एजेंट सपोर्ट</div><div class=\"tool-desc\">डेली-सैलरी रिवॉर्ड / वीडियो प्रोडक्शन फीस / विज्ञापन बजट / हेड-काउंट बोनस… गंभीरता से प्रमोट करें, ये सब हम खुद देंगे।</div></div></div> <div class=\"tool\"><div class=\"tool-icon\">🧑‍🏫</div><div><div class=\"tool-name\">अनुभवी मेंटर</div><div class=\"tool-desc\">ध्यान आकर्षित करना हो या कमाई अधिकतम करना — हमारे मेंटर आपका मार्गदर्शन करेंगे।</div></div></div> </div>"}}]},{"id":"earn","icon":"💰","name":{"en":"How Much Can I Earn","hi":"कितना कमाऊंगा"},"tag":{"en":"Step 02","hi":"Step 02"},"h2":{"en":"The Bigger Your Team, the More You Earn Every Day","hi":"टीम जितनी बड़ी, हर दिन उतनी ज्यादा कमाई"},"p":{"en":"BDG commissions are settled daily. Whatever your team did yesterday gets paid out at 1AM today — fully automatic, passive income.","hi":"BDG का कमीशन रोज़ सेटल होता है। कल आपकी टीम ने जो किया, वो आज रात 1 बजे आपके खाते में आ जाता है — पूरी तरह ऑटोमैटिक।"},"faqs":[{"q":{"en":"How exactly is commission calculated?","hi":"कमीशन की गणना आखिर कैसे होती है?"},"a":{"en":"<p>Every day the system tallies your entire team's <strong>previous day recharge count + total recharge amount + valid betting volume</strong>, then automatically matches the corresponding commission rate from the 9-tier table.</p>  <div class=\"ic-row\"> <div class=\"ic\"><div class=\"ic-label\">Commission Tiers</div><div class=\"ic-val\">9 Levels</div><div class=\"ic-note\">Higher performance = higher tier</div></div> <div class=\"ic\"><div class=\"ic-label\">Tier Update</div><div class=\"ic-val\">Daily</div><div class=\"ic-note\">Based on previous day's performance</div></div> </div> <p><a href=\"#\" class=\"open-tier\">→ View Full Commission Tier Chart</a></p>","hi":"<p>हर दिन सिस्टम आपकी पूरी टीम के <strong>पिछले दिन के रिचार्ज की संख्या + कुल रिचार्ज राशि + वैध बेटिंग वॉल्यूम</strong> की गणना करता है, फिर 9-स्तरीय तालिका से संगत कमीशन दर स्वचालित रूप से मिलाता है।</p>  <div class=\"ic-row\"> <div class=\"ic\"><div class=\"ic-label\">कमीशन स्तर</div><div class=\"ic-val\">9 लेवल</div><div class=\"ic-note\">अधिक प्रदर्शन = उच्च स्तर</div></div> <div class=\"ic\"><div class=\"ic-label\">स्तर अपडेट</div><div class=\"ic-val\">प्रतिदिन</div><div class=\"ic-note\">पिछले दिन के प्रदर्शन पर आधारित</div></div> </div> <p><a href=\"#\" class=\"open-tier\">→ पूरा कमीशन स्तर चार्ट देखें</a></p>"}},{"q":{"en":"What does 6-level downline mean? Do I earn from all levels?","hi":"6 लेवल डाउनलाइन का मतलब क्या है? क्या सभी से पैसे मिलते हैं?"},"a":{"en":"<p>People you invite are Level 1. People they invite are Level 2… all the way down to Level 6. <strong>Every level's recharge and betting counts toward your team performance</strong>, boosting your tier and earning you commission.</p> <p><a href=\"#\" class=\"open-net\">Tap to view the 6-level network diagram 👇</a></p>","hi":"<p>आप जिन्हें आमंत्रित करते हैं वे लेवल 1 हैं। वे जिन्हें आमंत्रित करते हैं वे लेवल 2... सभी तरह से लेवल 6 तक। <strong>हर लेवल का रिचार्ज और बेटिंग आपकी टीम के प्रदर्शन में गिना जाता है</strong>, जो आपका स्तर बढ़ाता है और आपको कमीशन दिलाता है।</p> <p><a href=\"#\" class=\"open-net\">6-लेवल नेटवर्क आरेख देखने के लिए टैप करें 👇</a></p>"}},{"q":{"en":"Give me a real example — how much can I make?","hi":"एक असली उदाहरण दें — कितना कमाया जा सकता है?"},"a":{"en":"<p>Example using <strong>Daily Commission Level L4 · Electronic Games</strong>, assuming 6 levels of team valid betting totalling <strong>₹8,000,000</strong> (deeper levels have more members):</p><table class=\"atable\"><thead><tr><th>Level</th><th>Valid Betting</th><th>L4 Rate</th><th>Commission</th></tr></thead><tbody><tr><td>Level 1</td><td>₹200,000</td><td>0.75%</td><td>₹1,500</td></tr><tr><td>Level 2</td><td>₹400,000</td><td>0.32%</td><td>₹1,280</td></tr><tr><td>Level 3</td><td>₹700,000</td><td>0.161%</td><td>₹1,127</td></tr><tr><td>Level 4</td><td>₹1,100,000</td><td>0.07%</td><td>₹770</td></tr><tr><td>Level 5</td><td>₹1,600,000</td><td>0.03%</td><td>₹480</td></tr><tr><td>Level 6</td><td>₹4,000,000</td><td>0.013%</td><td>₹520</td></tr><tr class=\"tot\"><td>Total</td><td>₹8,000,000</td><td>—</td><td>₹5,677</td></tr></tbody></table><div class=\"pd-tip\">💡 Level 6 has the largest betting volume — the true power of a 6-level network. Figures are illustrative only.</div>","hi":"<p><strong>दैनिक कमीशन लेवल L4 · इलेक्ट्रॉनिक गेम्स</strong> का उदाहरण, मानते हुए 6 लेवल की टीम वैध बेटिंग कुल <strong>₹8,000,000</strong> (गहरे लेवल में ज्यादा सदस्य):</p><table class=\"atable\"><thead><tr><th>लेवल</th><th>वैध बेटिंग</th><th>L4 दर</th><th>कमीशन</th></tr></thead><tbody><tr><td>लेवल 1</td><td>₹200,000</td><td>0.75%</td><td>₹1,500</td></tr><tr><td>लेवल 2</td><td>₹400,000</td><td>0.32%</td><td>₹1,280</td></tr><tr><td>लेवल 3</td><td>₹700,000</td><td>0.161%</td><td>₹1,127</td></tr><tr><td>लेवल 4</td><td>₹1,100,000</td><td>0.07%</td><td>₹770</td></tr><tr><td>लेवल 5</td><td>₹1,600,000</td><td>0.03%</td><td>₹480</td></tr><tr><td>लेवल 6</td><td>₹4,000,000</td><td>0.013%</td><td>₹520</td></tr><tr class=\"tot\"><td>कुल</td><td>₹8,000,000</td><td>—</td><td>₹5,677</td></tr></tbody></table><div class=\"pd-tip\">💡 लेवल 6 में सबसे ज्यादा बेटिंग वॉल्यूम — यही 6-लेवल नेटवर्क की असली ताकत है। आंकड़े केवल उदाहरण हैं।</div>"}}]},{"id":"cash","icon":"💸","name":{"en":"How to Withdraw","hi":"पैसे कैसे निकालें"},"tag":{"en":"Step 03","hi":"Step 03"},"h2":{"en":"Auto-Credited at 1AM — Withdraw from Just ₹100","hi":"रात 1 बजे अपने आप जमा — सिर्फ ₹100 से निकासी"},"p":{"en":"Commission is auto-settled every day at 1AM into your account balance. No manual request needed, and zero wagering requirements.","hi":"कमीशन हर रात 1 बजे आपके खाते में अपने आप जमा होता है। कोई मैन्युअल अनुरोध नहीं, और कोई बेटिंग शर्त नहीं।"},"faqs":[{"q":{"en":"When will commission be credited to my account?","hi":"कमीशन मेरे खाते में कब जमा होगा?"},"a":{"en":"<p>Every day at <strong>1:00 AM</strong>, the system automatically settles the previous day's team performance. Commission is credited directly to your BDG account balance — <strong>no action required</strong>.</p> <div class=\"ic-row\"> <div class=\"ic\"><div class=\"ic-label\">Settlement Time</div><div class=\"ic-val\">Daily 1:00 AM</div><div class=\"ic-note\">Auto-settled, no request needed</div></div> <div class=\"ic\"><div class=\"ic-label\">Credited To</div><div class=\"ic-val\">Account Balance</div><div class=\"ic-note\">BDG member wallet</div></div> </div>","hi":"<p>हर दिन <strong>रात 1:00 बजे</strong>, सिस्टम पिछले दिन के टीम प्रदर्शन को अपने आप सेटल करता है। कमीशन सीधे आपके BDG खाते की शेष राशि में जमा होता है — <strong>कोई कार्रवाई आवश्यक नहीं</strong>।</p> <div class=\"ic-row\"> <div class=\"ic\"><div class=\"ic-label\">सेटलमेंट समय</div><div class=\"ic-val\">रोज़ 1:00 AM</div><div class=\"ic-note\">स्वचालित, कोई अनुरोध नहीं</div></div> <div class=\"ic\"><div class=\"ic-label\">जमा होगा</div><div class=\"ic-val\">खाते में</div><div class=\"ic-note\">BDG सदस्य वॉलेट</div></div> </div>"}},{"q":{"en":"What is the minimum withdrawal? Any restrictions?","hi":"न्यूनतम निकासी क्या है? कोई प्रतिबंध है?"},"a":{"en":"<p>Once your balance reaches <strong>₹100</strong>, you can withdraw. <strong>No wagering requirements</strong> — withdraw as soon as it's credited.</p> <div class=\"ic-row\"> <div class=\"ic\"><div class=\"ic-label\">Minimum Withdrawal</div><div class=\"ic-val\">₹ 100</div><div class=\"ic-note\">Indian Rupees</div></div> <div class=\"ic\"><div class=\"ic-label\">Wagering Requirement</div><div class=\"ic-val\">None</div><div class=\"ic-note\">Zero restrictions, withdraw anytime</div></div> </div>","hi":"<p>जैसे ही आपकी शेष राशि <strong>₹100</strong> हो जाए, आप निकाल सकते हैं। <strong>कोई बेटिंग शर्त नहीं</strong> — जमा होते ही निकालें।</p> <div class=\"ic-row\"> <div class=\"ic\"><div class=\"ic-label\">न्यूनतम निकासी</div><div class=\"ic-val\">₹ 100</div><div class=\"ic-note\">भारतीय रुपए</div></div> <div class=\"ic\"><div class=\"ic-label\">बेटिंग शर्त</div><div class=\"ic-val\">कोई नहीं</div><div class=\"ic-note\">कोई प्रतिबंध नहीं, कभी भी निकालें</div></div> </div>"}},{"q":{"en":"What payment methods are supported?","hi":"कौन से भुगतान तरीके समर्थित हैं?"},"a":{"en":"<p>Commission goes directly into your BDG account balance. Withdrawals support all payment channels available on the platform. Contact live support to confirm the latest available methods.</p> <p>💡 When binding a payment method, ensure the details match your account's verified name to avoid withdrawal issues.</p>","hi":"<p>कमीशन सीधे आपके BDG खाते की शेष राशि में जाता है। निकासी प्लेटफॉर्म पर उपलब्ध सभी भुगतान चैनलों का समर्थन करती है। नवीनतम उपलब्ध तरीकों की पुष्टि के लिए लाइव सपोर्ट से संपर्क करें।</p> <p>💡 भुगतान विधि बाँधते समय, सुनिश्चित करें कि विवरण आपके खाते के सत्यापित नाम से मेल खाता हो।</p>"}}]},{"id":"manage","icon":"📊","name":{"en":"How to Manage","hi":"कैसे मैनेज करें"},"tag":{"en":"Step 04","hi":"Step 04"},"h2":{"en":"Your Member Account IS Your Agent Dashboard","hi":"आपका मेंबर अकाउंट ही आपका एजेंट डैशबोर्ड है"},"p":{"en":"No separate agent portal needed. Just log in and tap \"Earn\" — all your team data, commission details, and promo tools are right there.","hi":"कोई अलग एजेंट पोर्टल नहीं। बस लॉगिन करें और \"Earn\" पर टैप करें — आपकी पूरी टीम डेटा, कमीशन विवरण और प्रचार टूल वहीं हैं।"},"faqs":[{"q":{"en":"Where is the agent dashboard? Do I need to register separately?","hi":"एजेंट डैशबोर्ड कहाँ है? क्या अलग से रजिस्टर करना होगा?"},"a":{"en":"<p>No separate registration needed. Your member account <strong>is also your agent account</strong>. After logging in, tap <strong>\"Earn\"</strong> in the bottom navigation to access your agent data centre.</p>","hi":"<p>अलग से रजिस्टर करने की जरूरत नहीं। आपका मेंबर अकाउंट <strong>ही आपका एजेंट अकाउंट है</strong>। लॉगिन करने के बाद, नीचे के नेविगेशन में <strong>\"Earn\"</strong> टैप करें।</p>"}},{"q":{"en":"What data can I see in Earn?","hi":"Earn में कौन सा डेटा देख सकते हैं?"},"a":{"en":"<ul> <li><strong>Team Size</strong> — Member count and activity across all levels</li> <li><strong>Commission Breakdown</strong> — Source and amount of each daily commission</li> <li><strong>Current Rebate Rate</strong> — Real-time display of your current tier today</li> <li><strong>Promo Tools</strong> — One-tap access to your link, QR code, and banners</li> </ul> ","hi":"<ul> <li><strong>टीम आकार</strong> — सभी लेवल में सदस्य संख्या और गतिविधि</li> <li><strong>कमीशन विवरण</strong> — प्रत्येक दैनिक कमीशन का स्रोत और राशि</li> <li><strong>वर्तमान रिबेट दर</strong> — आज आपके मौजूदा स्तर का रियल-टाइम डिस्प्ले</li> <li><strong>प्रचार टूल</strong> — लिंक, QR कोड और बैनर तक एक-टैप पहुँच</li> </ul> "}},{"q":{"en":"How do I know who registered through my link?","hi":"कैसे पता चलेगा कि कौन मेरे लिंक से रजिस्टर हुआ?"},"a":{"en":"<p>Every agent has a <strong>unique exclusive referral link</strong>. Anyone who registers through your link is automatically linked to your account. In the Earn section you can see all your downline members' registration dates, recharge history, and more.</p>","hi":"<p>हर एजेंट के पास एक <strong>अद्वितीय विशेष रेफरल लिंक</strong> होता है। आपके लिंक से रजिस्टर करने वाला कोई भी व्यक्ति स्वचालित रूप से आपके खाते से जुड़ जाता है। Earn सेक्शन में आप अपने सभी डाउनलाइन सदस्यों की रजिस्ट्रेशन तारीखें, रिचार्ज इतिहास आदि देख सकते हैं।</p>"}}]},{"id":"reward","icon":"🎁","name":{"en":"Rewards","hi":"पुरस्कार नीति"},"tag":{"en":"Bonus","hi":"Bonus"},"h2":{"en":"Beyond Commission — Multiple Extra Agent Rewards Await","hi":"कमीशन के अलावा — कई और एजेंट पुरस्कार आपका इंतजार कर रहे हैं"},"p":{"en":"BDG offers a full support package for active agents to reduce costs and multiply earnings.","hi":"BDG सक्रिय एजेंटों के लिए एक पूरा सपोर्ट पैकेज प्रदान करता है जो लागत कम करता है और कमाई बढ़ाता है।"},"faqs":[{"q":{"en":"What is the \"Agent Limited-Time Invitation Event\"? What if I miss it?","hi":"\"एजेंट सीमित समय आमंत्रण इवेंट\" क्या है? अगर मिस हो जाए तो?"},"a":{"en":"<p>BDG periodically launches <strong>limited-time invitation events</strong>. New users who register through your link and complete specified tasks during the event period earn extra rewards — <strong>both you and the new user benefit</strong>.</p> <p><span class=\"tag tag-go\">Limited Time</span><span class=\"tag tag-pu\">Two-Way Rewards</span><span class=\"tag tag-pink\">Growth Booster</span></p> <p>📢 Events are subject to real-time platform announcements. Follow official channels to participate first.</p>","hi":"<p>BDG समय-समय पर <strong>सीमित समय के आमंत्रण इवेंट</strong> लॉन्च करता है। इवेंट के दौरान आपके लिंक से रजिस्टर करने वाले और निर्दिष्ट कार्य पूरे करने वाले नए उपयोगकर्ताओं को अतिरिक्त पुरस्कार मिलते हैं — <strong>आप दोनों को फायदा</strong>।</p> <p><span class=\"tag tag-go\">सीमित समय</span><span class=\"tag tag-pu\">दोतरफा पुरस्कार</span><span class=\"tag tag-pink\">ग्रोथ बूस्टर</span></p> <p>📢 इवेंट प्लेटफॉर्म की रियल-टाइम घोषणाओं के अधीन हैं। पहले भाग लेने के लिए आधिकारिक चैनल फॉलो करें।</p>"}},{"q":{"en":"How do I apply for these rewards? Am I eligible now?","hi":"ये पुरस्कार कैसे प्राप्त करें? क्या मैं अभी पात्र हूं?"},"a":{"en":"<p>Thresholds and application methods for each reward are subject to the platform's latest rules. We recommend <strong>contacting BDG live support directly</strong> — they'll give you specific guidance based on your account.</p> <p>💡 Daily salary and ad fee support are typically for high-activity agents. Consistent promotion is key to enjoying these benefits.</p>","hi":"<p>प्रत्येक पुरस्कार की सीमाएं और आवेदन विधियां प्लेटफॉर्म के नवीनतम नियमों के अधीन हैं। हम <strong>BDG लाइव सपोर्ट से सीधे संपर्क करने</strong> की सलाह देते हैं — वे आपके खाते के आधार पर विशिष्ट मार्गदर्शन देंगे।</p> <p>💡 दैनिक वेतन और विज्ञापन शुल्क समर्थन आमतौर पर उच्च-गतिविधि एजेंटों के लिए होता है। इन लाभों का आनंद लेने की कुंजी निरंतर प्रमोशन है।</p>"}}]},{"id":"other","icon":"❓","name":{"en":"Other FAQs","hi":"अन्य प्रश्न"},"tag":{"en":"Rules","hi":"Rules"},"h2":{"en":"Read These Rules Before You Start","hi":"शुरू करने से पहले ये नियम जरूर पढ़ें"},"p":{"en":"Most agents earn smoothly, but one action can zero out all your commissions instantly — know this in advance to protect your earnings.","hi":"ज्यादातर एजेंट आसानी से कमाते हैं, लेकिन एक गलती सारा कमीशन तुरंत खत्म कर सकती है — पहले से जानें, अपनी कमाई सुरक्षित रखें।"},"faqs":[{"q":{"en":"Under what circumstances will my commission be cancelled?","hi":"किन परिस्थितियों में मेरा कमीशन रद्द हो सकता है?"},"a":{"en":"<div class=\"warn\"><div class=\"warn-icon\">🚫</div><div><p><strong>Fake Invitations</strong>: Registering multiple accounts from the same device or IP address is automatically detected. All related accounts will have their commissions permanently cancelled and be banned.</p></div></div> <p>Inviting only genuine new users is the only way to protect your earnings.</p>","hi":"<div class=\"warn\"><div class=\"warn-icon\">🚫</div><div><p><strong>नकली आमंत्रण</strong>: एक ही डिवाइस या IP पते से कई अकाउंट रजिस्टर करना स्वचालित रूप से पहचाना जाता है। सभी संबंधित खातों का कमीशन स्थायी रूप से रद्द कर दिया जाएगा और उन्हें प्रतिबंधित कर दिया जाएगा।</p></div></div> <p>केवल वास्तविक नए उपयोगकर्ताओं को आमंत्रित करना ही आपकी कमाई सुरक्षित रखने का एकमात्र तरीका है।</p>"}},{"q":{"en":"Can I have multiple agent accounts?","hi":"क्या मेरे पास कई एजेंट अकाउंट हो सकते हैं?"},"a":{"en":"<p><strong>No.</strong> Each person may only hold one BDG account. Accounts sharing the same device or IP will be flagged as duplicates, with commissions forfeited and accounts permanently banned.</p>","hi":"<p><strong>नहीं।</strong> प्रत्येक व्यक्ति केवल एक BDG अकाउंट रख सकता है। एक ही डिवाइस या IP साझा करने वाले खातों को डुप्लिकेट के रूप में चिह्नित किया जाएगा, कमीशन जब्त किया जाएगा और खातों पर स्थायी प्रतिबंध लगाया जाएगा।</p>"}},{"q":{"en":"Does commission expire? Will it disappear if I do not withdraw?","hi":"क्या कमीशन की समय-सीमा होती है? लंबे समय तक न निकालने पर क्या होगा?"},"a":{"en":"<p>Under normal circumstances, commissions are <strong>valid indefinitely and do not expire automatically</strong>. No wagering requirements — withdraw anytime once you reach ₹100. As long as you operate compliantly, your earnings are always safe.</p>","hi":"<p>सामान्य परिस्थितियों में, कमीशन <strong>अनिश्चित काल के लिए वैध है और स्वचालित रूप से समाप्त नहीं होता</strong>। कोई बेटिंग शर्त नहीं — ₹100 पहुँचने पर कभी भी निकालें। जब तक आप नियमानुसार काम करते हैं, आपकी कमाई हमेशा सुरक्षित है।</p>"}},{"q":{"en":"How do I contact support if I have a problem?","hi":"समस्या होने पर सपोर्ट से कैसे संपर्क करें?"},"a":{"en":"<p>For assistance, please <strong>contact your official upline mentor</strong>. If you cannot find your upline's contact information, please reach out to live support and we will assist you.</p> <p>⚠️ Always use official channels. Beware of impersonation scams.</p>","hi":"<p>सहायता के लिए, कृपया <strong>अपने आधिकारिक अपलाइन मेंटर से संपर्क करें</strong>। यदि आप अपने अपलाइन की संपर्क जानकारी नहीं पा सकते, तो लाइव सपोर्ट से संपर्क करें।</p> <p>⚠️ हमेशा आधिकारिक चैनल का उपयोग करें। प्रतिरूपण घोटालों से सावधान रहें।</p>"}}]}];
+
+/* ===== 通用逻辑 ===== */
+const API_BASE="";
+const REF_VIDEO="/videos/invite-code.mp4";          // Q2 第3步下方视频（YouTube 或 mp4；留空=占位）
+let MAIN_URL="https://BDG.pro";  // 注册主链接兜底，随后从 /api/domains 更新
+const SUPPORT_FALLBACK="https://t.me/wwwBDGbot";
+const HEAD={ title:{en:"Agent Guide",hi:"एजेंट गाइड"}, sub:{en:"Share once, earn passive income across 6 levels",hi:"एक बार शेयर करें, 6 लेवल की पैसिव इनकम पाएं"} };
+const UI={ back:{en:"Back",hi:"वापस"}, support:{en:"24/7 Live Support",hi:"24/7 लाइव सहायता"} };
+let lang="en", active=0;
+try{ const s=localStorage.getItem("dw_lang"); if(s==="en"||s==="hi") lang=s; }catch(_){}
+const pick=o=>(o?(o[lang]??o.en??""):"");
+const esc=v=>String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+document.getElementById("year").textContent=new Date().getFullYear();
+
+(function(){const bi=document.getElementById("brandImg"),bt=document.getElementById("brandTxt");
+  bi.onload=()=>{bi.style.display="block";bt.style.display="none";};bi.onerror=()=>{bi.style.display="none";};bi.src="";})();
+
+function ytId2(u){var m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);return m?m[1]:null;}
+function renderRefVideo(){var el=document.querySelector('#panel .vslot');if(!el)return;
+  if(!REF_VIDEO){el.innerHTML='<div class="vph"><div class="vplay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>'+(lang==='hi'?'वीडियो जल्द आएगा':'Video coming soon')+'</div>';el.dataset.empty="1";return;}
+  el.innerHTML='<div class="vph"><div class="vplay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div>';el.dataset.empty="";}
+function agentTools(){var T=lang==='hi'?['कमीशन टियर','कैलकुलेटर','6-लेवल नेटवर्क']:['Commission Tiers','Calculator','6-Level Network'];return '<div class="agent-tools"><button class="atool ripple" onclick="openM(\'m-tier\')"><span class="ai">📊</span><span class="al">'+T[0]+'</span></button><button class="atool ripple" onclick="openM(\'m-calc\')"><span class="ai">🧮</span><span class="al">'+T[1]+'</span></button><button class="atool ripple" onclick="openM(\'m-net\')"><span class="ai">🌐</span><span class="al">'+T[2]+'</span></button></div>';}
+const chev=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`;
+
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=DATA.map((t,i)=>`
+    <button class="tabpill${i===active?" active":""}" data-i="${i}"><span class="em">${t.icon||""}</span>${esc(pick(t.name))}</button>`).join("");
+}
+function renderPanel(){
+  const t=DATA[active]; if(!t){document.getElementById("panel").innerHTML="";return;}
+  const faqs=t.faqs.map((f,i)=>`
+    <div class="faq-item">
+      <button class="faq-q ripple"><span class="faq-num">Q${i+1}</span><span class="txt">${esc(pick(f.q))}</span><span class="faq-chev">${chev}</span></button>
+      <div class="faq-a"><div class="faq-a-in">${pick(f.a)}</div></div>
+    </div>`).join("");
+  document.getElementById("panel").innerHTML=`
+    <div class="p-hero">
+      <div class="p-h2">${esc(pick(t.h2))}</div>
+      <p class="p-p">${esc(pick(t.p))}</p>
+    </div>
+    ${t.id==='earn'?agentTools():""}
+    <div class="faq">${faqs}</div>`;
+  renderRefVideo();
+}
+function render(){
+  document.getElementById("pageTitle").textContent=pick(HEAD.title);
+  document.getElementById("pageSub").textContent=pick(HEAD.sub);
+  document.getElementById("backTxt").textContent=UI.back[lang];
+  document.getElementById("supportTxt").textContent=UI.support[lang];
+  renderTabs(); renderPanel();
+}
+document.getElementById("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("[data-i]"); if(!b) return;
+  active=+b.dataset.i; renderTabs(); renderPanel();
+  document.getElementById("panel").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.getElementById("panel").addEventListener("click",e=>{
+  const reg=e.target.closest(".reg-link"); if(reg){e.preventDefault();window.open(MAIN_URL,"_blank","noopener");return;}
+  const ot=e.target.closest(".open-tier"); if(ot){e.preventDefault();if(window.openM)openM("m-tier");return;}
+  const on=e.target.closest(".open-net"); if(on){e.preventDefault();if(window.openM)openM("m-net");return;}
+  const vs=e.target.closest(".vslot"); if(vs){ if(vs.dataset.empty==="1"||!REF_VIDEO)return; var id=ytId2(REF_VIDEO); vs.innerHTML=id?'<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe>':'<video src="'+REF_VIDEO+'" controls autoplay playsinline></video>'; return; }
+  const q=e.target.closest(".faq-q"); if(!q) return;
+  const item=q.closest(".faq-item");
+  const wasOpen=item.classList.contains("open");
+  document.querySelectorAll("#panel .faq-item.open").forEach(it=>it.classList.remove("open"));
+  if(!wasOpen) item.classList.add("open");
+});
+function setLang(l){
+  lang=l; try{localStorage.setItem("dw_lang",l);}catch(_){}
+  document.documentElement.lang=l; document.body.classList.toggle("lang-hi",l==="hi");
+  document.querySelectorAll("#langtog button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  render();
+}
+document.getElementById("langtog").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)setLang(b.dataset.lang);});
+
+(async()=>{try{const r=await fetch(API_BASE+"/api/domains",{cache:"no-store"});const d=await r.json();if(d&&d.ok&&d.main)MAIN_URL=d.main;}catch(_){}})();
+(async()=>{let href=SUPPORT_FALLBACK;try{const r=await fetch(API_BASE+"/api/content",{cache:"no-store"});const d=await r.json();if(d&&d.ok&&d.support)href=d.support;}catch(_){}
+  document.getElementById("supportBtn").href=href;})();
+
+const prog=document.getElementById("progress"),topBar=document.getElementById("top");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%";topBar.classList.toggle("stuck",h.scrollTop>8);},{passive:true});
+addEventListener("pointerdown",e=>{const el=e.target.closest(".ripple");if(!el)return;const r=el.getBoundingClientRect(),rp=document.createElement("span");rp.className="rp";const s=Math.max(r.width,r.height)*2;rp.style.width=rp.style.height=s+"px";rp.style.left=(e.clientX-r.left)+"px";rp.style.top=(e.clientY-r.top)+"px";el.appendChild(rp);setTimeout(()=>rp.remove(),600);});
+
+setLang(lang);
+</script>
+
+<script>
+(function(){
+  const L=()=>document.body.classList.contains('lang-hi')?'hi':'en';
+  const LV_DATA={
+  L0:{彩票:[0.5,0.15,0.067,0.022,0.007,0.002,0.748],电子:[0.5,0.15,0.067,0.022,0.007,0.002,0.748],真人:[0.3,0.1,0.033,0.011,0.004,0.001,0.449],体育:[0.3,0.1,0.033,0.011,0.004,0.001,0.449],棋牌:[0.3,0.1,0.033,0.011,0.004,0.001,0.449]},
+  L1:{彩票:[0.6,0.201,0.083,0.029,0.01,0.003,0.926],电子:[0.6,0.201,0.083,0.029,0.01,0.003,0.926],真人:[0.35,0.121,0.042,0.014,0.005,0.002,0.534],体育:[0.35,0.121,0.042,0.014,0.005,0.002,0.534],棋牌:[0.35,0.121,0.042,0.014,0.005,0.002,0.534]},
+  L2:{彩票:[0.65,0.238,0.111,0.043,0.016,0.006,1.064],电子:[0.65,0.238,0.111,0.043,0.016,0.006,1.064],真人:[0.4,0.154,0.059,0.023,0.009,0.003,0.648],体育:[0.4,0.154,0.059,0.023,0.009,0.003,0.648],棋牌:[0.4,0.154,0.059,0.023,0.009,0.003,0.648]},
+  L3:{彩票:[0.7,0.27,0.128,0.0512,0.02048,0.008192,1.177872],电子:[0.7,0.27,0.128,0.0512,0.02048,0.008192,1.177872],真人:[0.45,0.18,0.072,0.029,0.012,0.005,0.748],体育:[0.45,0.18,0.072,0.029,0.012,0.005,0.748],棋牌:[0.45,0.18,0.072,0.029,0.012,0.005,0.748]},
+  L4:{彩票:[0.75,0.32,0.161,0.07,0.03,0.013,1.344],电子:[0.75,0.32,0.161,0.07,0.03,0.013,1.344],真人:[0.5,0.217,0.095,0.041,0.018,0.008,0.879],体育:[0.5,0.217,0.095,0.041,0.018,0.008,0.879],棋牌:[0.5,0.217,0.095,0.041,0.018,0.008,0.879]},
+  L5:{彩票:[0.8,0.359,0.186,0.085,0.038,0.017,1.485],电子:[0.8,0.359,0.186,0.085,0.038,0.017,1.485],真人:[0.55,0.25,0.114,0.052,0.023,0.011,1.0],体育:[0.55,0.25,0.114,0.052,0.023,0.011,1.0],棋牌:[0.55,0.25,0.114,0.052,0.023,0.011,1.0]},
+  L6:{彩票:[0.9,0.45,0.25,0.125,0.063,0.031,1.819],电子:[0.9,0.45,0.25,0.125,0.063,0.031,1.819],真人:[0.6,0.3,0.15,0.075,0.038,0.019,1.182],体育:[0.6,0.3,0.15,0.075,0.038,0.019,1.182],棋牌:[0.6,0.3,0.15,0.075,0.038,0.019,1.182]},
+  L7:{彩票:[1,0.551,0.34,0.189,0.105,0.058,2.243],电子:[1,0.551,0.34,0.189,0.105,0.058,2.243],真人:[0.65,0.361,0.201,0.111,0.062,0.034,1.419],体育:[0.65,0.361,0.201,0.111,0.062,0.034,1.419],棋牌:[0.65,0.361,0.201,0.111,0.062,0.034,1.419]},
+  L8:{彩票:[1.1,0.657,0.441,0.267,0.162,0.098,2.725],电子:[1.1,0.657,0.441,0.267,0.162,0.098,2.725],真人:[0.7,0.424,0.257,0.156,0.094,0.057,1.688],体育:[0.7,0.424,0.257,0.156,0.094,0.057,1.688],棋牌:[0.7,0.424,0.257,0.156,0.094,0.057,1.688]},
+  L9:{彩票:[1.2,0.929,0.685,0.4,0.3,0.2,3.714],电子:[1.2,0.929,0.685,0.4,0.3,0.2,3.714],真人:[0.75,0.524,0.367,0.256,0.179,0.125,2.201],体育:[0.75,0.524,0.367,0.256,0.179,0.125,2.201],棋牌:[0.75,0.524,0.367,0.256,0.179,0.125,2.201]}
+};
+  const LV_THRESHOLDS=[
+  {lv:'L0',people:0,deposit:0,bet:0},
+  {lv:'L1',people:10,deposit:100000,bet:500000},
+  {lv:'L2',people:20,deposit:200000,bet:1000000},
+  {lv:'L3',people:50,deposit:500000,bet:2500000},
+  {lv:'L4',people:100,deposit:700000,bet:3500000},
+  {lv:'L5',people:500,deposit:1000000,bet:5000000},
+  {lv:'L6',people:1000,deposit:2000000,bet:10000000},
+  {lv:'L7',people:1500,deposit:3000000,bet:15000000},
+  {lv:'L8',people:2000,deposit:5000000,bet:25000000},
+  {lv:'L9',people:4000,deposit:10000000,bet:50000000},
+];
+  const LAYER_INFO={
+  en:[
+    {label:'Level 1',color:'#FCD34D',desc:'Users you <strong>personally invited</strong> — highest rebate rate, the core of your income.',tip:'Prioritise maintaining high-activity Level 1 downlines.'},
+    {label:'Level 2',color:'#F59E0B',desc:'Users invited by your Level 1 downline. No extra effort — their performance automatically boosts your tier.',tip:'Encouraging Level 1 to promote actively is the most effective way to grow Level 2.'},
+    {label:'Level 3',color:'#D97706',desc:'Network starts <strong>exponential growth</strong>. Level 3 typically has more members than the first two combined.',tip:'By Level 3, the team scale effect really starts to kick in.'},
+    {label:'Level 4',color:'#7C3AED',desc:'<strong>Passive income takes shape</strong>. Every new member quietly adds to your daily team performance.',tip:'Level 4 is where true passive income begins accumulating.'},
+    {label:'Level 5',color:'#6D28D9',desc:'Deep network value emerges. <strong>Volume accumulation</strong> leads to impressive totals.',tip:'Compensate with quantity — Level 5 is often a hidden major earnings layer.'},
+    {label:'Level 6',color:'#4C1D95',desc:'The deepest level, also the <strong>largest and most powerful</strong> — the true source of passive income.',tip:'This is what makes the 6-level network so powerful — the deeper, the bigger, the more you earn.'}
+  ],
+  hi:[
+    {label:'लेवल 1',color:'#FCD34D',desc:'आपके <strong>सीधे आमंत्रित</strong> उपयोगकर्ता — सबसे ज्यादा रिबेट दर, आपकी आय का मुख्य स्रोत।',tip:'उच्च-गतिविधि वाले लेवल 1 डाउनलाइन को बनाए रखना प्राथमिकता दें।'},
+    {label:'लेवल 2',color:'#F59E0B',desc:'आपके लेवल 1 डाउनलाइन द्वारा आमंत्रित उपयोगकर्ता। कोई अतिरिक्त प्रयास नहीं — उनका प्रदर्शन अपने आप आपका स्तर बढ़ाता है।',tip:'लेवल 1 को सक्रिय रूप से प्रमोट करने के लिए प्रोत्साहित करना लेवल 2 बढ़ाने का सबसे प्रभावी तरीका है।'},
+    {label:'लेवल 3',color:'#D97706',desc:'नेटवर्क <strong>तेजी से बढ़ना</strong> शुरू होता है। लेवल 3 में आमतौर पर पहले दोनों लेवल से ज्यादा सदस्य होते हैं।',tip:'लेवल 3 तक, टीम का स्केल इफेक्ट वास्तव में दिखने लगता है।'},
+    {label:'लेवल 4',color:'#7C3AED',desc:'<strong>पैसिव इनकम आकार लेती है</strong>। हर नया सदस्य चुपचाप आपके दैनिक टीम प्रदर्शन में जुड़ता है।',tip:'लेवल 4 से वास्तविक पैसिव इनकम जमा होना शुरू होती है।'},
+    {label:'लेवल 5',color:'#6D28D9',desc:'गहरे नेटवर्क का मूल्य उभरता है। <strong>मात्रा का संचय</strong> प्रभावशाली कुल राशि की ओर ले जाता है।',tip:'मात्रा से क्षतिपूर्ति करें — लेवल 5 अक्सर एक छिपी हुई बड़ी कमाई की परत होती है।'},
+    {label:'लेवल 6',color:'#4C1D95',desc:'सबसे गहरा लेवल, साथ ही <strong>सबसे बड़ा और सबसे शक्तिशाली</strong> — पैसिव इनकम का वास्तविक स्रोत।',tip:'यही 6-लेवल नेटवर्क को इतना शक्तिशाली बनाता है — जितना गहरा, उतना बड़ा, उतनी ज्यादा कमाई।'}
+  ],
+  zh:[
+    {label:'第1层',color:'#FCD34D',desc:'你<strong>亲自邀请</strong>的用户，返佣比例最高，是收入最核心的一层。',tip:'优先维护高活跃度的第1层下线。'},
+    {label:'第2层',color:'#F59E0B',desc:'你第1层下线再邀请的用户，无需额外操作，业绩自动帮你冲等级。',tip:'鼓励第1层积极推广，是扩大第2层最有效的方式。'},
+    {label:'第3层',color:'#D97706',desc:'网络开始<strong>指数级增长</strong>，第3层成员往往比前两层更多。',tip:'到第3层，团队规模效应开始真正显现。'},
+    {label:'第4层',color:'#7C3AED',desc:'<strong>被动收入的雏形</strong>已经形成，每个新成员都在悄悄为你的日业绩加码。',tip:'第4层开始，真正的被动收入开始积累。'},
+    {label:'第5层',color:'#6D28D9',desc:'深层网络价值体现，<strong>数量积累</strong>带来惊人总额。',tip:'用数量弥补比例，第5层是隐藏的大收益层。'},
+    {label:'第6层',color:'#4C1D95',desc:'最深一层，也是<strong>人数最多、潜力最大</strong>的一层，是被动收入的真正来源。',tip:'这就是6级网络最强大的地方——越深越多，越多越赚。'}
+  ]
+};
+  const L4R=[
+  {layer:'第1层',投注:'₹200,000',率:'0.75%',佣金:'₹1,500'},
+  {layer:'第2层',投注:'₹400,000',率:'0.32%',佣金:'₹1,280'},
+  {layer:'第3层',投注:'₹700,000',率:'0.161%',佣金:'₹1,127'},
+  {layer:'第4层',投注:'₹1,100,000',率:'0.07%',佣金:'₹770'},
+  {layer:'第5层',投注:'₹1,600,000',率:'0.03%',佣金:'₹480'},
+  {layer:'第6层',投注:'₹4,000,000',率:'0.013%',佣金:'₹520'},
+];
+  const TX={"tier":{"en":"Commission Tiers","hi":"कमीशन टियर"},"tierNote":{"en":"Tiers update daily based on your whole team's previous-day performance. Level 4 (★) is a common target.","hi":"टियर आपकी पूरी टीम के पिछले दिन के प्रदर्शन पर रोज़ अपडेट होते हैं। लेवल 4 (★) एक आम लक्ष्य है।"},"calc":{"en":"Commission Calculator","hi":"कमीशन कैलकुलेटर"},"net":{"en":"6-Level Network","hi":"6-लेवल नेटवर्क"},"f1":{"en":"Daily Recharge Count","hi":"दैनिक रिचार्ज संख्या"},"f2":{"en":"Daily Recharge Amount (₹)","hi":"दैनिक रिचार्ज राशि (₹)"},"f3":{"en":"Daily Valid Betting (₹)","hi":"दैनिक वैध बेटिंग (₹)"},"toNext":{"en":"To reach","hi":"पहुंचने के लिए"},"maxLv":{"en":"🎉 You have reached the highest level L9!","hi":"🎉 आप उच्चतम लेवल L9 पर पहुंच गए!"},"based":{"en":"Rates below are based on daily commission level L4","hi":"नीचे की दरें दैनिक कमीशन लेवल L4 पर आधारित हैं"},"exBet":{"en":"Assumed valid betting","hi":"मानी गई वैध बेटिंग"},"exRate":{"en":"Slots rebate rate","hi":"स्लॉट्स रिबेट दर"},"exComm":{"en":"Commission this level","hi":"इस लेवल का कमीशन"}};
+  const GAMES=[{k:'彩票',en:'Lottery',hi:'लॉटरी'},{k:'电子',en:'Slots',hi:'स्लॉट्स'},{k:'真人',en:'Live',hi:'लाइव'},{k:'体育',en:'Sports',hi:'स्पोर्ट्स'},{k:'棋牌',en:'Chess',hi:'चेस'}];
+  const ROWS={en:['Lv1','Lv2','Lv3','Lv4','Lv5','Lv6','Total'],hi:['लेवल1','लेवल2','लेवल3','लेवल4','लेवल5','लेवल6','कुल']};
+  const g=id=>document.getElementById(id);
+  let tierLv='L4';
+
+  window.openM=function(id){ if(id==='m-tier')renderTier(); if(id==='m-calc')renderCalc(); if(id==='m-net')renderNet(); g(id).classList.add('show'); document.body.style.overflow='hidden'; };
+  window.closeM=function(id){ g(id).classList.remove('show'); document.body.style.overflow=''; };
+  document.querySelectorAll('.modal-ov').forEach(ov=>ov.addEventListener('click',e=>{ if(e.target===ov) closeM(ov.id); }));
+
+  function renderTier(){ const lang=L();
+    g('tierTitle').textContent=TX.tier[lang]; g('tierNote').textContent=TX.tierNote[lang];
+    g('lvTabs').innerHTML=Object.keys(LV_DATA).map(lv=>'<button class="lvt'+(lv===tierLv?' active':'')+'" data-lv="'+lv+'">'+lv+(lv==='L4'?' ★':'')+'</button>').join('');
+    g('cthead').innerHTML='<tr><th></th>'+GAMES.map(x=>'<th>'+x[lang]+'</th>').join('')+'</tr>';
+    const rows=ROWS[lang];
+    g('ctbody').innerHTML=rows.map((r,i)=>'<tr class="'+(i===6?'hl':'')+'"><td>'+r+'</td>'+GAMES.map(x=>'<td>'+LV_DATA[tierLv][x.k][i]+'%</td>').join('')+'</tr>').join('');
+  }
+  g('lvTabs').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;tierLv=b.dataset.lv;renderTier();});
+
+  function renderCalc(){ const lang=L();
+    g('calcTitle').textContent=TX.calc[lang];
+    g('calcGrid').innerHTML=[['calc-p',TX.f1[lang]],['calc-d',TX.f2[lang]],['calc-b',TX.f3[lang]]].map(a=>'<div class="calc-f"><label>'+a[1]+'</label><input id="'+a[0]+'" type="number" min="0" inputmode="numeric"></div>').join('');
+    g('calcRes').classList.remove('show');
+    ['calc-p','calc-d','calc-b'].forEach(id=>g(id).addEventListener('input',calc));
+  }
+  function calc(){ const lang=L();
+    const p=+g('calc-p').value||0,d=+g('calc-d').value||0,b=+g('calc-b').value||0;
+    if(!p&&!d&&!b){g('calcRes').classList.remove('show');g('calcTable').innerHTML='';return;}
+    let lvl=LV_THRESHOLDS[0];
+    for(let i=LV_THRESHOLDS.length-1;i>=0;i--){const t=LV_THRESHOLDS[i];if(p>=t.people&&d>=t.deposit&&b>=t.bet){lvl=t;break;}}
+    g('calcRes').classList.add('show'); g('calcLv').textContent=lvl.lv;
+    const nx=LV_THRESHOLDS[LV_THRESHOLDS.indexOf(lvl)+1];
+    g('calcNt').textContent=nx?(TX.toNext[lang]+' '+nx.lv+': ≥ '+nx.people+' / ₹'+nx.deposit.toLocaleString()+' / ₹'+nx.bet.toLocaleString()):TX.maxLv[lang];
+    var rows=ROWS[lang];
+    g('calcTable').innerHTML='<div style="font-size:11px;color:var(--ink-2);font-weight:700;margin:12px 0 6px;text-align:left">'+(lang==='hi'?'इस लेवल की रिबेट दरें (5 गेम × 6 लेवल)':'Rebate rates at this level (5 games × 6 levels)')+'</div><table class="ctable"><thead><tr><th></th>'+GAMES.map(x=>'<th>'+x[lang]+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===6?'hl':'')+'"><td>'+r+'</td>'+GAMES.map(x=>'<td>'+LV_DATA[lvl.lv][x.k][i]+'%</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  }
+
+  function renderNet(){ const lang=L(); const info=LAYER_INFO[lang]||LAYER_INFO.en;
+    g('netTitle').textContent=TX.net[lang];
+    g('pyr').innerHTML=info.map((d,i)=>'<div class="pl" data-l="'+i+'" style="background:'+d.color+'"><span class="pln">L'+(i+1)+'</span><span class="pld">'+d.label+'</span><span class="plc">›</span></div>').join('');
+    g('pyrDetail').classList.remove('show'); g('pyrDetail').innerHTML='';
+  }
+  g('pyr').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;showLayer(+b.dataset.l);});
+  function showLayer(n){ const lang=L(); const d=(LAYER_INFO[lang]||LAYER_INFO.en)[n]; const r=L4R[n];
+    const rates=GAMES.map(x=>'<div class="rc"><div class="rk">'+x[lang]+'</div><div class="rv">'+LV_DATA.L4[x.k][n]+'%</div></div>').join('');
+    g('pyrDetail').innerHTML='<div class="pd-desc">'+d.desc+'</div>'+
+      '<p style="font-size:11px;color:var(--ink-2);margin-top:8px;font-weight:600">'+TX.based[lang]+'</p>'+
+      '<div class="pyr-rates">'+rates+'</div>'+
+      '<div class="pd-ex"><div class="exr"><span>'+TX.exBet[lang]+'</span><span>'+r['投注']+'</span></div>'+
+      '<div class="exr"><span>'+TX.exRate[lang]+'</span><span>'+r['率']+'</span></div>'+
+      '<div class="exr tot"><span>'+TX.exComm[lang]+'</span><span>'+r['佣金']+'</span></div></div>'+
+      '<div class="pd-tip">💡 '+d.tip+'</div>';
+    g('pyrDetail').classList.add('show');
+    document.querySelectorAll('#pyr .pl').forEach(el=>el.classList.toggle('active',+el.dataset.l===n));
+  }
+
+  document.getElementById('langtog').addEventListener('click',()=>setTimeout(()=>{
+    if(g('m-tier').classList.contains('show'))renderTier();
+    if(g('m-calc').classList.contains('show'))renderCalc();
+    if(g('m-net').classList.contains('show'))renderNet();
+  },0));
+})();
+</script>
+<!-- 🎄 圣诞装饰（全站通用：描边+彩灯+挂饰+飘雪+Logo帽+角落树） -->
+<style>
+.xmas-snow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(80,30,0,.18);animation:xsnow linear infinite;will-change:transform}
+@keyframes xsnow{0%{transform:translateY(-24px) rotate(0)}100%{transform:translateY(104vh) rotate(360deg)}}
+.xmas-edge{position:fixed;top:0;left:0;right:0;height:6px;z-index:88;pointer-events:none;background:repeating-linear-gradient(45deg,#d82a24 0 14px,#fff 14px 28px,#1a8a42 28px 42px,#fff 42px 56px);box-shadow:0 1px 4px rgba(80,30,0,.3)}
+.xmas-lights{position:fixed;top:6px;left:0;right:0;height:16px;z-index:86;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.xmas-lights s{position:relative;width:9px;height:9px;border-radius:50%;margin-top:4px;animation:xglow 1.8s ease-in-out infinite}
+.xmas-lights s::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:3px;height:4px;background:#6a4a2a;border-radius:1px}
+@keyframes xglow{0%,100%{opacity:.45;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.xmas-orn{position:fixed;top:8px;right:16px;z-index:75;pointer-events:none;display:flex;gap:17px}
+.xmas-orn b{position:relative;display:block;width:2px;background:rgba(255,255,255,.65);transform-origin:top center;animation:xsway 3.4s ease-in-out infinite}
+.xmas-orn b:nth-child(1){height:26px}
+.xmas-orn b:nth-child(2){height:44px;animation-delay:.6s}
+.xmas-orn b:nth-child(3){height:34px;animation-delay:1.1s}
+.xmas-orn b::after{content:"";position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.55)}
+.xmas-orn b:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#ff7a6f,#c41e16)}
+.xmas-orn b:nth-child(2)::after{background:radial-gradient(circle at 35% 30%,#86e09a,#1a8a42)}
+.xmas-orn b:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#ffe39a,#f0a30f)}
+@keyframes xsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-hat{position:absolute;top:-13px;left:-11px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;z-index:6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+.xmas-corner{position:fixed;left:10px;bottom:10px;z-index:75;pointer-events:none;display:flex;gap:2px;align-items:flex-end;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.xmas-corner span{line-height:1;animation:xbob 3s ease-in-out infinite}
+.xmas-corner span:nth-child(1){font-size:32px}
+.xmas-corner span:nth-child(2){font-size:22px;animation-delay:.8s}
+@keyframes xbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow,.xmas-orn b,.xmas-lights s,.xmas-corner span{animation:none}}
+</style>
+<div class="xmas-edge" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<div class="xmas-orn" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="xmas-snow" aria-hidden="true" id="xmasSnow"></div>
+<div class="xmas-corner" aria-hidden="true"><span>🎄</span><span>🎁</span></div>
+<script>(function(){
+  var n=document.getElementById("xmasSnow");
+  if(n){var N=window.innerWidth<520?20:30,g="❄❅❆·";for(var i=0;i<N;i++){var s=document.createElement("i");s.textContent=g[i%g.length];s.style.left=(Math.random()*100).toFixed(2)+"vw";s.style.fontSize=(Math.random()*13+7).toFixed(1)+"px";s.style.animationDuration=(Math.random()*7+6).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*10).toFixed(1)+"s";s.style.opacity=(Math.random()*.5+.4).toFixed(2);n.appendChild(s);}}
+  var lw=document.getElementById("xmasLights");
+  if(lw){var cols=["#ff5a4f","#ffd23e","#54c96a","#59a8ff","#ff8ad1"],L=window.innerWidth<520?12:18;for(var k=0;k<L;k++){var b=document.createElement("s");var c=cols[k%cols.length];b.style.background="radial-gradient(circle at 35% 30%,#fff6,"+c+")";b.style.boxShadow="0 0 8px "+c;b.style.animationDelay=(-(k%5)*0.3).toFixed(2)+"s";lw.appendChild(b);}}
+  var box=document.querySelector(".logo-box, .brand, .logo");
+  if(box){if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var hat=document.createElement("span");hat.className="xmas-hat";hat.setAttribute("aria-hidden","true");
+    hat.innerHTML='<svg viewBox="0 0 64 56" width="30" height="26"><path d="M10 46 C12 24 34 10 55 15 C50 32 33 46 15 50 Z" fill="#D82A24"/><path d="M6 45 q16 -8 30 5 q-16 9 -31 3 Z" fill="#fff"/><circle cx="56" cy="14" r="7.5" fill="#fff"/></svg>';
+    box.appendChild(hat);}
+})();</script>
+</body>
+</html>

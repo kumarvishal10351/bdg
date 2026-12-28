@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  var isLocal = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+  if(!isLocal) return;
+  var origFetch = window.fetch;
+  window.fetch = function(input, init){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if(url.indexOf("/api/domains") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({
+        ok:true,
+        links:[
+          {domain:"bdg3.cc", url:"https://bdg3.cc//#/register?invitationCode=8143320885067"},
+          {domain:"bdgwin89.com", url:"https://bdgwin89.com/#/register?invitationCode=7516816233314"}
+        ]
+      }), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    if(url.indexOf("/api/content") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({ok:false}), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    return origFetch.apply(this, arguments);
+  };
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>WinGo Trend</title>
+<style>
+  /* ===== 主题（酒红 默认 / 爱马仕橙 / 暗紫 / 黑金），号码球颜色不随主题变 ===== */
+  :root, :root[data-theme="wine"]{
+    --bg:#190c11; --card:#271420; --card2:#35192b; --line:#3f2234;
+    --txt:#f3edf0; --dim:#b79aa8; --accent:#d13b5e;
+  }
+  :root[data-theme="orange"]{
+    --bg:#1b1307; --card:#2a1d0d; --card2:#3a2913; --line:#473218;
+    --txt:#f6efe6; --dim:#c3a888; --accent:#f37021;
+  }
+  :root[data-theme="purple"]{
+    --bg:#130a20; --card:#201433; --card2:#2d1d47; --line:#3a2a58;
+    --txt:#efeaf7; --dim:#a99ac7; --accent:#8b5cf6;
+  }
+  :root[data-theme="gold"]{
+    --bg:#0c0b07; --card:#17140c; --card2:#221d10; --line:#3a311b;
+    --txt:#f7f0dc; --dim:#b6a579; --accent:#e3b23c;
+  }
+  :root{ --green:#22c55e; --red:#ef4444; --violet:#a855f7; --big:#f59e0b; --small:#38bdf8; }
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;
+    -webkit-text-size-adjust:100%}
+  .wrap{max-width:680px;margin:0 auto;padding:10px 12px 40px}
+
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .themes{display:flex;gap:8px}
+  .sw{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+  .sw.on{border-color:var(--txt)}
+  .langs{display:flex;gap:6px}
+  .langs button{background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:8px;
+    padding:5px 10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .langs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* 视图切换（走势 / 教程） */
+  #viewnav{display:flex;gap:8px;margin-bottom:12px}
+  #viewnav button{flex:1;background:var(--card);color:var(--dim);border:1px solid var(--line);
+    border-radius:10px;padding:9px 0;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  #viewnav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  h1{font-size:17px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+  h1 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:13px;color:var(--dim);margin:0 0 12px;font-weight:600;letter-spacing:.3px}
+
+  .now{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  /* 窄屏修复：左边期号/开奖结果太长时会把右边倒计时挤出卡片 */
+  .now>div:first-child{flex:1 1 auto;min-width:0}
+  .now>div:last-child{flex:0 0 auto}
+  #curIssue{white-space:nowrap;font-size:clamp(12px,3.5vw,15px);letter-spacing:0}
+  #lastResult{flex-wrap:wrap;row-gap:4px}
+  #lastIssue{flex-basis:100%}
+  .nums>.num{min-width:0}
+  @media(max-width:480px){ .count{font-size:clamp(20px,6.2vw,30px);gap:3px} .count span{min-width:0;padding:4px 6px} .count .colon{font-size:clamp(16px,5vw,24px)} }
+  .now .lbl{font-size:12px;color:var(--dim)}
+  .now .issue{font-size:15px;font-weight:600;letter-spacing:.5px}
+  .count{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);display:flex;gap:4px}
+  .count span{background:var(--card2);padding:4px 8px;border-radius:8px;min-width:40px;text-align:center}
+  .count .colon{align-self:center;color:var(--dim);font-size:24px}
+
+  .ball{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    font-weight:700;color:#fff;font-size:14px;flex:none}
+  .b-green{background:linear-gradient(135deg,#16a34a,#22c55e)}
+  .b-red{background:linear-gradient(135deg,#dc2626,#ef4444)}
+  .b-vr{background:linear-gradient(135deg,#ef4444 0 50%,#a855f7 50% 100%)}
+  .b-vg{background:linear-gradient(135deg,#22c55e 0 50%,#a855f7 50% 100%)}
+
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th{color:var(--dim);font-size:12px;font-weight:600}
+  td.issue{color:var(--dim);font-size:12px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
+  .t-big{background:rgba(245,158,11,.15);color:var(--big)}
+  .t-small{background:rgba(56,189,248,.15);color:var(--small)}
+  .scroll{max-height:360px;overflow:auto;margin:0 -4px}
+
+  .nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .num{background:var(--card2);border-radius:10px;padding:8px 4px;text-align:center}
+  .num .cnt{font-size:12px;color:var(--dim);margin-top:4px}
+  .num .miss{font-size:11px;margin-top:2px}
+  .num .miss b{color:var(--accent)}
+  .heat{height:3px;border-radius:2px;margin-top:6px;background:var(--line)}
+
+  .bar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-bottom:8px}
+  .bar>div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+  .streak{display:flex;gap:4px;flex-wrap:wrap}
+  .streak i{width:16px;height:16px;border-radius:4px;font-style:normal;font-size:10px;
+    display:flex;align-items:center;justify-content:center;color:#fff}
+
+  .foot{text-align:center;color:var(--dim);font-size:11px;margin-top:6px}
+  .err{background:rgba(239,68,68,.12);border:1px solid var(--red);color:#fca5a5;
+    padding:10px;border-radius:10px;font-size:12px;margin-bottom:12px;display:none}
+  .muted{color:var(--dim)}
+
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs button{flex:1;background:var(--card);color:var(--dim);border:1px solid var(--line);
+    border-radius:10px;padding:9px 0;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  .tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .datebar{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--dim)}
+  .datebar input{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;
+    padding:7px 10px;font-family:inherit;font-size:13px;color-scheme:dark}
+  .datebar button{background:var(--card);color:var(--dim);border:1px solid var(--line);border-radius:8px;
+    padding:7px 10px;font-size:13px;cursor:pointer;font-family:inherit}
+
+  /* ===== 教程视图（简版：教怎么看 期号 / 策略 / 历史） ===== */
+  #guideView{line-height:1.6}
+  .g-hero{padding:4px 0 16px}
+  .g-eyebrow{color:var(--accent);text-transform:uppercase;font-size:11px;letter-spacing:2px;font-weight:800}
+  .g-hero h1{font-size:clamp(24px,6.5vw,34px);line-height:1.2;margin:10px 0;font-weight:800;display:block}
+  .g-hero p{font-size:15px;color:var(--dim);margin:0}
+  .g-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .stepmk{display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--dim);background:transparent;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;flex:none}
+  /* 模板卡 */
+  .tmpl{padding:14px}
+  .tmpl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+  .tmpl-head b{font-size:14px}
+  .g-tag{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);border-radius:20px;padding:4px 9px;white-space:nowrap}
+  .tline{display:flex;align-items:center;gap:8px;padding:7px 0}
+  .tline .k{color:var(--dim);font-size:13px;min-width:96px}
+  .tline .v{font-weight:600}
+  .mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+  .tline .stepmk{margin-left:auto}
+  .pill{border-radius:7px;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green);padding:5px 11px;font-size:14px;font-weight:800;white-space:nowrap}
+  .tsub{font-size:12px;color:var(--dim);margin:0 0 2px}
+  .tsep{border-top:1px dashed var(--line);margin:10px 0}
+  .hist{margin-top:8px;font:12px/2.2 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-x:auto}
+  .hist>div{display:grid;grid-template-columns:64px 1fr 1.1fr 22px;gap:6px;white-space:nowrap}
+  .hist>div:nth-child(odd){background:color-mix(in srgb,var(--txt) 3%,transparent)}
+  .hist .win{color:var(--green)}.hist .loss{color:var(--red)}
+  .steps3{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+  .steps3 .g-card{margin:0;display:flex;flex-direction:column;gap:7px}
+  .steps3 b{font-size:15px;display:flex;align-items:center;gap:8px}
+  .steps3 p{margin:0;color:var(--dim);font-size:13px}
+  .verify b{font-size:15px}
+  .verify p{margin:7px 0 0;color:var(--dim);font-size:13px}
+  .g-card.smart{border-left:4px solid var(--green)}
+  .smart b{font-size:15px}
+  .smart-list{margin:9px 0 0;padding-left:18px}
+  .smart-list li{margin:7px 0;color:var(--dim);font-size:13px}
+  .smart-list li::marker{color:var(--green)}
+  .notice{margin:18px 0 0;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:12px;padding:14px 16px;font-size:12px;color:var(--dim)}
+  /* 步骤标记：中性无色，避免跟游戏颜色混淆；仍可点跳转 */
+  a.stepmk{text-decoration:none;cursor:pointer}
+  .flash{animation:gflash 1.15s ease}
+  @keyframes gflash{0%{box-shadow:0 0 0 0 transparent}22%{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+  @media(min-width:560px){.steps3{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<style>html.embed .topbar{display:none}html.embed .wrap{padding:12px 10px 14px}</style>
+<script>if(/[?&]embed=1\b/.test(location.search))document.documentElement.classList.add('embed');</script>
+<div class="wrap">
+  <div class="topbar">
+    <div class="themes">
+      <button class="sw" data-theme="wine"   style="background:#d13b5e" title="Wine"></button>
+      <button class="sw" data-theme="orange" style="background:#f37021" title="Orange"></button>
+      <button class="sw" data-theme="purple" style="background:#8b5cf6" title="Purple"></button>
+      <button class="sw" data-theme="gold"   style="background:linear-gradient(135deg,#17140c 45%,#e3b23c 55%)" title="Gold"></button>
+    </div>
+    <div class="langs">
+      <button data-lang="en">EN</button>
+      <button data-lang="hi">हिं</button>
+    </div>
+  </div>
+
+  <div id="viewnav"><button data-view="trend" class="on"></button><button data-view="guide"></button></div>
+
+  <div id="trendView">
+  <h1><span class="dot"></span><span id="title"></span></h1>
+  <div class="tabs" id="tabs"></div>
+  <div class="tabs" id="ranges" style="margin-top:-4px"></div>
+  <div class="datebar"><span id="dateLbl"></span><input type="date" id="datePick" lang="en-GB"><button id="dateClear" style="display:none"></button></div>
+  <div id="err" class="err"></div>
+
+  <div class="card">
+    <div class="now">
+      <div>
+        <div class="lbl" id="curPeriodLbl"></div>
+        <div class="issue" id="curIssue">—</div>
+        <div class="lbl" id="lastDrawLbl" style="margin-top:10px"></div>
+        <div id="lastResult" style="display:flex;align-items:center;gap:8px;margin-top:5px">
+          <span class="ball" id="lastBall" style="width:36px;height:36px;font-size:18px">—</span>
+          <span class="tag" id="lastBS"></span>
+          <span id="lastColor" style="font-size:16px"></span>
+          <span class="muted" id="lastIssue" style="font-size:11px"></span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="lbl" id="toCloseLbl"></div>
+        <div class="count"><span id="cdm">00</span><b class="colon">:</b><span id="cds">00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="numDistH2"></h2>
+    <div class="nums" id="nums"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="bsTrendH2"></h2>
+    <div class="bar" id="bsBar"></div>
+    <div class="streak" id="bsStreak"></div>
+    <div class="foot muted" id="bsNote"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="colorTrendH2"></h2>
+    <div class="bar" id="colorBar"></div>
+    <div class="streak" id="colorStreak"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="recentH2"></h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th id="thPeriod"></th><th id="thNumber"></th><th id="thBS"></th><th id="thColor"></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot" id="updated"></div>
+  </div><!-- /trendView -->
+
+  <div id="guideView" hidden>
+    <section class="g-hero">
+      <div class="g-eyebrow" data-i="eyebrow"></div>
+      <h1 data-i="title"></h1>
+      <p data-i="intro"></p>
+    </section>
+
+    <!-- 示例模板：标出 ①期号 ②策略 ③历史 -->
+    <div class="g-card tmpl">
+      <div class="tmpl-head"><b>🎲 WINGO 3 MIN · AI PREDICTION</b><span class="g-tag" data-i="tag"></span></div>
+      <div class="tline"><span class="k">👑 Period</span><span class="v mono" id="g-ex-period">20261029100030045</span><a class="stepmk" href="#period">STEP 1</a></div>
+      <div class="tline"><span class="k">👀 Strategy</span><span class="pill">🟢 GREEN</span><a class="stepmk" href="#strategy">STEP 2</a></div>
+      <div class="tsub">AI pick · for reference only</div>
+      <div class="tsep"></div>
+      <div class="tline"><span class="k">📈 Recent</span><span class="v">HIT 3 / 5</span></div>
+      <div class="tline"><span class="k">Last 5</span><span></span><a class="stepmk" href="#history">STEP 3</a></div>
+      <div class="hist">
+        <div><span>030044</span><span>7 🟢 B</span><span>🟠 BIG</span><span class="win">✅</span></div>
+        <div><span>030043</span><span>2 🔴 S</span><span>🔴 RED</span><span class="win">✅</span></div>
+        <div><span>030042</span><span>5 🟢 B</span><span>🔵 SMALL</span><span class="loss">❌</span></div>
+        <div><span>030041</span><span>9 🟢 B</span><span>🟠 BIG</span><span class="win">✅</span></div>
+        <div><span>030040</span><span>1 🟢 S</span><span>🟢 GREEN</span><span class="loss">❌</span></div>
+      </div>
+    </div>
+
+    <div class="steps3">
+      <div class="g-card" id="g-period"><b><span class="stepmk">STEP 1</span> <span data-i="s1t"></span></b><p data-i="s1"></p></div>
+      <div class="g-card" id="g-strategy"><b><span class="stepmk">STEP 2</span> <span data-i="s2t"></span></b><p data-i="s2"></p></div>
+      <div class="g-card" id="g-history"><b><span class="stepmk">STEP 3</span> <span data-i="s3t"></span></b><p data-i="s3"></p></div>
+    </div>
+
+    <div class="g-card smart" id="g-smart">
+      <b data-i="smartT"></b>
+      <ul class="smart-list">
+        <li data-i="sm1"></li>
+        <li data-i="sm2"></li>
+        <li data-i="sm3"></li>
+        <li data-i="sm4"></li>
+      </ul>
+    </div>
+
+    <div class="g-card verify"><b data-i="vt"></b><p data-i="v1"></p></div>
+
+    <div class="notice" data-i="notice"></div>
+  </div><!-- /guideView -->
+</div>
+
+<script>
+// ============ 配置 ============
+const SUPABASE_URL = 'https://pgebtrwitpxqbthijgni.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_v9ZPhXbi1FWcDdIi2JSH_A_Amr6Yeun';
+const GAMES = [
+  { code:'WinGo_30S', label:'30s', sec:30,  hash:'30s' },
+  { code:'WinGo_1M',  label:'1min', sec:60,  hash:'1m'  },
+  { code:'WinGo_3M',  label:'3min', sec:180, hash:'3m'  },
+  { code:'WinGo_5M',  label:'5min', sec:300, hash:'5m'  },
+];
+let GAME = GAMES[0].code;
+let PERIOD_SEC = GAMES[0].sec;
+let LIVE_FEED = `https://draw.ar-lottery01.com/WinGo/${GAME}.json`;
+// 教程视图的 # 标签（#guide 进教程；三张卡各有一个锚点）
+const GUIDE_HASHES = { guide:1, period:1, strategy:1, history:1, smart:1 };
+const GUIDE_CARD = { period:'g-period', strategy:'g-strategy', history:'g-history', smart:'g-smart' };
+
+// ============ 多语言（英文默认） ============
+const I18N = {
+  en: {
+    title:(l)=>`WinGo ${l} Trend`, curPeriod:'Current period', lastDraw:'Last result', toClose:'Closing in',
+    numDist:(n)=>`Number distribution (last ${n}) · count = appearances · miss = periods absent`,
+    bsTrend:(n)=>`Big / Small trend (last ${n})`, colorTrend:(n)=>`Color trend (last ${n})`, recent:'Recent draws',
+    thPeriod:'Period', thNumber:'No.', thBS:'Big/Small', thColor:'Color',
+    big:'Big', small:'Small', times:'x', miss:'Miss',
+    streak:(bs,n)=>`Current ${bs} streak: ${n} (newest on left)`,
+    range50:'Last 50', rangeDay:'Today', dateLbl:'By date', backLive:'Back to live',
+    updated:(t)=>`Updated ${t}`, noData:'No data yet, collecting…', noDay:'No data for this day (last 30 days only)',
+    loadFail:(s)=>`Load failed ${s}`,
+    navTrend:'📈 Trend', navGuide:'📖 How to read',
+  },
+  hi: {
+    title:(l)=>`WinGo ${l} ट्रेंड`, curPeriod:'वर्तमान राउंड', lastDraw:'पिछला परिणाम', toClose:'बंद होने में',
+    numDist:(n)=>`संख्या वितरण (पिछले ${n}) · गिनती = बार आया · मिस = कितने राउंड से नहीं आया`,
+    bsTrend:(n)=>`बड़ा / छोटा ट्रेंड (पिछले ${n})`, colorTrend:(n)=>`रंग ट्रेंड (पिछले ${n})`, recent:'हाल के परिणाम',
+    thPeriod:'राउंड', thNumber:'नंबर', thBS:'बड़ा/छोटा', thColor:'रंग',
+    big:'बड़ा', small:'छोटा', times:'बार', miss:'मिस',
+    streak:(bs,n)=>`वर्तमान ${bs} लगातार: ${n} (नया बाएं)`,
+    range50:'पिछले 50', rangeDay:'आज', dateLbl:'तारीख से', backLive:'लाइव पर वापस',
+    updated:(t)=>`अपडेट ${t}`, noData:'अभी डेटा नहीं, एकत्र हो रहा है…', noDay:'इस दिन का डेटा नहीं (केवल पिछले 30 दिन)',
+    loadFail:(s)=>`लोड विफल ${s}`,
+    navTrend:'📈 ट्रेंड', navGuide:'📖 कैसे पढ़ें',
+  },
+};
+let LANG = 'en';
+let T = I18N.en;
+
+const $ = s => document.querySelector(s);
+const showErr = m => { const e=$('#err'); e.style.display='block'; e.textContent='⚠️ '+m; };
+
+function colorClass(num, color){
+  const c = String(color||'');
+  if (c.includes('red') && c.includes('violet')) return 'b-vr';
+  if (c.includes('green') && c.includes('violet')) return 'b-vg';
+  if (c.includes('green')) return 'b-green';
+  if (c.includes('red')) return 'b-red';
+  return (num%2===0)?'b-red':'b-green';
+}
+const bsText = bs => bs==='Big'?T.big:T.small;
+
+// ---------- 数据 ----------
+let HIST_FEED = `https://draw.ar-lottery01.com/WinGo/${GAME}/GetHistoryIssuePage.json`;
+let sbDraws = [], merged = [], lastRenderedIssue = '';
+function normalize(x){
+  const n = Number(x.number);
+  return { issue_number:String(x.issueNumber ?? x.issue_number), number:n,
+    big_small:(x.big_small)||(n>=5?'Big':'Small'), color:x.color||'' };
+}
+let RANGE = '50', selectedDay = '';
+const TABLE_MAX = 100;
+
+async function fetchPaged(extra){
+  const base = `${SUPABASE_URL}/rest/v1/wingo_draws?select=*&game_code=eq.${GAME}&order=issue_number.desc${extra||''}`;
+  let all=[], off=0;
+  for(let p=0; p<12; p++){
+    const r = await fetch(base+`&offset=${off}&limit=1000`, { headers:{ apikey:SUPABASE_KEY }});
+    if(!r.ok) throw new Error(T.loadFail(r.status));
+    const chunk = await r.json(); all = all.concat(chunk);
+    if(chunk.length<1000) break; off += 1000;
+  }
+  return all;
+}
+async function loadSupabase(){
+  if(RANGE==='50'){
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/wingo_draws?select=*&game_code=eq.${GAME}&order=issue_number.desc&limit=50`, { headers:{ apikey:SUPABASE_KEY }});
+    if(!r.ok) throw new Error(T.loadFail(r.status));
+    sbDraws = await r.json(); return;
+  }
+  if(RANGE==='date'){
+    const lo = selectedDay + '0'.repeat(9);
+    const d = new Date(Date.UTC(+selectedDay.slice(0,4), +selectedDay.slice(4,6)-1, +selectedDay.slice(6,8)));
+    d.setUTCDate(d.getUTCDate()+1);
+    const hi = `${d.getUTCFullYear()}${String(d.getUTCMonth()+1).padStart(2,'0')}${String(d.getUTCDate()).padStart(2,'0')}`+'0'.repeat(9);
+    sbDraws = await fetchPaged(`&issue_number=gte.${lo}&issue_number=lt.${hi}`); return;
+  }
+  const chunk = await fetchPaged('');
+  const day = chunk.length ? chunk[0].issue_number.slice(0,8) : '';
+  sbDraws = chunk.filter(x=>x.issue_number.slice(0,8)===day);
+}
+async function loadPublicLatest(){
+  const d = await (await fetch(HIST_FEED+'?t='+Date.now(),{cache:'no-store'})).json();
+  const list = (d?.data?.list)||d?.list||[];
+  return list.map(normalize);
+}
+function mergeDraws(pub){
+  const map = new Map();
+  sbDraws.forEach(d=>map.set(d.issue_number, normalize(d)));
+  (pub||[]).forEach(d=>map.set(d.issue_number, d));
+  const cap = (RANGE==='day'||RANGE==='date') ? 100000 : 50;
+  merged = [...map.values()].sort((a,b)=> a.issue_number<b.issue_number?1:-1).slice(0,cap);
+  return merged;
+}
+
+function render(draws){
+  if(!draws.length){ showErr(T.noData); return; }
+  const N = draws.length;
+  $('#numDistH2').textContent = T.numDist(N);
+  $('#bsTrendH2').textContent = T.bsTrend(N);
+  $('#colorTrendH2').textContent = T.colorTrend(N);
+
+  $('#rows').innerHTML = draws.slice(0, TABLE_MAX).map(d=>`
+    <tr>
+      <td class="issue">${d.issue_number.slice(-6)}</td>
+      <td><span class="ball ${colorClass(d.number,d.color)}">${d.number}</span></td>
+      <td><span class="tag ${d.big_small==='Big'?'t-big':'t-small'}">${bsText(d.big_small)}</span></td>
+      <td>${d.color.split(',').map(c=>({red:'🔴',green:'🟢',violet:'🟣'}[c]||'')).join('')}</td>
+    </tr>`).join('');
+
+  const cnt = Array(10).fill(0), miss = Array(10).fill(-1);
+  draws.forEach((d,i)=>{ const n=d.number; cnt[n]++; if(miss[n]===-1) miss[n]=i; });
+  const maxCnt = Math.max(...cnt,1);
+  $('#nums').innerHTML = cnt.map((c,n)=>{
+    const m = miss[n]===-1?N:miss[n];
+    const heat = Math.round(c/maxCnt*100);
+    const fixed = n===0?'red,violet':(n===5?'green,violet':(n%2===0?'red':'green'));
+    return `<div class="num">
+      <span class="ball ${colorClass(n,fixed)}" style="margin:0 auto">${n}</span>
+      <div class="cnt">${c} ${T.times}</div>
+      <div class="miss">${T.miss} <b>${m}</b></div>
+      <div class="heat" style="background:linear-gradient(90deg,var(--accent) ${heat}%,var(--line) ${heat}%)"></div>
+    </div>`;
+  }).join('');
+
+  const big = draws.filter(d=>d.big_small==='Big').length, small=N-big;
+  $('#bsBar').innerHTML =
+    `<div style="width:${big/N*100}%;background:var(--big)">${T.big} ${big}</div>`+
+    `<div style="width:${small/N*100}%;background:var(--small)">${T.small} ${small}</div>`;
+  $('#bsStreak').innerHTML = draws.slice(0,20).map(d=>
+    `<i style="background:${d.big_small==='Big'?'var(--big)':'var(--small)'}">${d.big_small==='Big'?'B':'S'}</i>`).join('');
+  let st=1; for(let i=1;i<draws.length;i++){ if(draws[i].big_small===draws[0].big_small) st++; else break; }
+  $('#bsNote').textContent = T.streak(bsText(draws[0].big_small), st);
+
+  let g=0,rd=0,v=0;
+  draws.forEach(d=>{ const c=d.color; if(c.includes('green'))g++; if(c.includes('red'))rd++; if(c.includes('violet'))v++; });
+  const tot=g+rd+v||1;
+  $('#colorBar').innerHTML =
+    `<div style="width:${g/tot*100}%;background:var(--green)">🟢 ${g}</div>`+
+    `<div style="width:${rd/tot*100}%;background:var(--red)">🔴 ${rd}</div>`+
+    `<div style="width:${v/tot*100}%;background:var(--violet)">🟣 ${v}</div>`;
+  $('#colorStreak').innerHTML = draws.slice(0,20).map(d=>{
+    const c=d.color; const bg=c.includes('violet')?'var(--violet)':(c.includes('green')?'var(--green)':'var(--red)');
+    return `<i style="background:${bg}"></i>`;
+  }).join('');
+
+  const last = draws[0];
+  $('#lastBall').className = 'ball '+colorClass(last.number,last.color);
+  $('#lastBall').textContent = last.number;
+  const lbs = $('#lastBS'); lbs.className='tag '+(last.big_small==='Big'?'t-big':'t-small'); lbs.textContent=bsText(last.big_small);
+  $('#lastColor').textContent = last.color.split(',').map(c=>({red:'🔴',green:'🟢',violet:'🟣'}[c]||'')).join('');
+  $('#lastIssue').textContent = last.issue_number;
+
+  $('#updated').textContent = T.updated(new Date().toLocaleTimeString());
+}
+
+// ---------- 倒计时 ----------
+let endTime=0, curIssue='';
+async function loadLive(){
+  try{
+    const d = await (await fetch(LIVE_FEED+'?t='+Date.now(),{cache:'no-store'})).json();
+    const cur = d.current || d.data?.current;
+    if(cur){ curIssue=cur.issueNumber; endTime=cur.endTime; $('#curIssue').textContent=curIssue; }
+  }catch(e){ /* 忽略 */ }
+}
+function tickCountdown(){
+  if(!endTime) return;
+  let left = Math.max(0, Math.floor((endTime - Date.now())/1000));
+  if(left>PERIOD_SEC) left=PERIOD_SEC;
+  $('#cdm').textContent = String(Math.floor(left/60)).padStart(2,'0');
+  $('#cds').textContent = String(left%60).padStart(2,'0');
+}
+async function pulse(){
+  if(RANGE==='date') return;
+  try{
+    const pub = await loadPublicLatest();
+    mergeDraws(pub);
+    if(merged.length && merged[0].issue_number !== lastRenderedIssue){
+      lastRenderedIssue = merged[0].issue_number; render(merged);
+    }
+  }catch(e){ /* 忽略 */ }
+}
+
+// ---------- 静态文案（随语言/游戏刷新） ----------
+function applyStatic(){
+  const cfg = GAMES.find(x=>x.code===GAME) || GAMES[0];
+  document.documentElement.lang = LANG;
+  $('#title').textContent = T.title(cfg.label);
+  $('#curPeriodLbl').textContent = T.curPeriod;
+  $('#lastDrawLbl').textContent = T.lastDraw;
+  $('#toCloseLbl').textContent = T.toClose;
+  $('#recentH2').textContent = T.recent;
+  $('#thPeriod').textContent = T.thPeriod;
+  $('#thNumber').textContent = T.thNumber;
+  $('#thBS').textContent = T.thBS;
+  $('#thColor').textContent = T.thColor;
+  $('#dateLbl').textContent = T.dateLbl;
+  $('#dateClear').textContent = T.backLive;
+  const rb = document.querySelectorAll('#ranges button');
+  if(rb[0]) rb[0].textContent = T.range50;
+  if(rb[1]) rb[1].textContent = T.rangeDay;
+  const vb = document.querySelectorAll('#viewnav button');
+  if(vb[0]) vb[0].textContent = T.navTrend;
+  if(vb[1]) vb[1].textContent = T.navGuide;
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on', b.dataset.lang===LANG));
+  // 日期框用印度格式 dd/mm/yyyy（英文），避免跟随系统显示中文
+  $('#datePick').setAttribute('lang', LANG==='hi' ? 'hi-IN' : 'en-GB');
+}
+
+async function switchGame(g){
+  const cfg = GAMES.find(x=>x.code===g); if(!cfg) return;
+  GAME = cfg.code; PERIOD_SEC = cfg.sec;
+  LIVE_FEED = `https://draw.ar-lottery01.com/WinGo/${GAME}.json`;
+  HIST_FEED = `https://draw.ar-lottery01.com/WinGo/${GAME}/GetHistoryIssuePage.json`;
+  sbDraws=[]; merged=[]; lastRenderedIssue=''; endTime=0; curIssue='';
+  applyStatic();
+  if($('#guideView').hidden && !(location.hash.slice(1).toLowerCase() in GUIDE_HASHES) && location.hash.slice(1)!==cfg.hash){ history.replaceState(null,'','#'+cfg.hash); }
+  $('#err').style.display='none';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on', b.dataset.g===g));
+  try{ await loadSupabase(); }catch(e){ showErr(e.message); }
+  await loadLive(); await pulse();
+  if(RANGE==='date'){ mergeDraws([]); lastRenderedIssue = merged[0]?.issue_number||''; }
+  if(merged.length) render(merged);
+}
+async function switchRange(r){
+  RANGE = r;
+  document.querySelectorAll('#ranges button').forEach(b=>b.classList.toggle('on', b.dataset.r===r));
+  try{ await loadSupabase(); }catch(e){ showErr(e.message); }
+  mergeDraws([]); if(merged.length){ lastRenderedIssue=merged[0].issue_number; render(merged); }
+}
+
+// 游戏按钮
+$('#tabs').innerHTML = GAMES.map(g=>`<button data-g="${g.code}">${g.label}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>switchGame(b.dataset.g));
+// 范围按钮
+$('#ranges').innerHTML = `<button data-r="50"></button><button data-r="day"></button>`;
+document.querySelectorAll('#ranges button').forEach(b=>b.onclick=()=>{ clearDate(); switchRange(b.dataset.r); });
+document.querySelector('#ranges button[data-r="50"]').classList.add('on');
+
+// 日期查询
+const _dp = $('#datePick');
+(function initDateBounds(){
+  const today = new Date();
+  const fmt = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const min = new Date(today); min.setDate(min.getDate()-29);
+  _dp.max = fmt(today); _dp.min = fmt(min);
+})();
+function clearDate(){ _dp.value=''; $('#dateClear').style.display='none'; }
+_dp.onchange = async ()=>{
+  if(!_dp.value) return;
+  RANGE='date'; selectedDay = _dp.value.replace(/-/g,'');
+  document.querySelectorAll('#ranges button').forEach(b=>b.classList.remove('on'));
+  $('#dateClear').style.display='';
+  $('#err').style.display='none';
+  try{ await loadSupabase(); }catch(e){ showErr(e.message); return; }
+  mergeDraws([]);
+  if(merged.length){ lastRenderedIssue=merged[0].issue_number; render(merged); }
+  else { showErr(T.noDay); $('#rows').innerHTML=''; }
+};
+$('#dateClear').onclick = ()=>{ clearDate(); switchRange('50'); };
+
+// 语言切换
+function setLang(l){
+  LANG = I18N[l] ? l : 'en'; T = I18N[LANG];
+  try{ localStorage.setItem('wingo_lang', LANG); }catch(e){}
+  applyStatic();
+  if(merged.length) render(merged);
+  if(!$('#guideView').hidden) gRender();
+}
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+// 主题切换
+function setTheme(t){
+  const th = ['wine','orange','purple','gold'].includes(t)?t:'wine';
+  document.documentElement.dataset.theme = th;
+  document.querySelectorAll('.sw').forEach(b=>b.classList.toggle('on', b.dataset.theme===th));
+  try{ localStorage.setItem('wingo_theme', th); }catch(e){}
+  // 同步到网址：点色点后地址栏即是该风格的分享链接（保留 lang 参数和 # 锚点）
+  try{ const u=new URL(location.href); u.searchParams.set('theme', th); history.replaceState(null,'', u.search+u.hash); }catch(e){}
+}
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+
+// 初始：读存储的语言/主题（默认 en / wine）
+try{ const sl=localStorage.getItem('wingo_lang'); if(sl&&I18N[sl]) LANG=sl; }catch(e){}
+try{ const ql=new URLSearchParams(location.search).get('lang'); if(ql&&I18N[ql.toLowerCase()]) LANG=ql.toLowerCase(); }catch(e){}
+// 主题：链接 ?theme=wine|orange|purple 优先，其次本地存储，默认 wine（酒红）
+(function initTheme(){
+  let t=null;
+  try{ const q=new URLSearchParams(location.search).get('theme'); if(q&&['wine','orange','purple','gold'].includes(q.toLowerCase())) t=q.toLowerCase(); }catch(e){}
+  if(!t){ try{ const s=localStorage.getItem('wingo_theme'); if(['wine','orange','purple','gold'].includes(s)) t=s; }catch(e){} }
+  setTheme(t||'wine');
+})();
+T = I18N[LANG];
+
+// 锚点
+function gameFromHash(){
+  const h = location.hash.slice(1).toLowerCase();
+  return (GAMES.find(g=>g.hash===h) || GAMES[0]).code;
+}
+window.addEventListener('hashchange', ()=>{
+  const h = location.hash.slice(1).toLowerCase();
+  if(h in GUIDE_HASHES){ showView('guide'); if(GUIDE_CARD[h]) scrollToCard(GUIDE_CARD[h]); return; }
+  showView('trend');
+  const g = gameFromHash(); if(g!==GAME) switchGame(g);
+});
+
+// 启动
+const START_GUIDE = (location.hash.slice(1).toLowerCase() in GUIDE_HASHES);
+switchGame(gameFromHash());
+setInterval(tickCountdown, 1000);
+setInterval(loadLive, 3000);
+setInterval(pulse, 3000);
+setInterval(loadSupabase, 30000);
+
+// ============================================================
+//  教程（简版）：教怎么看 期号 / 策略 / 历史记录
+// ============================================================
+const G_TEXT = {
+  en:{
+    eyebrow:'QUICK GUIDE',
+    title:'How to read an AI prediction',
+    intro:'Each AI message has three things to check — the period, the pick, and the history.',
+    tag:'EXAMPLE',
+    s1t:'Check the period',
+    s1:'Look at the current period in the plan and match it with the same WinGo game on the platform. Make sure the period is exactly right.',
+    s2t:'Check the AI strategy & bet',
+    s2:'Look at the AI strategy shown for that period, then place your bet. 🟢 GREEN / 🔴 RED are colors; 🟠 BIG / 🔵 SMALL are sizes. The AI pick is shown for reference, not a guaranteed result.',
+    s3t:'Review the history',
+    s3:'Learn to read the past prediction results, and keep your betting rational.',
+    vt:'How to check it yourself',
+    v1:'Open the same period on the platform and compare the result. Always treat the platform’s published result as the final one.',
+    smartT:'Play smart — stay in control',
+    sm1:'Thousands Analyzed. Only the Best!Our AI-powered system has collected the results of the latest 10,000 WinGo rounds and applied advanced big data modeling to analyze hot and cold trends.',
+    sm2:'Learn the Prediction Strategy!Start with small bets, understand how it works, and get familiar with the strategy step by step!🚀 Martingale Strategy （3X） + AI = Unlimited Potential!.',
+    sm3:'By combining AI-driven predictions with strategic betting methods, our system aims to achieve an 80% profitability rate.',
+    sm4:'1X → 3X → 9X → 27X → 81X → 243X...Learn these multipliers, understand the strategy, and practice with small amounts!Even with a 50% prediction win rate, smart bankroll management matters. 🎯 Play with a strategy, not blindly!',
+    sm5:'When you are ahead, it is fine to stop — walking away with a profit is the win. If it stops being fun or you feel you cannot stop, take a break and reach out for support.',
+    notice:'For reference only. The AI pick is a suggestion, not a guarantee — each round is independent, and past hits do not guarantee future results. Please play responsibly.'
+  },
+  hi:{
+    eyebrow:'क्विक गाइड',
+    title:'AI प्रेडिक्शन कैसे पढ़ें',
+    intro:'हर AI मैसेज में तीन चीज़ें देखें — पीरियड, पिक, और हिस्ट्री।',
+    tag:'उदाहरण',
+    s1t:'पीरियड मिलाएँ',
+    s1:'प्लान में दिखाया गया मौजूदा पीरियड देखें और प्लेटफ़ॉर्म पर उसी WinGo गेम के पीरियड से मिलाएँ। पक्का करें कि पीरियड बिल्कुल सही है।',
+    s2t:'AI स्ट्रैटेजी देखें और बेट लगाएँ',
+    s2:'उस पीरियड के लिए दिखाई गई AI स्ट्रैटेजी देखें, फिर बेट लगाएँ। 🟢 GREEN / 🔴 RED रंग हैं; 🟠 BIG / 🔵 SMALL आकार हैं। AI पिक सिर्फ़ संदर्भ के लिए है, पक्के परिणाम के तौर पर नहीं।',
+    s3t:'हिस्ट्री देखें',
+    s3:'पिछले प्रेडिक्शन परिणाम देखना सीखें, और हमेशा समझदारी से बेट लगाएँ।',
+    vt:'खुद कैसे जाँचें',
+    v1:'वही पीरियड प्लेटफ़ॉर्म पर खोलें और परिणाम मिलाएँ। हमेशा प्लेटफ़ॉर्म पर घोषित परिणाम को अंतिम मानें।',
+    smartT:'समझदारी से खेलें — कंट्रोल में रहें',
+    sm1:'AI पिक सिर्फ़ एक संदर्भ है। कोई पिक, और कोई जीत या हार की लकीर, अगले राउंड की संभावना नहीं बदलती — हर राउंड स्वतंत्र है।',
+    sm2:'शुरू करने से पहले एक बजट तय करें, और सिर्फ़ उतना ही पैसा लगाएँ जितना आप खो सकते हैं।',
+    sm3:'पहले से स्टॉप-लॉस और स्टॉप-विन तय करें और दोनों पर टिके रहें। लगातार कुछ हार के बाद, “वापस जीतने” के लिए दांव कभी न बढ़ाएँ — नुकसान का पीछा करना ही सबसे बड़े नुकसान की वजह है।',
+    sm4:'जब आप आगे हों, तो रुक जाना ठीक है — मुनाफ़े के साथ निकलना ही जीत है। अगर मज़ा आना बंद हो जाए या आप रुक न पाएँ, ब्रेक लें और मदद लें।',
+    notice:'सिर्फ़ संदर्भ के लिए। AI पिक एक सुझाव है, गारंटी नहीं — हर राउंड स्वतंत्र है, और पुराने हिट भविष्य की गारंटी नहीं देते। कृपया ज़िम्मेदारी से खेलें।'
+  }
+};
+function gRender(){
+  const d = G_TEXT[LANG==='hi'?'hi':'en'];
+  document.querySelectorAll('#guideView [data-i]').forEach(el=>{
+    const k=el.dataset.i; if(d[k]!=null) el.textContent=d[k];
+  });
+}
+
+// 示例里的 ① 期号 → 取最新一期 WinGo 3 分钟（拉不到就保留静态示例期号）
+let gEx = { period:null, loaded:false };
+async function gLoadExample(){
+  if(gEx.loaded) return; gEx.loaded = true;
+  let cur=null;
+  try{
+    const d=await (await fetch('https://draw.ar-lottery01.com/WinGo/WinGo_3M.json?t='+Date.now(),{cache:'no-store'})).json();
+    cur=(d.current||d.data?.current)?.issueNumber;
+  }catch(e){}
+  if(!cur){
+    try{
+      const d=await (await fetch('https://draw.ar-lottery01.com/WinGo/WinGo_3M/GetHistoryIssuePage.json?t='+Date.now(),{cache:'no-store'})).json();
+      const list=((d?.data?.list)||d?.list||[]);
+      if(list[0]){ try{ cur=String(BigInt(String(list[0].issueNumber))+1n); }catch(e){ cur=String(list[0].issueNumber); } }
+    }catch(e){}
+  }
+  if(cur) gEx.period=String(cur);
+}
+function gFillExample(){
+  if(!gEx.period) return;
+  const el=document.getElementById('g-ex-period'); if(el) el.textContent=gEx.period;
+}
+
+// 定位并高亮某张卡
+function scrollToCard(id){
+  const el=document.getElementById(id); if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// 视图切换
+function showView(v){
+  const guide = v==='guide';
+  $('#trendView').hidden = guide;
+  $('#guideView').hidden = !guide;
+  document.querySelectorAll('#viewnav button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+  if(guide){
+    gRender();
+    gLoadExample().then(gFillExample);
+    if(!(location.hash.slice(1).toLowerCase() in GUIDE_HASHES)) history.replaceState(null,'','#guide');
+  }else{
+    const cfg=GAMES.find(x=>x.code===GAME)||GAMES[0];
+    if(location.hash.slice(1).toLowerCase() in GUIDE_HASHES) history.replaceState(null,'','#'+cfg.hash);
+  }
+}
+document.querySelectorAll('#viewnav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+
+// 初始视图（支持 #guide / #period / #strategy / #history 直达）
+showView(START_GUIDE ? 'guide' : 'trend');
+if(START_GUIDE){ const _h=location.hash.slice(1).toLowerCase(); if(GUIDE_CARD[_h]) setTimeout(()=>scrollToCard(GUIDE_CARD[_h]),80); }
+</script>
+<!-- 🎄 圣诞装饰（全站通用：描边+彩灯+挂饰+飘雪+Logo帽+角落树） -->
+<style>
+.xmas-snow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(80,30,0,.18);animation:xsnow linear infinite;will-change:transform}
+@keyframes xsnow{0%{transform:translateY(-24px) rotate(0)}100%{transform:translateY(104vh) rotate(360deg)}}
+.xmas-edge{position:fixed;top:0;left:0;right:0;height:6px;z-index:88;pointer-events:none;background:repeating-linear-gradient(45deg,#d82a24 0 14px,#fff 14px 28px,#1a8a42 28px 42px,#fff 42px 56px);box-shadow:0 1px 4px rgba(80,30,0,.3)}
+.xmas-lights{position:fixed;top:6px;left:0;right:0;height:16px;z-index:86;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.xmas-lights s{position:relative;width:9px;height:9px;border-radius:50%;margin-top:4px;animation:xglow 1.8s ease-in-out infinite}
+.xmas-lights s::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:3px;height:4px;background:#6a4a2a;border-radius:1px}
+@keyframes xglow{0%,100%{opacity:.45;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.xmas-orn{position:fixed;top:8px;right:16px;z-index:75;pointer-events:none;display:flex;gap:17px}
+.xmas-orn b{position:relative;display:block;width:2px;background:rgba(255,255,255,.65);transform-origin:top center;animation:xsway 3.4s ease-in-out infinite}
+.xmas-orn b:nth-child(1){height:26px}
+.xmas-orn b:nth-child(2){height:44px;animation-delay:.6s}
+.xmas-orn b:nth-child(3){height:34px;animation-delay:1.1s}
+.xmas-orn b::after{content:"";position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.55)}
+.xmas-orn b:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#ff7a6f,#c41e16)}
+.xmas-orn b:nth-child(2)::after{background:radial-gradient(circle at 35% 30%,#86e09a,#1a8a42)}
+.xmas-orn b:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#ffe39a,#f0a30f)}
+@keyframes xsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-hat{position:absolute;top:-13px;left:-11px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;z-index:6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+.xmas-corner{position:fixed;left:10px;bottom:10px;z-index:75;pointer-events:none;display:flex;gap:2px;align-items:flex-end;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.xmas-corner span{line-height:1;animation:xbob 3s ease-in-out infinite}
+.xmas-corner span:nth-child(1){font-size:32px}
+.xmas-corner span:nth-child(2){font-size:22px;animation-delay:.8s}
+@keyframes xbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow,.xmas-orn b,.xmas-lights s,.xmas-corner span{animation:none}}
+</style>
+<div class="xmas-edge" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<div class="xmas-orn" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="xmas-snow" aria-hidden="true" id="xmasSnow"></div>
+<div class="xmas-corner" aria-hidden="true"><span>🎄</span><span>🎁</span></div>
+<script>(function(){
+  var n=document.getElementById("xmasSnow");
+  if(n){var N=window.innerWidth<520?20:30,g="❄❅❆·";for(var i=0;i<N;i++){var s=document.createElement("i");s.textContent=g[i%g.length];s.style.left=(Math.random()*100).toFixed(2)+"vw";s.style.fontSize=(Math.random()*13+7).toFixed(1)+"px";s.style.animationDuration=(Math.random()*7+6).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*10).toFixed(1)+"s";s.style.opacity=(Math.random()*.5+.4).toFixed(2);n.appendChild(s);}}
+  var lw=document.getElementById("xmasLights");
+  if(lw){var cols=["#ff5a4f","#ffd23e","#54c96a","#59a8ff","#ff8ad1"],L=window.innerWidth<520?12:18;for(var k=0;k<L;k++){var b=document.createElement("s");var c=cols[k%cols.length];b.style.background="radial-gradient(circle at 35% 30%,#fff6,"+c+")";b.style.boxShadow="0 0 8px "+c;b.style.animationDelay=(-(k%5)*0.3).toFixed(2)+"s";lw.appendChild(b);}}
+  var box=document.querySelector(".logo-box, .brand, .logo");
+  if(box){if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var hat=document.createElement("span");hat.className="xmas-hat";hat.setAttribute("aria-hidden","true");
+    hat.innerHTML='<svg viewBox="0 0 64 56" width="30" height="26"><path d="M10 46 C12 24 34 10 55 15 C50 32 33 46 15 50 Z" fill="#D82A24"/><path d="M6 45 q16 -8 30 5 q-16 9 -31 3 Z" fill="#fff"/><circle cx="56" cy="14" r="7.5" fill="#fff"/></svg>';
+    box.appendChild(hat);}
+})();</script>
+<script>if(document.documentElement.classList.contains('embed')){window.addEventListener('message',function(e){if(e.origin!==location.origin)return;var d=e.data||{};if(d&&d.type==='lang'&&typeof setLang==='function'&&typeof I18N!=='undefined'&&I18N[d.lang]&&d.lang!==LANG)setLang(d.lang);});}</script>
+</body>
+</html>

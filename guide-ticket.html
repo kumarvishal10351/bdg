@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Deposit &amp; Withdrawal · BDG</title>
+<link rel="icon" href="images/bdggame.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#F7BE45; --brand-deep:#C98212; --brand-bright:#FFE28A;
+  --gold-1:#FFF0B8; --gold-2:#F7BE45; --gold-3:#D88C16;
+  --surface:#1A1713; --surface-2:#252019; --ink:#FFF6E0; --ink-2:#C4B08A;
+  --line:rgba(247,190,69,.18); --page-max:480px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink); min-height:100dvh; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%);
+  background-attachment:fixed;
+}
+body.lang-hi{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+body.lang-hi h1,body.lang-hi .back,body.lang-hi .bot-btn{font-family:"Noto Sans Devanagari",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold-1);outline-offset:2px;border-radius:8px}
+
+.wrap{width:100%;max-width:var(--page-max);margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 2px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--gold-1);font-weight:800;font-size:13.5px;
+  background:rgba(247,190,69,.12);border:1px solid rgba(247,190,69,.32);padding:8px 13px;border-radius:999px;transition:.15s}
+.back:hover{background:rgba(247,190,69,.24);transform:translateX(-2px)}
+.back svg{width:15px;height:15px}
+.brand{margin:0 auto;font-family:"Fredoka",sans-serif;font-weight:700;font-size:24px;letter-spacing:1px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.75))}
+.langtog{display:flex;background:rgba(255,255,255,.07);border:1px solid rgba(247,190,69,.32);border-radius:999px;padding:3px}
+.langtog button{padding:5px 10px;border-radius:999px;font-weight:800;font-size:12px;color:var(--ink-2)}
+.langtog button.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#261600}
+
+.hero{text-align:center;padding:22px 6px 18px}
+.hero h1{font-family:"Fredoka",sans-serif;font-weight:700;font-size:28px;line-height:1.15;color:var(--ink)}
+.hero p{margin-top:8px;color:var(--ink-2);font-weight:600;font-size:13.5px;line-height:1.5}
+
+.bot-card{
+  background:var(--surface);border-radius:22px;padding:22px 18px;
+  box-shadow:0 16px 36px -16px rgba(0,0,0,.9), inset 0 0 0 1px rgba(247,190,69,.22);
+  text-align:center;
+}
+.bot-ic{
+  width:68px;height:68px;border-radius:20px;margin:0 auto 14px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#302514,#22190C);border:1px solid rgba(247,190,69,.35);color:var(--gold-2);
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.75);
+}
+.bot-ic svg{width:34px;height:34px}
+.bot-title{font-family:"Fredoka",sans-serif;font-weight:700;font-size:21px;color:var(--gold-1)}
+.bot-handle{
+  display:inline-block;margin-top:6px;padding:5px 12px;border-radius:999px;font-weight:800;font-size:12.5px;
+  color:var(--gold-2);background:var(--surface-2);border:1px solid var(--line);
+}
+.bot-desc{margin-top:12px;color:var(--ink-2);font-size:13.5px;font-weight:600;line-height:1.55}
+
+.bot-actions{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+.bot-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  font-family:"Fredoka",sans-serif;font-weight:700;font-size:16px;padding:15px 16px;border-radius:14px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));
+  color:#261600;box-shadow:0 10px 22px -8px rgba(247,190,69,.45);transition:transform .14s;
+}
+.bot-btn:active{transform:scale(.98)}
+.bot-btn.secondary{
+  background:var(--surface-2);color:var(--gold-1);
+  border:1px solid rgba(247,190,69,.32);box-shadow:none;
+}
+.bot-btn svg{width:18px;height:18px}
+
+.bot-note{
+  margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--ink-2);font-size:12px;font-weight:600;line-height:1.5;text-align:left;
+}
+.bot-note b{color:var(--gold-1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span data-i18n="back">Back</span>
+    </a>
+    <div class="brand">BDG</div>
+    <div class="langtog" id="langtog">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="hi">हिं</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="title">Deposit &amp; Withdrawal Support</h1>
+    <p data-i18n="sub">Connect directly with our official Telegram assistant bot for fast resolution.</p>
+  </section>
+
+  <div class="bot-card">
+    <div class="bot-ic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21.5 4.3L2.8 11.5c-.9.4-.9 1.6 0 1.9l4.6 1.5 1.8 5.4c.3.8 1.3 1 1.9.3l2.4-2.5 4.5 3.3c.7.5 1.7.1 1.9-.8L23 5.6c.2-1-.7-1.7-1.5-1.3z" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <div class="bot-title" data-i18n="card_title">BDG Official Assistant Bot</div>
+    <div class="bot-handle">@Bdgofficialassitant_bot</div>
+    <p class="bot-desc" data-i18n="card_desc">Tap below to open our official Telegram bot. Submit your User ID, Amount, and UTR / Order number — most issues are solved in 3–10 minutes.</p>
+
+    <div class="bot-actions">
+      <a class="bot-btn" href="https://t.me/Bdgofficialassitant_bot?start=deposit" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span data-i18n="btn_deposit">Deposit Not Received</span>
+      </a>
+      <a class="bot-btn secondary" href="https://t.me/Bdgofficialassitant_bot?start=withdraw" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span data-i18n="btn_withdraw">Withdrawal Not Received</span>
+      </a>
+    </div>
+
+    <div class="bot-note" data-i18n="note">
+      <b>Tip:</b> Keep your <b>BDG Game User ID</b>, <b>Amount</b>, and <b>UTR / Order Number</b> ready before opening the bot.
+    </div>
+  </div>
+</div>
+
+<script>
+const I18N = {
+  en:{
+    back:"Back",
+    title:"Deposit & Withdrawal Support",
+    sub:"Connect directly with our official Telegram assistant bot for fast resolution.",
+    card_title:"BDG Official Assistant Bot",
+    card_desc:"Tap below to open our official Telegram bot. Submit your User ID, Amount, and UTR / Order number — most issues are solved in 3–10 minutes.",
+    btn_deposit:"Deposit Not Received",
+    btn_withdraw:"Withdrawal Not Received",
+    note:"<b>Tip:</b> Keep your <b>BDG Game User ID</b>, <b>Amount</b>, and <b>UTR / Order Number</b> ready before opening the bot."
+  },
+  hi:{
+    back:"वापस",
+    title:"डिपॉजिट और निकासी सहायता",
+    sub:"तेज़ समाधान के लिए सीधे हमारे आधिकारिक टेलीग्राम असिस्टेंट बॉट से जुड़ें।",
+    card_title:"BDG आधिकारिक असिस्टेंट बॉट",
+    card_desc:"हमारे आधिकारिक टेलीग्राम बॉट को खोलने के लिए नीचे टैप करें। अपना यूज़र आईडी, राशि और UTR / ऑर्डर नंबर दर्ज करें — ज़्यादातर समस्याएं 3–10 मिनट में हल हो जाती हैं।",
+    btn_deposit:"डिपॉजिट नहीं आया",
+    btn_withdraw:"निकासी नहीं आई",
+    note:"<b>सुझाव:</b> बॉट खोलने से पहले अपना <b>BDG गेम यूज़र आईडी</b>, <b>राशि</b> और <b>UTR / ऑर्डर नंबर</b> तैयार रखें।"
+  }
+};
+let lang = "en";
+try{ const s=localStorage.getItem("dw_lang"); if(s&&I18N[s]) lang=s; }catch(_){}
+function setLang(l){
+  lang=l; try{ localStorage.setItem("dw_lang",l); }catch(_){}
+  document.documentElement.lang = l==="hi"?"hi":"en";
+  document.body.classList.toggle("lang-hi", l==="hi");
+  document.querySelectorAll("#langtog button").forEach(b=>b.classList.toggle("active", b.dataset.lang===l));
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.dataset.i18n;
+    if(k==="note") el.innerHTML = I18N[lang][k];
+    else el.textContent = I18N[lang][k];
+  });
+}
+document.getElementById("langtog").addEventListener("click", e=>{
+  const b=e.target.closest("button[data-lang]"); if(b) setLang(b.dataset.lang);
+});
+setLang(lang);
+</script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  var isLocal = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+  if(!isLocal) return;
+  var origFetch = window.fetch;
+  window.fetch = function(input, init){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if(url.indexOf("/api/domains") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({
+        ok:true,
+        links:[
+          {domain:"bdg3.cc", url:"https://bdg3.cc//#/register?invitationCode=8143320885067"},
+          {domain:"bdgwin89.com", url:"https://bdgwin89.com/#/register?invitationCode=7516816233314"}
+        ]
+      }), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    if(url.indexOf("/api/content") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({ok:false}), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    return origFetch.apply(this, arguments);
+  };
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Help Center · BDG</title>
+<link rel="icon" href="images/bdggame.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#F5811F; --brand-deep:#E1611A; --brand-bright:#FB9D2B;
+  --gold-1:#FFE39A; --gold-2:#FFC02E; --gold-3:#F59A15;
+  --surface:#FFFFFF; --surface-2:#FFF5EA; --ink:#3B2413; --ink-2:#8A6A4F;
+  --line:#F1DEC7; --page-max:480px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#EC7A1B}
+body.lang-hi{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+body.lang-hi h1,body.lang-hi .support span,body.lang-hi .back,body.lang-hi .t-title{font-family:"Noto Sans Devanagari",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:left}
+:focus-visible{outline:3px solid var(--gold-1);outline-offset:2px;border-radius:8px}
+
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#F79A3D 0%,#EC6E17 46%,#8f3a10 100%)}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
+.bg::before{width:70vw;height:70vw;top:-20vw;left:-15vw;background:radial-gradient(circle,rgba(255,210,110,.9),transparent 60%);animation:d1 18s ease-in-out infinite}
+.bg::after{width:60vw;height:60vw;bottom:-15vw;right:-20vw;background:radial-gradient(circle,rgba(255,150,40,.8),transparent 60%);animation:d2 22s ease-in-out infinite}
+@keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,6vw)}}
+@keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(-7vw,-5vw)}}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(90,30,0,.35))}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--gold-1),var(--gold-3));box-shadow:0 0 10px rgba(255,192,46,.8)}
+
+.wrap{width:100%;max-width:var(--page-max);margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 2px;transition:padding .25s}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .25s;background:rgba(220,105,20,.82);backdrop-filter:blur(10px);box-shadow:0 6px 20px -8px rgba(90,30,0,.5)}
+.top.stuck::before{opacity:1}
+.top.stuck{padding:9px 12px;margin:0 -12px;max-width:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);padding:8px 13px;border-radius:999px;backdrop-filter:blur(4px);transition:transform .15s,background .15s}
+.back:hover{background:rgba(255,255,255,.28);transform:translateX(-2px)}
+.back:active{transform:scale(.96)}
+.back svg{width:15px;height:15px}
+.brand{margin:0 auto;font-family:"Fredoka",sans-serif;font-weight:700;font-size:21px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 50%,var(--gold-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(90,40,0,.45))}
+.brand{display:flex;align-items:center;justify-content:center}
+.brand img{height:30px;width:auto;display:none;filter:drop-shadow(0 1px 2px rgba(90,40,0,.4))}
+.brand #brandTxt{-webkit-text-fill-color:#fff!important;color:#fff!important;background:none!important;text-shadow:0 1px 3px rgba(90,30,0,.5)}
+.langtog{display:flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:3px;backdrop-filter:blur(4px)}
+.langtog button{padding:5px 10px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;opacity:.8;transition:.15s}
+.langtog button.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;opacity:1}
+
+.hero{text-align:center;padding:14px 6px 10px}
+.hero h1{font-family:"Fredoka",sans-serif;font-weight:700;font-size:28px;line-height:1.1;color:#fff;text-shadow:0 3px 10px rgba(90,30,0,.4)}
+.hero p{margin-top:8px;color:rgba(255,255,255,.92);font-weight:600;font-size:13.5px;text-shadow:0 1px 4px rgba(90,30,0,.3)}
+
+/* 主题卡片（可展开） */
+.topics{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.topic{background:rgba(255,255,255,.96);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(60,20,0,.6);backdrop-filter:blur(6px)}
+.topic-head{display:flex;align-items:center;gap:13px;width:100%;padding:15px 15px;position:relative;overflow:hidden}
+.t-num{flex:0 0 auto;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));box-shadow:0 6px 14px -6px rgba(240,150,10,.9),inset 0 1px 0 rgba(255,255,255,.6)}
+.t-meta{flex:1;min-width:0}
+.t-title{font-family:"Fredoka",sans-serif;font-weight:600;font-size:17px;color:var(--ink);line-height:1.15}
+.t-sub{margin-top:3px;color:var(--ink-2);font-weight:700;font-size:11.5px;letter-spacing:.2px}
+.t-chev{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--gold-3);transition:transform .3s,background .3s}
+.t-chev svg{width:16px;height:16px}
+.topic.open .t-chev{transform:rotate(180deg);background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00}
+.t-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+.topic.open .t-body{grid-template-rows:1fr}
+.t-body-in{overflow:hidden}
+.t-pad{padding:0 15px 16px}
+
+/* 视频 */
+.video-card{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#160a03;box-shadow:0 16px 32px -18px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.12)}
+.video-card iframe,.video-card video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.play-poster{position:absolute;inset:0;cursor:pointer;display:grid;place-items:center;background:radial-gradient(120% 120% at 50% 30%,rgba(245,154,21,.5),transparent 60%),linear-gradient(160deg,#3a1a06,#170a02);background-size:cover;background-position:center}
+.play-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35))}
+.playbtn{position:relative;z-index:2;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-1),var(--gold-3));color:#5a2c00;box-shadow:0 10px 26px rgba(240,150,10,.7)}
+.playbtn svg{width:26px;height:26px;margin-left:3px}
+.playbtn::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,210,120,.8);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+.vlabel{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px}
+.vlabel .vt{font-weight:800;font-size:13px;color:var(--ink)}
+.vpill{flex:0 0 auto;font-weight:900;font-size:10px;letter-spacing:.6px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2));padding:5px 11px;border-radius:999px;display:flex;align-items:center;gap:5px}
+.vpill i{width:6px;height:6px;border-radius:50%;background:#e23b32;box-shadow:0 0 6px #e23b32;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+
+/* 小 FAQ */
+.faq{display:flex;flex-direction:column;margin-top:8px;border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{display:flex;align-items:center;gap:11px;width:100%;padding:13px 2px;font-weight:800;font-size:13.5px;color:var(--ink)}
+.faq-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:linear-gradient(180deg,var(--gold-2),var(--gold-3))}
+.faq-q .txt{flex:1}
+.faq-chev{flex:0 0 auto;color:var(--gold-3);transition:transform .3s}
+.faq-chev svg{width:15px;height:15px;display:block}
+.faq-item.open .faq-chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s cubic-bezier(.4,0,.2,1)}
+.faq-item.open .faq-a{max-height:420px}
+.faq-a-in{padding:0 2px 13px 18px;color:var(--ink-2);font-weight:600;font-size:13px;line-height:1.6}
+.faq-a-in strong{color:var(--ink);font-weight:800}
+.faq-a-in ul,.faq-a-in ol{margin:6px 0 4px;padding-left:20px}
+.faq-a-in li{margin:3px 0;line-height:1.55}
+.faq-a-in .tip{margin-top:8px;background:var(--surface-2);border-left:3px solid var(--gold-3);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.faq-a-in .warn{margin-top:8px;background:#FDECEA;border-left:3px solid #E23B32;border-radius:8px;padding:8px 10px;color:#9a2820;font-size:12.5px}
+.faq-a-in .anchor-link{color:var(--gold-3);font-weight:800;text-decoration:underline}
+.faq-a-in a{color:var(--gold-3);font-weight:800}
+
+.support{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:22px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:18px;color:#5a2c00;padding:17px;border-radius:17px;overflow:hidden;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));box-shadow:0 16px 30px -10px rgba(240,150,10,1),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+.support:hover{transform:translateY(-2px)}.support:active{transform:translateY(1px)}
+.support svg{width:22px;height:22px}
+.support .glow{position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:shine 3s ease 1.2s infinite}
+@keyframes shine{to{left:130%}}
+.foot{margin-top:16px;text-align:center;color:rgba(255,255,255,.75);font-size:11.5px;font-weight:600}
+
+.ripple{position:relative;overflow:hidden}
+.ripple .rp{position:absolute;border-radius:50%;background:rgba(255,192,46,.35);transform:translate(-50%,-50%) scale(0);animation:rp .6s ease-out;pointer-events:none}
+@keyframes rp{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="bdg-black-gold-theme">
+:root{
+  --brand:#F7BE45!important; --brand-deep:#C98212!important; --brand-bright:#FFE28A!important;
+  --gold-1:#FFF0B8!important; --gold-2:#F7BE45!important; --gold-3:#D88C16!important;
+  --surface:#1A1713!important; --surface-2:#252019!important; --ink:#FFF6E0!important; --ink-2:#C4B08A!important;
+  --line:rgba(247,190,69,.18)!important; --ok:#27C46E!important; --ok-bg:rgba(31,168,92,.16)!important;
+}
+body{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+  background-attachment:fixed!important;
+  color:#FFF6E0!important;
+}
+.bg{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+}
+.bg::before{background:radial-gradient(circle,rgba(247,190,69,.22),transparent 60%)!important;opacity:.45!important}
+.bg::after{background:radial-gradient(circle,rgba(216,140,22,.18),transparent 60%)!important;opacity:.4!important}
+.vignette{background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(0,0,0,.55))!important}
+.top::before{background:rgba(16,14,11,.88)!important;box-shadow:0 6px 20px -8px rgba(0,0,0,.85)!important;border-bottom:1px solid rgba(247,190,69,.18)!important}
+.back{color:#FFF0B8!important;background:rgba(247,190,69,.12)!important;border:1px solid rgba(247,190,69,.32)!important}
+.back:hover{background:rgba(247,190,69,.24)!important}
+.brand #brandTxt{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#F7BE45!important;
+  text-shadow:none!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.75))!important;
+}
+.langtog{background:rgba(255,255,255,.07)!important;border:1px solid rgba(247,190,69,.32)!important}
+.langtog button{color:#C4B08A!important}
+.langtog button.active{background:linear-gradient(180deg,#FFF0B8,#F7BE45)!important;color:#261600!important}
+.hero h1{color:#FFF6E0!important;text-shadow:0 3px 10px rgba(0,0,0,.6)!important}
+.hero h1 b,.hero p b{color:#FFE28A!important}
+.hero p{color:#C4B08A!important}
+.sec-h{color:#FFF0B8!important;text-shadow:none!important}
+.sec-h .dot{box-shadow:0 0 0 4px rgba(247,190,69,.18)!important}
+.sec-sub{color:#C4B08A!important}
+.card,.topic,.faq-item,.step,.panel,.box,.tier,.rule-card,.os-card,.tip,.callout,.cta-card,.table-wrap,.tab-bar,.tabs{
+  background:#1A1713!important;color:#FFF6E0!important;
+  border-color:rgba(247,190,69,.18)!important;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.85), inset 0 0 0 1px rgba(247,190,69,.16)!important;
+}
+.topic-head,.t-head,.faq-q,.step-head,.tier-head{color:#FFF6E0!important}
+.t-ic,.step-num,.step-n,.badge,.num-badge,.ic-box{
+  background:linear-gradient(180deg,#302514,#22190C)!important;
+  color:#F7BE45!important;border:1px solid rgba(247,190,69,.28)!important;
+}
+.chip,.cta-btn,.btn-primary,.go-btn,.dl-btn,.tab.active,.os-tab.active,.mode-btn.active{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;border-color:transparent!important;
+}
+.tab,.os-tab,.mode-btn,.btn-ghost,.copy-btn{
+  background:#252019!important;color:#C4B08A!important;border:1px solid rgba(247,190,69,.22)!important;
+}
+.support{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;box-shadow:0 14px 30px -10px rgba(0,0,0,.85)!important;
+}
+.note,.warn,.info-box,.hint,.sub-box,.example,.code-box{
+  background:#252019!important;border-color:rgba(247,190,69,.22)!important;color:#C4B08A!important;
+}
+.note b,.warn b,.info-box b,.hint b,.card b,.topic b,.step b,.faq-a b{color:#FFF0B8!important}
+table th{background:#252019!important;color:#FFF0B8!important;border-color:rgba(247,190,69,.18)!important}
+table td{color:#C4B08A!important;border-color:rgba(247,190,69,.14)!important}
+.foot,.footer,.footer-text{color:rgba(255,246,224,.65)!important}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="vignette"></div>
+<div class="progress" id="progress"></div>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span id="backTxt">Back</span></a>
+    <div class="brand"><img id="brandImg" alt="BDG"><span id="brandTxt">BDG</span></div>
+    <div class="langtog" id="langtog"><button data-lang="en" class="active">EN</button><button data-lang="hi">हिं</button></div>
+  </header>
+
+  <section class="hero"><h1 id="pageTitle"></h1><p id="pageSub"></p></section>
+
+  <div class="topics" id="topics"></div>
+
+  <a class="support ripple" id="supportBtn" href="#" target="_blank" rel="noopener">
+    <span class="glow"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M20 19a5 5 0 0 1-5 4h-2"/></svg>
+    <span id="supportTxt">Live Support</span>
+  </a>
+  <div class="foot">© <span id="year"></span> BDG · Official</div>
+</div>
+
+<script>
+/* ============================================================
+   会员常见问题（改这里）—— 每个主题：一个视频 + 若干小 FAQ，双语 en/hi
+   video：填 YouTube 链接或 .mp4 直链；留空显示占位（可播放位）
+   poster：可选视频封面图链接
+   ============================================================ */
+const HEAD = {
+  title:{ en:"Help Center", hi:"सहायता केंद्र" },
+  subtitle:{ en:"Help Center — if the FAQs below don't solve your problem, contact our 24/7 live support.", hi:"सहायता केंद्र — अगर नीचे दिए FAQ से आपकी समस्या हल न हो, तो हमारी 24/7 लाइव सहायता से संपर्क करें।" },
+};
+
+const TOPICS = [
+  {
+    "tag": {
+      "en": "Sign Up",
+      "hi": "साइन अप"
+    },
+    "title": {
+      "en": "How to Sign Up",
+      "hi": "साइन अप कैसे करें"
+    },
+    "video": "/videos/register.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "Can I change my registered phone/email?",
+          "hi": "क्या मैं रजिस्टर्ड फोन/ईमेल बदल सकता हूं?"
+        },
+        "a": {
+          "en": "After registration, phone number and email cannot be changed by yourself. Please contact customer support with identity verification — usually handled within 1 business day.",
+          "hi": "रजिस्ट्रेशन के बाद फोन/ईमेल स्वयं नहीं बदले जा सकते। पहचान सत्यापन के साथ कस्टमर सपोर्ट से संपर्क करें — 1 कार्यदिवस में हल होता है।"
+        }
+      },
+      {
+        "q": {
+          "en": "What if I don't receive the verification code?",
+          "hi": "वेरिफिकेशन कोड न आए तो?"
+        },
+        "a": {
+          "en": "Check your signal or spam folder. Click <strong>\"Resend\"</strong> after 60 seconds. Make sure SMS blocking is disabled. Contact support if the problem persists.",
+          "hi": "सिग्नल या स्पैम फ़ोल्डर जांचें। 60 सेकंड बाद <strong>\"Resend\"</strong> क्लिक करें। SMS ब्लॉकिंग बंद करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "How many accounts can one phone/email register?",
+          "hi": "एक फोन से कितने अकाउंट?"
+        },
+        "a": {
+          "en": "Each phone number or email can only register <strong>one account</strong>. Duplicate registrations will be blocked by the system.",
+          "hi": "हर फोन/ईमेल से <strong>केवल एक अकाउंट</strong>। डुप्लीकेट रजिस्ट्रेशन ब्लॉक हो जाएगी।"
+        }
+      },
+      {
+        "q": {
+          "en": "Is identity verification required at registration?",
+          "hi": "रजिस्ट्रेशन पर KYC जरूरी है?"
+        },
+        "a": {
+          "en": "No KYC is needed to register. However, <strong>valid payment details are required for your first withdrawal</strong>.",
+          "hi": "रजिस्ट्रेशन के लिए KYC नहीं। लेकिन <strong>पहली निकासी के लिए वैध भुगतान विवरण जरूरी है</strong>।"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Deposit",
+      "hi": "डिपॉजिट"
+    },
+    "title": {
+      "en": "How to Deposit",
+      "hi": "डिपॉजिट कैसे करें"
+    },
+    "video": "/videos/deposit.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "How long does a deposit take?",
+          "hi": "डिपॉजिट कितने समय में आता है?"
+        },
+        "a": {
+          "en": "Most payments credit within <strong>1–5 minutes</strong>. We strongly recommend <strong>ARB Pay</strong> — C2C mode, fast and secure. If payment succeeded but balance hasn't updated, follow the <a class=\"anchor-link\">Deposit Not Received</a> tutorial to submit a ticket.",
+          "hi": "अधिकतर भुगतान <strong>1–5 मिनट</strong> में आता है। <strong>ARB Pay</strong> वॉलेट की सिफारिश करते हैं। बैलेंस न आए तो <a class=\"anchor-link\">डिपॉजिट नहीं आया</a> ट्यूटोरियल देखें।"
+        }
+      },
+      {
+        "q": {
+          "en": "Is there a minimum deposit amount?",
+          "hi": "न्यूनतम डिपॉजिट राशि?"
+        },
+        "a": {
+          "en": "Generally starting from <strong>₹100</strong>, varies by payment method. Check the deposit page for real-time limits.",
+          "hi": "सामान्यतः <strong>₹100</strong> से शुरू। डिपॉजिट पेज पर रियल-टाइम लिमिट देखें।"
+        }
+      },
+      {
+        "q": {
+          "en": "Payment deducted but deposit failed — what to do?",
+          "hi": "पैसे कट गए पर डिपॉजिट फेल?"
+        },
+        "a": {
+          "en": "Do NOT deposit again. Follow the <a class=\"anchor-link\">Deposit Not Received</a> tutorial to submit a smart ticket (<strong>3–10 min</strong> processing), or contact live support (<strong>30–50+ min</strong> during busy hours).",
+          "hi": "दोबारा डिपॉजिट न करें। <a class=\"anchor-link\">डिपॉजिट नहीं आया</a> ट्यूटोरियल से स्मार्ट टिकट सबमिट करें (<strong>3–10 मिनट</strong>) या लाइव सपोर्ट से संपर्क करें (<strong>30–50+ मिनट</strong>)।"
+        }
+      },
+      {
+        "q": {
+          "en": "What payment methods are supported?",
+          "hi": "कौन से भुगतान तरीके हैं?"
+        },
+        "a": {
+          "en": "We support:<ul><li>PhonePe / Paytm / QR / UPI</li><li>Bank transfer (major Indian banks)</li><li>USDT / Crypto (wallet address)</li></ul>",
+          "hi": "हम सपोर्ट करते हैं:<ul><li>PhonePe / Paytm / QR / UPI</li><li>बैंक ट्रांसफर</li><li>USDT / क्रिप्टो</li></ul>"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Withdraw",
+      "hi": "निकासी"
+    },
+    "title": {
+      "en": "How to Withdraw",
+      "hi": "निकासी कैसे करें"
+    },
+    "video": "/videos/withdraw.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "How long does withdrawal take?",
+          "hi": "निकासी में कितना समय लगता है?"
+        },
+        "a": {
+          "en": "Statuses after submission:<ul><li><strong>Pending</strong>: Under review, ~10 min</li><li><strong>Processing</strong>: Transferring</li><li><strong>Completed</strong>: Done</li><li><strong>Rejected</strong>: Declined — check order remarks for reason</li></ul><div class=\"tip\">Withdrawals over <strong>₹50,000</strong> or first-time may take up to <strong>30 min</strong>. Status Completed but no funds? See <a class=\"anchor-link\">Withdrawal Not Received</a>.</div>",
+          "hi": "स्टेटस:<ul><li><strong>Pending</strong>: समीक्षा में ~10 मिनट</li><li><strong>Processing</strong>: ट्रांसफर हो रहा है</li><li><strong>Completed</strong>: पूरा</li><li><strong>Rejected</strong>: अस्वीकृत — रिमार्क्स में कारण देखें</li></ul><div class=\"tip\"><strong>₹50,000</strong> से अधिक या पहली निकासी में <strong>30 मिनट</strong> तक। Completed पर पैसे न आएं तो <a class=\"anchor-link\">निकासी नहीं आई</a> देखें।</div>"
+        }
+      },
+      {
+        "q": {
+          "en": "Are there withdrawal fees?",
+          "hi": "निकासी शुल्क है?"
+        },
+        "a": {
+          "en": "<strong>BDG charges ZERO fees!</strong> VIP0: <strong>3 withdrawals/day</strong>. Others: <strong>10/day</strong>. Use <strong>ARB</strong> or <strong>USDT</strong> for fastest processing!",
+          "hi": "<strong>बिल्कुल नहीं!</strong> VIP0: <strong>3 बार/दिन</strong>। अन्य: <strong>10 बार/दिन</strong>। <strong>ARB</strong> या <strong>USDT</strong> सबसे तेज़!"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I change my bank account?",
+          "hi": "बैंक अकाउंट बदल सकते हैं?"
+        },
+        "a": {
+          "en": "Yes, via <strong>Self-Service Center</strong>. Security verification by registered phone OTP required each time.",
+          "hi": "हां, <strong>Self-Service Center</strong> में। हर बार रजिस्टर्ड फोन OTP जरूरी।"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Password",
+      "hi": "पासवर्ड"
+    },
+    "title": {
+      "en": "Reset / Recover Password",
+      "hi": "पासवर्ड रीसेट करें"
+    },
+    "video": "/videos/reset-password.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "What do I need to recover my password?",
+          "hi": "पासवर्ड रिकवर के लिए क्या चाहिए?"
+        },
+        "a": {
+          "en": "Access to your <strong>registered phone number</strong> for an SMS OTP. If unavailable, contact support for manual identity verification.",
+          "hi": "<strong>रजिस्टर्ड फोन</strong> पर SMS OTP। उपलब्ध न हो तो सपोर्ट से मैन्युअल वेरिफिकेशन करवाएं।"
+        }
+      },
+      {
+        "q": {
+          "en": "What happens to my sessions after reset?",
+          "hi": "रीसेट के बाद सेशन का क्या होगा?"
+        },
+        "a": {
+          "en": "All devices are <strong>immediately logged out</strong>. Sign in again with the new password.",
+          "hi": "<strong>सभी डिवाइस पर तुरंत लॉगआउट</strong>। नए पासवर्ड से दोबारा लॉगिन करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "Phone number no longer accessible?",
+          "hi": "फोन नंबर उपलब्ध न हो?"
+        },
+        "a": {
+          "en": "Contact support with: account name, approximate registration date, recent transaction records. Support will verify and assist.",
+          "hi": "सपोर्ट को: अकाउंट नाम, रजिस्ट्रेशन तारीख, हाल के ट्रांजेक्शन बताएं।"
+        }
+      },
+      {
+        "q": {
+          "en": "What makes a strong password?",
+          "hi": "मजबूत पासवर्ड कैसा हो?"
+        },
+        "a": {
+          "en": "At least <strong>12 characters</strong>, mixing uppercase, lowercase, numbers and symbols. Don't reuse passwords from other platforms.",
+          "hi": "कम से कम <strong>12 अक्षर</strong>, अपरकेस, लोअरकेस, नंबर और सिंबल मिलाएं।"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Gift Code",
+      "hi": "गिफ्ट कोड"
+    },
+    "title": {
+      "en": "How to Redeem Gift Codes",
+      "hi": "गिफ्ट कोड रिडीम करें"
+    },
+    "video": "/videos/gift-code.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "Can a gift code be used more than once?",
+          "hi": "गिफ्ट कोड एक से ज़्यादा बार?"
+        },
+        "a": {
+          "en": "No. Each code is <strong>single-use per account</strong> — expires immediately after redemption.",
+          "hi": "नहीं। <strong>प्रति अकाउंट एक बार</strong> — रिडीम के बाद एक्सपायर।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do gift codes expire?",
+          "hi": "गिफ्ट कोड एक्सपायर होते हैं?"
+        },
+        "a": {
+          "en": "Yes. Valid for <strong>1 day</strong> after issuance. Redeem promptly.",
+          "hi": "हां। जारी होने के <strong>1 दिन में</strong> उपयोग करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "Where do I see redeemed rewards?",
+          "hi": "रिडीम इनाम कहां देखें?"
+        },
+        "a": {
+          "en": "Rewards credit <strong>instantly</strong>. Check <strong>Mine → Gifts</strong> for records.",
+          "hi": "<strong>तुरंत</strong> वॉलेट में। <strong>Mine → Gifts</strong> में रिकॉर्ड।"
+        }
+      },
+      {
+        "q": {
+          "en": "\"Invalid code\" error — what to do?",
+          "hi": "\"Invalid code\" एरर?"
+        },
+        "a": {
+          "en": "Check: case sensitivity (paste the code), whether it's <strong>expired or already used</strong>, and whether your account meets <strong>eligibility conditions</strong>. Contact support with a screenshot if unresolved.",
+          "hi": "केस सेंसिटिविटी जांचें, कोड एक्सपायर/उपयोग तो नहीं, योग्यता शर्तें पूरी हैं? स्क्रीनशॉट के साथ सपोर्ट से संपर्क करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I withdraw using only gift code funds?",
+          "hi": "केवल गिफ्ट कोड से निकासी?"
+        },
+        "a": {
+          "en": "<strong>No!</strong> Without any deposit history, withdrawals will <strong>not be approved</strong>.<div class=\"warn\">⚠️ A real deposit is required before withdrawals can be processed.</div>",
+          "hi": "<strong>नहीं!</strong> बिना डिपॉजिट के निकासी <strong>स्वीकृत नहीं होगी</strong>.<div class=\"warn\">⚠️ निकासी के लिए असली डिपॉजिट जरूरी है।</div>"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Coupon",
+      "hi": "कूपन"
+    },
+    "title": {
+      "en": "How to Use Coupons",
+      "hi": "कूपन कैसे उपयोग करें"
+    },
+    "video": "/videos/coupons.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "Where do I find my coupons?",
+          "hi": "कूपन कहां मिलते हैं?"
+        },
+        "a": {
+          "en": "Go to <strong>Mine → Coupons</strong> to view all coupons, conditions, and expiry dates.",
+          "hi": "<strong>Mine → Coupons</strong> में — सभी कूपन की शर्तें और एक्सपायरी देखें।"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I get coupons?",
+          "hi": "कूपन कैसे मिलते हैं?"
+        },
+        "a": {
+          "en": "Coupons appear alongside in-app messages. Qualify for a special offer? You'll be notified and the coupon will be saved to your <strong>Coupon Center</strong>.",
+          "hi": "इन-ऐप मैसेज के साथ। स्पेशल ऑफर के लिए नोटिफिकेशन मिलेगा और कूपन <strong>Coupon Center</strong> में जमा होगा।"
+        }
+      },
+      {
+        "q": {
+          "en": "What types of coupons exist?",
+          "hi": "कूपन के प्रकार?"
+        },
+        "a": {
+          "en": "Three types:<ol><li><strong>Deposit Bonus Coupon</strong></li><li><strong>Free Bonus Coupon</strong></li><li><strong>Spin Draw Coupon</strong></li></ol>Tap <strong>\"Details\"</strong> to see requirements. Some have no requirements — use immediately.",
+          "hi": "तीन प्रकार:<ol><li><strong>डिपॉजिट बोनस कूपन</strong></li><li><strong>फ्री बोनस कूपन</strong></li><li><strong>स्पिन ड्रा कूपन</strong></li></ol><strong>\"Details\"</strong> टैप करके शर्तें देखें।"
+        }
+      },
+      {
+        "q": {
+          "en": "Can I stack coupons?",
+          "hi": "कूपन स्टैक हो सकते हैं?"
+        },
+        "a": {
+          "en": "Generally <strong>one coupon per order</strong>. Some events allow coupon + gift code together.",
+          "hi": "आमतौर पर <strong>एक ऑर्डर में एक</strong>।"
+        }
+      },
+      {
+        "q": {
+          "en": "Coupon expiring before I meet the conditions?",
+          "hi": "एक्सपायरी से पहले शर्त पूरी न हो?"
+        },
+        "a": {
+          "en": "Coupons expire automatically and cannot be extended. Plan accordingly. Contact support in special cases (extension not guaranteed).",
+          "hi": "कूपन एक्सपायर होते हैं, एक्सटेंशन नहीं। विशेष मामले में सपोर्ट से संपर्क करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "How to get more coupons?",
+          "hi": "अधिक कूपन कैसे पाएं?"
+        },
+        "a": {
+          "en": "<ul><li>Platform <strong>seasonal events</strong></li><li>Level up <strong>VIP</strong> — each tier includes exclusive coupons</li><li>Stay active — daily gaming or deposits qualify for our <strong>proactive marketing</strong></li></ul>",
+          "hi": "<ul><li>सीज़नल इवेंट</li><li>VIP लेवल अप</li><li>डेली गेमिंग/डिपॉजिट से सक्रिय रहें</li></ul>"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Invite Code",
+      "hi": "इनवाइट"
+    },
+    "title": {
+      "en": "How to Get Your Invite Code",
+      "hi": "इनवाइट कोड कैसे पाएं"
+    },
+    "video": "/videos/invite-code.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "Invite link vs invite code — what's the difference?",
+          "hi": "इनवाइट लिंक vs इनवाइट कोड?"
+        },
+        "a": {
+          "en": "Same result, different format. <strong>Invite link</strong> auto-binds on click; <strong>invite code</strong> is typed during registration. Both work equally.",
+          "hi": "<strong>इनवाइट लिंक</strong> क्लिक पर ऑटो-बाइंड; <strong>इनवाइट कोड</strong> रजिस्ट्रेशन पर टाइप। दोनों समान।"
+        }
+      },
+      {
+        "q": {
+          "en": "Friend registered but not showing in my records?",
+          "hi": "दोस्त ने रजिस्टर किया पर दिख नहीं रहा?"
+        },
+        "a": {
+          "en": "Code must be entered <strong>during registration</strong> — cannot be added later. Data syncs within 5 minutes. Contact support if delayed.",
+          "hi": "कोड <strong>रजिस्ट्रेशन के समय</strong> डालना होगा। 5 मिनट में सिंक होता है।"
+        }
+      },
+      {
+        "q": {
+          "en": "Do I only have one invite code?",
+          "hi": "मेरे पास कितने इनवाइट कोड हैं?"
+        },
+        "a": {
+          "en": "Your <strong>member UID</strong> (numbers only, easy to share) also works as an invite code. You can use either the UID or the formal alphanumeric code — same effect!",
+          "hi": "आपका <strong>मेंबर UID</strong> (केवल नंबर) भी इनवाइट कोड है। फॉर्मल कोड भी उपयोग कर सकते हैं — दोनों समान!"
+        }
+      },
+      {
+        "q": {
+          "en": "What rewards do I earn from inviting?",
+          "hi": "इनवाइट करने पर क्या मिलता है?"
+        },
+        "a": {
+          "en": "You earn:<ul><li><strong>Ongoing commissions</strong> from friends' activity — up to <strong>6 levels deep</strong>!</li><li>Auto-qualify as an <strong>agent</strong> — daily salary and promotion support</li></ul>",
+          "hi": "<ul><li>दोस्तों की गेमिंग से <strong>निरंतर कमीशन — 6 लेवल तक</strong>!</li><li>अपने आप <strong>एजेंट</strong> — डेली सैलरी और प्रमोशन सपोर्ट</li></ul>"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Deposit Issue",
+      "hi": "डिपॉजिट समस्या"
+    },
+    "title": {
+      "en": "Deposit Not Received",
+      "hi": "डिपॉजिट नहीं आया"
+    },
+    "video": "/videos/deposit-not-received.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "Deposit successful but balance not updated?",
+          "hi": "डिपॉजिट सफल पर बैलेंस नहीं आया?"
+        },
+        "a": {
+          "en": "Don't deposit again. Steps:<ol><li>Wait <strong>5–10 minutes</strong> for processing delays</li><li>Check deposit history for order status</li><li>If status shows success but balance hasn't updated, submit a <strong>smart ticket</strong> via the tutorial (3–10 min processing)</li><li>Still unresolved? Contact live support with payment screenshot</li></ol>",
+          "hi": "दोबारा डिपॉजिट न करें। कदम:<ol><li><strong>5–10 मिनट</strong> प्रतीक्षा करें</li><li>डिपॉजिट हिस्ट्री में स्टेटस जांचें</li><li>स्मार्ट <strong>टिकट सबमिट</strong> करें (3–10 मिनट)</li><li>हल न हो तो पेमेंट स्क्रीनशॉट के साथ सपोर्ट से संपर्क करें</li></ol>"
+        }
+      },
+      {
+        "q": {
+          "en": "What documents do I need for a ticket?",
+          "hi": "टिकट के लिए क्या चाहिए?"
+        },
+        "a": {
+          "en": "Prepare:<ul><li><strong>Payment screenshot</strong> (showing amount, time, transaction ID)</li><li><strong>Payment method</strong> used (UPI / PhonePe / bank transfer etc.)</li><li><strong>Amount</strong> and <strong>time</strong> of deposit</li></ul>",
+          "hi": "तैयार रखें:<ul><li><strong>पेमेंट स्क्रीनशॉट</strong> (राशि, समय, ट्रांजेक्शन ID)</li><li>उपयोग किया <strong>भुगतान तरीका</strong></li><li><strong>राशि और समय</strong></li></ul>"
+        }
+      },
+      {
+        "q": {
+          "en": "How long does ticket processing take?",
+          "hi": "टिकट कितने समय में हल होगा?"
+        },
+        "a": {
+          "en": "Smart tickets are typically resolved in <strong>3–10 minutes</strong>. If over 30 minutes, contact live support with your ticket number.",
+          "hi": "स्मार्ट टिकट <strong>3–10 मिनट</strong> में। 30 मिनट बाद भी न हो तो सपोर्ट से संपर्क करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "How to avoid deposit issues?",
+          "hi": "डिपॉजिट समस्या से कैसे बचें?"
+        },
+        "a": {
+          "en": "Use <strong>ARB Pay</strong> for the most stable experience. Follow the payment instructions exactly — don't change the amount or remarks shown by the platform.",
+          "hi": "<strong>ARB Pay</strong> उपयोग करें। प्लेटफॉर्म के भुगतान निर्देशों का पालन करें।"
+        }
+      }
+    ]
+  },
+  {
+    "tag": {
+      "en": "Withdraw Issue",
+      "hi": "निकासी समस्या"
+    },
+    "title": {
+      "en": "Withdrawal Not Received",
+      "hi": "निकासी नहीं आई"
+    },
+    "video": "/videos/withdraw-issue.mp4",
+    "poster": "",
+    "faqs": [
+      {
+        "q": {
+          "en": "Status shows Completed but funds not received?",
+          "hi": "Completed पर पैसे नहीं आए?"
+        },
+        "a": {
+          "en": "Steps:<ol><li>Confirm your receiving account details are correct</li><li>Check bank/wallet for pending transactions — some banks take <strong>2–4 hours</strong></li><li>Submit a ticket with your withdrawal order screenshot</li><li>Still unresolved? Contact support with your order number</li></ol>",
+          "hi": "कदम:<ol><li>रिसीविंग अकाउंट विवरण जांचें</li><li>बैंक/वॉलेट में पेंडिंग जांचें — कुछ बैंकों में <strong>2–4 घंटे</strong> लगते हैं</li><li>विड्रॉल ऑर्डर स्क्रीनशॉट के साथ टिकट सबमिट करें</li><li>हल न हो तो सपोर्ट से संपर्क करें</li></ol>"
+        }
+      },
+      {
+        "q": {
+          "en": "Withdrawal was Rejected — what now?",
+          "hi": "निकासी Rejected हुई?"
+        },
+        "a": {
+          "en": "Common reasons:<ul><li>Incorrect receiving account details</li><li>Incomplete <strong>wagering requirements</strong> (bonus funds need rollover before withdrawal)</li><li>Account flagged for <strong>unusual activity</strong></li></ul>Check the rejection reason in order remarks and resubmit after correction.",
+          "hi": "सामान्य कारण:<ul><li>गलत रिसीविंग अकाउंट</li><li>अधूरी <strong>वेजरिंग शर्तें</strong></li><li>असामान्य गतिविधि</li></ul>रिमार्क्स में कारण देखें और सुधार के बाद दोबारा सबमिट करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "Wrong receiving account — what to do?",
+          "hi": "गलत अकाउंट भरा?"
+        },
+        "a": {
+          "en": "Contact support immediately with the order number and correct account details. If transfer hasn't gone through, support may assist. Once sent, it cannot be recalled.",
+          "hi": "ऑर्डर नंबर और सही अकाउंट के साथ सपोर्ट से तुरंत संपर्क करें।"
+        }
+      },
+      {
+        "q": {
+          "en": "How to speed up withdrawals?",
+          "hi": "निकासी तेज़ कैसे हो?"
+        },
+        "a": {
+          "en": "Use <strong>ARB</strong> or <strong>USDT</strong> for fastest processing. Avoid submitting large withdrawals during peak hours (8–12 PM).",
+          "hi": "<strong>ARB</strong> या <strong>USDT</strong> उपयोग करें। पीक घंटों (रात 8–12) में बड़ी निकासी से बचें।"
+        }
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   通用逻辑（无需改动）
+   ============================================================ */
+const API_BASE = "";
+const LOGO_URL = "";
+(function(){ var im=document.getElementById("brandImg"), tx=document.getElementById("brandTxt");
+  if(!im) return; im.onload=function(){ im.style.display="block"; if(tx) tx.style.display="none"; };
+  im.onerror=function(){ im.style.display="none"; }; im.src=LOGO_URL; })();
+const SUPPORT_FALLBACK = "https://t.me/wwwBDGbot";
+const UI = {
+  back:{en:"Back",hi:"वापस"}, support:{en:"Live Support",hi:"लाइव सहायता"},
+  faqCount:{en:"FAQ",hi:"FAQ"}, video:{en:"VIDEO",hi:"वीडियो"}, soon:{en:"Video coming soon",hi:"वीडियो जल्द आएगा"},
+};
+let lang="en";
+try{ const s=localStorage.getItem("dw_lang"); if(s==="en"||s==="hi") lang=s; }catch(_){}
+const pick = o => (o ? (o[lang] ?? o.en ?? "") : "");
+const esc = v => String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+document.getElementById("year").textContent=new Date().getFullYear();
+function ytId(u){const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);return m?m[1]:null;}
+
+function videoHTML(t,i){
+  const posterStyle = t.poster ? ` style="background-image:url('${esc(t.poster)}')"` : "";
+  const tag = t.video
+    ? `<span class="vpill"><i></i>${esc(UI.video[lang])}</span>`
+    : `<span class="vpill">${esc(UI.soon[lang])}</span>`;
+  return `<div class="video-card">
+      <div class="play-poster" data-idx="${i}"${posterStyle}>
+        <div class="playbtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+      </div></div>
+    <div class="vlabel"><span class="vt">${esc(pick(t.title))}</span>${tag}</div>`;
+}
+function topicHTML(t,i){
+  const faqs = t.faqs.map(f=>`
+    <div class="faq-item">
+      <button class="faq-q ripple"><span class="faq-dot"></span><span class="txt">${esc(pick(f.q))}</span>
+        <span class="faq-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+      <div class="faq-a"><div class="faq-a-in">${pick(f.a)}</div></div>
+    </div>`).join("");
+  const num = String(i+1).padStart(2,"0");
+  return `<div class="topic">
+    <button class="topic-head ripple">
+      <span class="t-num">${num}</span>
+      <span class="t-meta"><span class="t-title">${esc(pick(t.title))}</span>
+        <span class="t-sub">${esc(pick(t.tag))} · ${t.faqs.length} ${esc(UI.faqCount[lang])}</span></span>
+      <span class="t-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+    </button>
+    <div class="t-body"><div class="t-body-in"><div class="t-pad">
+      ${videoHTML(t,i)}
+      <div class="faq">${faqs}</div>
+    </div></div></div>
+  </div>`;
+}
+function render(){
+  document.title = pick(HEAD.title)+" · BDG";
+  document.getElementById("pageTitle").textContent = pick(HEAD.title);
+  document.getElementById("pageSub").textContent = pick(HEAD.subtitle);
+  document.getElementById("backTxt").textContent = UI.back[lang];
+  document.getElementById("supportTxt").textContent = UI.support[lang];
+  document.getElementById("topics").innerHTML = TOPICS.map(topicHTML).join("");
+}
+
+/* 交互：主题展开 / 小FAQ展开 / 播放视频 */
+document.getElementById("topics").addEventListener("click",e=>{
+  const poster=e.target.closest(".play-poster");
+  if(poster){
+    const t=TOPICS[+poster.dataset.idx]; if(!t.video) return;
+    const card=poster.closest(".video-card"); const id=ytId(t.video);
+    card.innerHTML = id
+      ? `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>`
+      : `<video src="${esc(t.video)}" controls autoplay playsinline></video>`;
+    return;
+  }
+  const q=e.target.closest(".faq-q");
+  if(q){ q.closest(".faq-item").classList.toggle("open"); return; }
+  const head=e.target.closest(".topic-head");
+  if(head){
+    const topic=head.closest(".topic");
+    const wasOpen=topic.classList.contains("open");
+    document.querySelectorAll("#topics .topic.open").forEach(t=>t.classList.remove("open"));
+    if(!wasOpen) topic.classList.add("open");
+  }
+});
+
+function setLang(l){
+  lang=l; try{ localStorage.setItem("dw_lang",l); }catch(_){}
+  document.documentElement.lang=l;
+  document.body.classList.toggle("lang-hi", l==="hi");
+  document.querySelectorAll("#langtog button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  render();
+}
+document.getElementById("langtog").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]"); if(b) setLang(b.dataset.lang);});
+
+(async ()=>{ let href=SUPPORT_FALLBACK;
+  try{ const r=await fetch(API_BASE+"/api/content",{cache:"no-store"}); const d=await r.json(); if(d&&d.ok&&d.support) href=d.support; }catch(_){}
+  document.getElementById("supportBtn").href=href;
+})();
+
+const prog=document.getElementById("progress"), topBar=document.getElementById("top");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%";topBar.classList.toggle("stuck",h.scrollTop>8);},{passive:true});
+addEventListener("pointerdown",e=>{const el=e.target.closest(".ripple");if(!el)return;const r=el.getBoundingClientRect(),rp=document.createElement("span");rp.className="rp";const s=Math.max(r.width,r.height)*2;rp.style.width=rp.style.height=s+"px";rp.style.left=(e.clientX-r.left)+"px";rp.style.top=(e.clientY-r.top)+"px";el.appendChild(rp);setTimeout(()=>rp.remove(),600);});
+
+setLang(lang);
+</script>
+<!-- 🎄 圣诞装饰（全站通用：描边+彩灯+挂饰+飘雪+Logo帽+角落树） -->
+<style>
+.xmas-snow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(80,30,0,.18);animation:xsnow linear infinite;will-change:transform}
+@keyframes xsnow{0%{transform:translateY(-24px) rotate(0)}100%{transform:translateY(104vh) rotate(360deg)}}
+.xmas-edge{position:fixed;top:0;left:0;right:0;height:6px;z-index:88;pointer-events:none;background:repeating-linear-gradient(45deg,#d82a24 0 14px,#fff 14px 28px,#1a8a42 28px 42px,#fff 42px 56px);box-shadow:0 1px 4px rgba(80,30,0,.3)}
+.xmas-lights{position:fixed;top:6px;left:0;right:0;height:16px;z-index:86;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.xmas-lights s{position:relative;width:9px;height:9px;border-radius:50%;margin-top:4px;animation:xglow 1.8s ease-in-out infinite}
+.xmas-lights s::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:3px;height:4px;background:#6a4a2a;border-radius:1px}
+@keyframes xglow{0%,100%{opacity:.45;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.xmas-orn{position:fixed;top:8px;right:16px;z-index:75;pointer-events:none;display:flex;gap:17px}
+.xmas-orn b{position:relative;display:block;width:2px;background:rgba(255,255,255,.65);transform-origin:top center;animation:xsway 3.4s ease-in-out infinite}
+.xmas-orn b:nth-child(1){height:26px}
+.xmas-orn b:nth-child(2){height:44px;animation-delay:.6s}
+.xmas-orn b:nth-child(3){height:34px;animation-delay:1.1s}
+.xmas-orn b::after{content:"";position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.55)}
+.xmas-orn b:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#ff7a6f,#c41e16)}
+.xmas-orn b:nth-child(2)::after{background:radial-gradient(circle at 35% 30%,#86e09a,#1a8a42)}
+.xmas-orn b:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#ffe39a,#f0a30f)}
+@keyframes xsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-hat{position:absolute;top:-13px;left:-11px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;z-index:6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+.xmas-corner{position:fixed;left:10px;bottom:10px;z-index:75;pointer-events:none;display:flex;gap:2px;align-items:flex-end;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.xmas-corner span{line-height:1;animation:xbob 3s ease-in-out infinite}
+.xmas-corner span:nth-child(1){font-size:32px}
+.xmas-corner span:nth-child(2){font-size:22px;animation-delay:.8s}
+@keyframes xbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow,.xmas-orn b,.xmas-lights s,.xmas-corner span{animation:none}}
+</style>
+<div class="xmas-edge" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<div class="xmas-orn" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="xmas-snow" aria-hidden="true" id="xmasSnow"></div>
+<div class="xmas-corner" aria-hidden="true"><span>🎄</span><span>🎁</span></div>
+<script>(function(){
+  var n=document.getElementById("xmasSnow");
+  if(n){var N=window.innerWidth<520?20:30,g="❄❅❆·";for(var i=0;i<N;i++){var s=document.createElement("i");s.textContent=g[i%g.length];s.style.left=(Math.random()*100).toFixed(2)+"vw";s.style.fontSize=(Math.random()*13+7).toFixed(1)+"px";s.style.animationDuration=(Math.random()*7+6).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*10).toFixed(1)+"s";s.style.opacity=(Math.random()*.5+.4).toFixed(2);n.appendChild(s);}}
+  var lw=document.getElementById("xmasLights");
+  if(lw){var cols=["#ff5a4f","#ffd23e","#54c96a","#59a8ff","#ff8ad1"],L=window.innerWidth<520?12:18;for(var k=0;k<L;k++){var b=document.createElement("s");var c=cols[k%cols.length];b.style.background="radial-gradient(circle at 35% 30%,#fff6,"+c+")";b.style.boxShadow="0 0 8px "+c;b.style.animationDelay=(-(k%5)*0.3).toFixed(2)+"s";lw.appendChild(b);}}
+  var box=document.querySelector(".logo-box, .brand, .logo");
+  if(box){if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var hat=document.createElement("span");hat.className="xmas-hat";hat.setAttribute("aria-hidden","true");
+    hat.innerHTML='<svg viewBox="0 0 64 56" width="30" height="26"><path d="M10 46 C12 24 34 10 55 15 C50 32 33 46 15 50 Z" fill="#D82A24"/><path d="M6 45 q16 -8 30 5 q-16 9 -31 3 Z" fill="#fff"/><circle cx="56" cy="14" r="7.5" fill="#fff"/></svg>';
+    box.appendChild(hat);}
+})();</script>
+</body>
+</html>

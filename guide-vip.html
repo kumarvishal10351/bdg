@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  var isLocal = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+  if(!isLocal) return;
+  var origFetch = window.fetch;
+  window.fetch = function(input, init){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if(url.indexOf("/api/domains") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({
+        ok:true,
+        links:[
+          {domain:"bdg3.cc", url:"https://bdg3.cc//#/register?invitationCode=8143320885067"},
+          {domain:"bdgwin89.com", url:"https://bdgwin89.com/#/register?invitationCode=7516816233314"}
+        ]
+      }), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    if(url.indexOf("/api/content") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({ok:false}), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    return origFetch.apply(this, arguments);
+  };
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>VIP Club · BDG</title>
+<link rel="icon" href="images/bdggame.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#F5811F;--brand-deep:#E1611A;--brand-bright:#FB9D2B;--gold-1:#FFE39A;--gold-2:#FFC02E;--gold-3:#F59A15;--surface:#FFFFFF;--surface-2:#FFF5EA;--ink:#3B2413;--ink-2:#8A6A4F;--line:#F1DEC7;--ok:#1FA85C;--ok-bg:#E9F8EF;--page-max:480px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#EC7A1B}
+body.lang-hi{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+body.lang-hi h1,body.lang-hi h2,body.lang-hi .support span,body.lang-hi .back,body.lang-hi .sec-h,body.lang-hi .cta-btn{font-family:"Noto Sans Devanagari",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:left}
+:focus-visible{outline:3px solid var(--gold-1);outline-offset:2px;border-radius:8px}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#F79A3D 0%,#EC6E17 46%,#8f3a10 100%)}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
+.bg::before{width:70vw;height:70vw;top:-20vw;left:-15vw;background:radial-gradient(circle,rgba(255,210,110,.9),transparent 60%);animation:d1 18s ease-in-out infinite}
+.bg::after{width:60vw;height:60vw;bottom:-15vw;right:-20vw;background:radial-gradient(circle,rgba(255,150,40,.8),transparent 60%);animation:d2 22s ease-in-out infinite}
+@keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,6vw)}}
+@keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(-7vw,-5vw)}}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(90,30,0,.35))}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--gold-1),var(--gold-3));box-shadow:0 0 10px rgba(255,192,46,.8)}
+.wrap{width:100%;max-width:var(--page-max);margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 2px;transition:padding .25s}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .25s;background:rgba(220,105,20,.82);backdrop-filter:blur(10px);box-shadow:0 6px 20px -8px rgba(90,30,0,.5)}
+.top.stuck::before{opacity:1}.top.stuck{padding:9px 12px;margin:0 -12px;max-width:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);padding:8px 13px;border-radius:999px;backdrop-filter:blur(4px);transition:transform .15s,background .15s}
+.back:hover{background:rgba(255,255,255,.28);transform:translateX(-2px)}.back:active{transform:scale(.96)}
+.back svg{width:15px;height:15px}
+.brand{margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:21px;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 50%,var(--gold-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(90,40,0,.45))}
+.brand img{height:30px;width:auto;display:none;filter:drop-shadow(0 1px 2px rgba(90,40,0,.4))}
+.brand #brandTxt{-webkit-text-fill-color:#fff!important;color:#fff!important;background:none!important;text-shadow:0 1px 3px rgba(90,30,0,.5)}
+.langtog{display:flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:3px;backdrop-filter:blur(4px)}
+.langtog button{padding:5px 10px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;opacity:.8;transition:.15s}
+.langtog button.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;opacity:1}
+/* hero */
+.hero{text-align:center;padding:16px 6px 8px}
+.hero .crown{font-size:52px;filter:drop-shadow(0 8px 16px rgba(90,30,0,.4))}
+.hero h1{margin-top:8px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:27px;line-height:1.15;color:#fff;text-shadow:0 3px 10px rgba(90,30,0,.4)}
+.hero h1 b{color:#FFE7A6}
+.hero p{margin-top:10px;color:rgba(255,255,255,.92);font-weight:600;font-size:13.5px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:14px}
+.chip{font-weight:800;font-size:11.5px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2));padding:6px 12px;border-radius:999px}
+/* section */
+.sec{margin-top:26px}
+.sec-h{display:flex;align-items:center;gap:9px;color:#fff;margin:0 4px 6px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:20px;text-shadow:0 1px 4px rgba(90,30,0,.3)}
+.sec-h .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,var(--gold-1),var(--gold-3));box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+.sec-sub{color:rgba(255,255,255,.9);font-weight:600;font-size:12.5px;margin:0 4px 12px;line-height:1.5}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 14px 30px -18px rgba(60,20,0,.55)}
+/* rules */
+.rule{display:flex;gap:9px;padding:7px 0;font-weight:600;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.rule b{color:var(--ink)}
+.rule .ri{flex:0 0 auto;color:var(--gold-3);font-weight:800}
+.rule-h{font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;color:var(--ink);margin:6px 0 2px}
+/* table */
+.tbl-wrap{overflow-x:auto;margin-top:10px;scrollbar-width:none}.tbl-wrap::-webkit-scrollbar{display:none}
+table.t{width:100%;border-collapse:collapse;font-size:11.5px;min-width:340px}
+table.t th,table.t td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left;position:sticky;left:0;background:#fff}
+table.t th{color:var(--ink-2);font-size:10px;font-weight:800}
+table.t td:first-child{font-weight:800;color:var(--ink)}
+table.t tr.vipmax td{background:var(--surface-2)!important;color:var(--gold-3);font-weight:800}
+.bentabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.bentabs::-webkit-scrollbar{display:none}
+.bentab{flex:0 0 auto;font-weight:800;font-size:12px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:7px 13px;border-radius:999px;transition:.15s}
+.bentab.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;border-color:transparent}
+.tnote{color:var(--ink-2);font-size:11px;font-weight:600;margin-top:10px;line-height:1.5}
+/* promos */
+.promos{display:flex;flex-direction:column;gap:12px}
+.promo{background:#fff;border-radius:16px;padding:15px;box-shadow:0 12px 26px -18px rgba(60,20,0,.55);cursor:pointer;transition:transform .14s}
+.promo:hover{transform:translateY(-3px)}
+.promo-top{display:flex;align-items:center;gap:12px}
+.promo-ic{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(180deg,#FFF3DD,#FFE3AE)}
+.promo-tag{font-weight:800;font-size:10.5px;color:var(--gold-3)}
+.promo-name{font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;color:var(--ink);margin-top:1px}
+.promo-desc{color:var(--ink-2);font-weight:600;font-size:12px;line-height:1.55;margin-top:9px}
+.promo-hi{margin-top:9px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.promo-hi .hl{color:var(--ink-2);font-size:10.5px;font-weight:700}
+.promo-hi .hv{color:var(--gold-3);font-weight:800;font-size:13px;margin-top:2px}
+.promo-more{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-weight:800;font-size:12.5px;color:var(--gold-3)}
+/* perks */
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.perk{background:#fff;border-radius:14px;padding:14px 12px;box-shadow:0 12px 26px -20px rgba(60,20,0,.55)}
+.perk .pe{font-size:24px}
+.perk h3{font-family:"Fredoka",sans-serif;font-weight:600;font-size:13.5px;color:var(--ink);margin-top:8px}
+.perk p{color:var(--ink-2);font-weight:600;font-size:11.5px;line-height:1.45;margin-top:3px}
+/* cta */
+.cta{margin-top:26px;text-align:center;background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 16px 34px -18px rgba(60,20,0,.55)}
+.cta h2{font-family:"Fredoka",sans-serif;font-weight:700;font-size:20px;color:var(--ink)}
+.cta p{color:var(--ink-2);font-weight:600;font-size:12.5px;line-height:1.55;margin-top:8px}
+.cta-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;color:#5a2c00;padding:14px 26px;border-radius:14px;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));box-shadow:0 12px 24px -8px rgba(240,150,10,.9)}
+/* support */
+.support{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:16px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px;color:#5a2c00;padding:16px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));box-shadow:0 14px 28px -10px rgba(240,150,10,.9)}
+.support svg{width:21px;height:21px}
+.foot{margin-top:16px;text-align:center;color:rgba(255,255,255,.75);font-size:11.5px;font-weight:600}
+/* modal */
+.modal-ov{position:fixed;inset:0;z-index:200;background:rgba(20,8,0,.72);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal-ov.show{display:flex}
+.modal{width:100%;max-width:var(--page-max);max-height:86vh;overflow-y:auto;background:#fff;border-radius:20px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.2,.7,.3,1)}
+@keyframes pop{from{transform:scale(.96);opacity:.5}to{transform:none;opacity:1}}
+.modal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.modal-title{font-family:"Fredoka",sans-serif;font-weight:700;font-size:17px;color:var(--ink);flex:1}
+.modal-x{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink-2);font-size:16px;font-weight:800;flex:0 0 auto}
+.mtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}.mtabs::-webkit-scrollbar{display:none}
+.mtab{flex:0 0 auto;font-weight:800;font-size:11.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.mtab.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;border-color:transparent}
+.ripple{position:relative;overflow:hidden}.ripple .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:translate(-50%,-50%) scale(0);animation:rp .6s ease-out;pointer-events:none}
+@keyframes rp{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="bdg-black-gold-theme">
+:root{
+  --brand:#F7BE45!important; --brand-deep:#C98212!important; --brand-bright:#FFE28A!important;
+  --gold-1:#FFF0B8!important; --gold-2:#F7BE45!important; --gold-3:#D88C16!important;
+  --surface:#1A1713!important; --surface-2:#252019!important; --ink:#FFF6E0!important; --ink-2:#C4B08A!important;
+  --line:rgba(247,190,69,.18)!important; --ok:#27C46E!important; --ok-bg:rgba(31,168,92,.16)!important;
+}
+body{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+  background-attachment:fixed!important;
+  color:#FFF6E0!important;
+}
+.bg{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+}
+.bg::before{background:radial-gradient(circle,rgba(247,190,69,.22),transparent 60%)!important;opacity:.45!important}
+.bg::after{background:radial-gradient(circle,rgba(216,140,22,.18),transparent 60%)!important;opacity:.4!important}
+.vignette{background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(0,0,0,.55))!important}
+.top::before{background:rgba(16,14,11,.88)!important;box-shadow:0 6px 20px -8px rgba(0,0,0,.85)!important;border-bottom:1px solid rgba(247,190,69,.18)!important}
+.back{color:#FFF0B8!important;background:rgba(247,190,69,.12)!important;border:1px solid rgba(247,190,69,.32)!important}
+.back:hover{background:rgba(247,190,69,.24)!important}
+.brand #brandTxt{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#F7BE45!important;
+  text-shadow:none!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.75))!important;
+}
+.langtog{background:rgba(255,255,255,.07)!important;border:1px solid rgba(247,190,69,.32)!important}
+.langtog button{color:#C4B08A!important}
+.langtog button.active{background:linear-gradient(180deg,#FFF0B8,#F7BE45)!important;color:#261600!important}
+.hero h1{color:#FFF6E0!important;text-shadow:0 3px 10px rgba(0,0,0,.6)!important}
+.hero h1 b,.hero p b{color:#FFE28A!important}
+.hero p{color:#C4B08A!important}
+.sec-h{color:#FFF0B8!important;text-shadow:none!important}
+.sec-h .dot{box-shadow:0 0 0 4px rgba(247,190,69,.18)!important}
+.sec-sub{color:#C4B08A!important}
+.card,.topic,.faq-item,.step,.panel,.box,.tier,.rule-card,.os-card,.tip,.callout,.cta-card,.table-wrap,.tab-bar,.tabs{
+  background:#1A1713!important;color:#FFF6E0!important;
+  border-color:rgba(247,190,69,.18)!important;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.85), inset 0 0 0 1px rgba(247,190,69,.16)!important;
+}
+.topic-head,.t-head,.faq-q,.step-head,.tier-head{color:#FFF6E0!important}
+.t-ic,.step-num,.step-n,.badge,.num-badge,.ic-box{
+  background:linear-gradient(180deg,#302514,#22190C)!important;
+  color:#F7BE45!important;border:1px solid rgba(247,190,69,.28)!important;
+}
+.chip,.cta-btn,.btn-primary,.go-btn,.dl-btn,.tab.active,.os-tab.active,.mode-btn.active{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;border-color:transparent!important;
+}
+.tab,.os-tab,.mode-btn,.btn-ghost,.copy-btn{
+  background:#252019!important;color:#C4B08A!important;border:1px solid rgba(247,190,69,.22)!important;
+}
+.support{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;box-shadow:0 14px 30px -10px rgba(0,0,0,.85)!important;
+}
+.note,.warn,.info-box,.hint,.sub-box,.example,.code-box{
+  background:#252019!important;border-color:rgba(247,190,69,.22)!important;color:#C4B08A!important;
+}
+.note b,.warn b,.info-box b,.hint b,.card b,.topic b,.step b,.faq-a b{color:#FFF0B8!important}
+table th{background:#252019!important;color:#FFF0B8!important;border-color:rgba(247,190,69,.18)!important}
+table td{color:#C4B08A!important;border-color:rgba(247,190,69,.14)!important}
+.foot,.footer,.footer-text{color:rgba(255,246,224,.65)!important}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="vignette"></div>
+<div class="progress" id="progress"></div>
+
+<div class="wrap">
+  <header class="top" id="top">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span id="backTxt">Back</span></a>
+    <div class="brand"><img id="brandImg" alt="BDG"><span id="brandTxt">BDG</span></div>
+    <div class="langtog" id="langtog"><button data-lang="en" class="active">EN</button><button data-lang="hi">हिं</button></div>
+  </header>
+
+  <section class="hero">
+    <div class="crown">👑</div>
+    <h1 id="heroTitle"></h1>
+    <p id="heroSub"></p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="dot"></span><span data-i="intro_h"></span></div>
+    <div class="sec-sub" data-i="intro_p"></div>
+    <div class="card" id="introCard"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="dot"></span><span data-i="upg_h"></span></div>
+    <div class="sec-sub" data-i="upg_p"></div>
+    <div class="card">
+      <div id="rulesBox"></div>
+      <div class="bentabs" id="benTabs"></div>
+      <div class="tbl-wrap" id="benTbl"></div>
+      <div class="tnote" data-i="upg_note"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="promos-sec" style="scroll-margin-top:64px">
+    <div class="sec-h"><span class="dot"></span><span data-i="promo_h"></span></div>
+    <div class="sec-sub" data-i="promo_p"></div>
+    <div class="promos" id="promos"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="dot"></span><span data-i="perk_h"></span></div>
+    <div class="sec-sub" data-i="perk_p"></div>
+    <div class="perks" id="perks"></div>
+  </section>
+
+  <div class="cta">
+    <h2 data-i="cta_h"></h2>
+    <p data-i="cta_p"></p>
+    <a class="cta-btn ripple" id="ctaBtn" href="#" target="_blank" rel="noopener" data-i="cta_btn"></a>
+  </div>
+
+  <a class="support ripple" id="supportBtn" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M20 19a5 5 0 0 1-5 4h-2"/></svg>
+    <span id="supportTxt">Live Support</span>
+  </a>
+  <div class="foot">© <span id="year"></span> BDG · Official</div>
+</div>
+
+<div class="modal-ov" id="modal"><div class="modal">
+  <div class="modal-head"><span class="modal-title" id="mTitle"></span><button class="modal-x" onclick="closeM()">✕</button></div>
+  <div class="mtabs" id="mTabs"></div>
+  <div class="tbl-wrap" id="mBody"></div>
+  <div class="tnote" id="mNote"></div>
+</div></div>
+
+<script>
+/* ============================================================
+   VIP 完整权益数据（按真实表格；改数值在这里，数字写原始值，自动加千分位）
+   每个子表：rows 为 [VIP序号0-12, ...各列数值]；"-" 表示无
+   ============================================================ */
+const LVL=["VIP 0","VIP 1","VIP 2","VIP 3","VIP 4","VIP 5","VIP 6","VIP 7","VIP 8","VIP 9","VIP 10","VIP 11","👑 VIP 12"];
+// 升级：升级充值 | 升级打码量 | 升级奖励
+const T_UPG=[[0,0,0],[2000,6000,9],[10000,30000,19],[50000,150000,29],[200000,600000,39],[1000000,3000000,199],[3000000,9000000,699],[5000000,15000000,1999],[10000000,30000000,5999],[20000000,60000000,15999],[50000000,150000000,41999],[100000000,300000000,119999],[250000000,750000000,299999]];
+// 保级：保级月充值 | 保级月打码量
+const T_RET=[[0,0],[0,1500],[0,7500],[0,37500],[0,150000],[0,900000],[0,2700000],[0,4500000],[0,9000000],[0,21000000],[0,52500000],[0,105000000],[0,262500000]];
+// 月奖励：当月充值 | 当月打码量 | 月奖励
+const T_MON=[["-",0,0],[1000,3500,9],[5000,17500,19],[20000,70000,39],[75000,262500,99],[200000,700000,199],[500000,1750000,499],[1250000,4375000,1299],[3000000,10500000,2999],[7500000,26250000,7999],[15000000,52500000,19999],[25000000,87500000,49999],[50000000,175000000,129999]];
+// 周奖励：当周充值 | 当周打码量 | 周奖励
+const T_WK=[["-",0,0],[200,600,3],[1000,3000,5],[4000,12000,12],[15000,45000,25],[40000,120000,80],[100000,300000,200],[250000,750000,500],[600000,1800000,1200],[1500000,4500000,3000],[3000000,9000000,8000],[5000000,15000000,20000],[10000000,30000000,50000]];
+// 洗码比例(%)：电子 | 体育 | 真人 | 彩票 | 棋牌（直接显示，不加千分位）
+const T_RB=[["0.03","0.03","0.03","0.03","0.03"],["0.05","0.05","0.05","0.05","0.05"],["0.08","0.10","0.10","0.08","0.08"],["0.10","0.12","0.12","0.10","0.10"],["0.12","0.15","0.15","0.12","0.12"],["0.15","0.18","0.18","0.15","0.15"],["0.18","0.30","0.30","0.18","0.18"],["0.30","0.75","0.75","0.30","0.30"],["0.75","1.00","1.00","0.75","0.75"],["1.00","1.20","1.20","1.00","1.00"],["1.20","1.50","1.50","1.20","1.20"],["1.50","1.80","1.80","1.50","1.50"],["1.80","2.00","2.00","1.80","1.80"]];
+// 储备金投注转化千分率(‰)
+const T_RES=["0.6","0.8","1","1.2","1.4","2","2.5","3.5","4","5","10","20","30"];
+
+// 权益分类标签（标签名 | 列头 | 数据 | 是否数字加千分位）
+const BEN=[
+ { key:"upg",  label:{en:"Upgrade",hi:"अपग्रेड"},   head:{en:["VIP","Upgrade Deposit (₹)","Upgrade Valid Bet (₹)","Upgrade Gift (₹)"],hi:["VIP","अपग्रेड जमा (₹)","अपग्रेड वैध दांव (₹)","अपग्रेड गिफ्ट (₹)"]}, data:T_UPG, fmt:true },
+ { key:"ret",  label:{en:"Retention",hi:"रिटेंशन"}, head:{en:["VIP","Monthly Deposit (₹)","Monthly Valid Bet (₹)"],hi:["VIP","मासिक जमा (₹)","मासिक वैध दांव (₹)"]}, data:T_RET, fmt:true },
+ { key:"mon",  label:{en:"Monthly Reward",hi:"मासिक पुरस्कार"}, head:{en:["VIP","Monthly Deposit (₹)","Monthly Valid Bet (₹)","Monthly Reward (₹)"],hi:["VIP","मासिक जमा (₹)","मासिक वैध दांव (₹)","मासिक पुरस्कार (₹)"]}, data:T_MON, fmt:true },
+ { key:"wk",   label:{en:"Weekly Reward",hi:"साप्ताहिक पुरस्कार"}, head:{en:["VIP","Weekly Deposit (₹)","Weekly Valid Bet (₹)","Weekly Reward (₹)"],hi:["VIP","साप्ताहिक जमा (₹)","साप्ताहिक वैध दांव (₹)","साप्ताहिक पुरस्कार (₹)"]}, data:T_WK, fmt:true },
+ { key:"rb",   label:{en:"Bet Rebate",hi:"बेट रिबेट"}, head:{en:["VIP","Slot %","Sport %","Live %","Lottery %","Chess %"],hi:["VIP","स्लॉट %","स्पोर्ट %","लाइव %","लॉटरी %","रम्मी %"]}, data:T_RB, fmt:false },
+ { key:"res",  label:{en:"Piggy Bank Rate",hi:"पिगी बैंक रेट"}, head:{en:["VIP","Piggy Bank Rate (‰)"],hi:["VIP","पिगी बैंक रेट (‰)"]}, data:T_RES.map(v=>[v]), fmt:false },
+];
+
+const PROMOS=[
+ { ic:"🎮", tag:{en:"Daily Challenge",hi:"डेली चैलेंज"}, name:{en:"Daily Task Rewards",hi:"डेली टास्क पुरस्कार"},
+   desc:{en:"Complete daily missions to earn rewards. Higher VIP unlocks higher tiers and bigger rewards. Resets every 24h.",hi:"पुरस्कार पाने के लिए डेली मिशन पूरे करें। उच्च VIP ऊंचे टियर और बड़े पुरस्कार अनलॉक करता है। हर 24 घंटे रीसेट।"},
+   hl:{en:"Featured Tasks",hi:"फीचर्ड टास्क"}, hv:"GO~LOTTERY! · Slot Master! · Top-up", modal:"tasks" },
+ { ic:"📅", tag:{en:"Daily Reward",hi:"दैनिक पुरस्कार"}, name:{en:"Daily Sign-in Bonus",hi:"डेली साइन-इन बोनस"},
+   desc:{en:"Log in and deposit daily. Every 7th day is a Super Day with a greatly amplified bonus. Higher VIP = bigger rewards.",hi:"रोज़ लॉगिन और जमा करें। हर 7वां दिन सुपर डे। उच्च VIP = बड़े पुरस्कार।"},
+   hl:{en:"Super Day (Day 7) Reward",hi:"सुपर डे (दिन 7) पुरस्कार"}, hv:"VIP0: ₹20 → VIP12: ₹2,400", modal:"signin" },
+ { ic:"🛡️", tag:{en:"Safety Net",hi:"सेफ्टी नेट"}, name:{en:"Loss Rescue Fund",hi:"लॉस रेस्क्यू फंड"},
+   desc:{en:"We track your previous day's net loss and automatically credit a rescue rebate next day. Higher VIP = greater rebate.",hi:"पिछले दिन के नुकसान पर अगले दिन स्वचालित रिबेट। उच्च VIP = बड़ा रिबेट।"},
+   hl:{en:"Rebate by Tier",hi:"स्तर अनुसार रिबेट"}, hv:"0.35%–1.20% (max ₹15,999)", modal:"rescue" },
+ { ic:"♻️", tag:{en:"Cashback",hi:"कैशबैक"}, name:{en:"Bet Rebate",hi:"बेट रिबेट"},
+   desc:{en:"Real-time cashback on every valid bet across all categories — win or lose. Rates scale with your VIP level.",hi:"हर वैध दांव पर रियल-टाइम कैशबैक — जीतें या हारें। VIP स्तर अनुसार दरें।"},
+   hl:{en:"Rebate Range (Sport/Casino)",hi:"रिबेट रेंज"}, hv:"VIP0: 0.03% → VIP12: 2.00%", modal:"rebate" },
+ { ic:"🐷", tag:{en:"Piggy Bank",hi:"पिगी बैंक"}, name:{en:"50% Piggy Bonus",hi:"50% पिगी बोनस"},
+   desc:{en:"Every time you deposit, you earn an extra 50% Piggy bonus! Complete the wagering to unlock it. Each VIP level has its own unlock rate.",hi:"हर बार जमा करने पर आपको अतिरिक्त 50% पिगी बोनस मिलता है! दांव पूरा करके बोनस अनलॉक करें। हर VIP स्तर की अपनी अनलॉक दर होती है।"},
+   hl:{en:"Bonus Per Deposit",hi:"प्रति जमा बोनस"}, hv:"+50%", modal:"piggy" },
+ { ic:"🎡", tag:{en:"Lucky Draw",hi:"लकी ड्रा"}, name:{en:"Recharge Lucky Spin",hi:"रिचार्ज लकी स्पिन"},
+   desc:{en:"Deposit to earn spins on Silver, Gold, Diamond or Special wheels. 100% win rate. Unlock Special after the other three.",hi:"Silver, Gold, Diamond या Special व्हील पर स्पिन। 100% जीत दर।"},
+   hl:{en:"Grand Prize",hi:"ग्रैंड प्राइज़"}, hv:"Win an iPhone Duo 📱", modal:"spin" },
+ { ic:"🎰", tag:{en:"Slots Boost",hi:"स्लॉट्स बूस्ट"}, name:{en:"Slots Extra Bonus",hi:"स्लॉट्स एक्स्ट्रा बोनस"},
+   desc:{en:"While playing slots, if your win multiplier AND bet amount both meet a tier at the same time, you earn an extra bonus on top of your winnings.",hi:"स्लॉट्स खेलते समय अगर आपका जीत मल्टीप्लायर और दांव राशि दोनों एक साथ किसी टियर को पूरा करें, तो जीत के ऊपर अतिरिक्त बोनस मिलता है।"},
+   hl:{en:"Up to",hi:"अधिकतम"}, hv:"₹1,888 per hit", modal:"slots" },
+ { ic:"🎁", tag:{en:"Referral Bonus",hi:"रेफरल बोनस"}, name:{en:"Invite & Win ₹500",hi:"आमंत्रित करें और ₹500 जीतें"},
+   desc:{en:"Invite a friend to register and deposit ≥₹200. Unlock ₹500 through 4 treasure chests, then spin until ₹500 is reached.",hi:"मित्र को ≥₹200 जमा के साथ रजिस्टर कराएं। 4 ट्रेजर बॉक्स से ₹500 अनलॉक करें।"},
+   hl:{en:"Reward Per Referral",hi:"प्रति रेफरल"}, hv:"₹500 (probability-based)", modal:"invite" },
+ { ic:"📦", tag:{en:"Invite Reward",hi:"इनवाइट रिवॉर्ड"}, name:{en:"Invite Treasure Box",hi:"इनवाइट ट्रेज़र बॉक्स"},
+   desc:{en:"Invite a friend who deposits ₹100 and completes ₹400 valid betting to earn a treasure box bonus. Each valid invite = ₹50 — hit the milestones below for bigger rewards.",hi:"ऐसे मित्र को आमंत्रित करें जो ₹100 जमा करे और ₹400 वैध दांव पूरा करे — ट्रेज़र बॉक्स बोनस पाएं। हर वैध रेफरल = ₹50; नीचे के माइलस्टोन पर बड़े इनाम।"},
+   hl:{en:"Per Valid Invite",hi:"प्रति वैध रेफरल"}, hv:"₹50", modal:"invitebox" },
+];
+
+const PERKS=[
+ {e:"🎀",t:{en:"Exclusive Gift Codes",hi:"एक्सक्लूसिव गिफ्ट कोड"},d:{en:"Each tier unlocks exclusive gift codes. Higher level = higher value.",hi:"हर स्तर पर एक्सक्लूसिव गिफ्ट कोड। स्तर जितना ऊंचा, कीमत उतनी।"}},
+ {e:"🎪",t:{en:"More Activity Access",hi:"अधिक गतिविधि एक्सेस"},d:{en:"Higher VIP unlocks more exclusive activities and special events.",hi:"उच्च VIP अधिक एक्सक्लूसिव गतिविधियां अनलॉक करता है।"}},
+ {e:"⚖️",t:{en:"Higher Welfare Weight",hi:"उच्च कल्याण भार"},d:{en:"Higher VIP members get greater welfare and subsidy priority.",hi:"उच्च VIP सदस्यों को अधिक कल्याण प्राथमिकता।"}},
+ {e:"⚡",t:{en:"Priority Withdrawals",hi:"प्राथमिकता निकासी"},d:{en:"Faster, priority processing for all withdrawal requests.",hi:"सभी निकासी पर तेज़, प्राथमिकता प्रसंस्करण।"}},
+ {e:"🌟",t:{en:"Exclusive Invitations",hi:"एक्सक्लूसिव आमंत्रण"},d:{en:"Special invites to VIP-only events, tournaments and campaigns.",hi:"VIP-only इवेंट और टूर्नामेंट में विशेष आमंत्रण।"}},
+ {e:"👤",t:{en:"Dedicated VIP Support",hi:"समर्पित VIP सपोर्ट"},d:{en:"A personal account manager available around the clock.",hi:"चौबीसों घंटे व्यक्तिगत खाता प्रबंधक।"}},
+];
+
+/* 详情弹窗数据 */
+const num5={en:["Recharge (₹)","Valid Bets (₹)","Reward (₹)","EXP"],hi:["रिचार्ज (₹)","वैध दांव (₹)","पुरस्कार (₹)","EXP"]};
+function taskTab(rows){return {head:{en:["Min VIP","Recharge (₹)","Valid Bets (₹)","Reward (₹)","EXP"],hi:["न्यूनतम VIP","रिचार्ज (₹)","वैध दांव (₹)","पुरस्कार (₹)","EXP"]},rows};}
+const wingoRows=[["VIP0+","100","350","2","2"],["VIP1+","800","2,700","4","2"],["VIP1+","2,000","6,600","10","2"],["VIP2+","5,000","17,000","25","3"],["VIP3+","10,000","33,000","45","3"],["VIP4+","20,000","66,000","95","4"],["VIP4+","50,000","1,65,000","318","5"],["VIP5+","1,00,000","3,30,000","555","9"]];
+const otherRows=[["VIP0+","200","700","3","2"],["VIP1+","600","2,200","5","2"],["VIP1+","1,000","3,600","7","2"],["VIP2+","8,000","30,000","27","3"],["VIP3+","18,000","65,000","57","3"],["VIP4+","30,000","1,10,000","117","4"],["VIP4+","50,000","1,80,000","217","5"],["VIP5+","1,00,000","3,50,000","577","9"]];
+const MODALS={
+ invitebox:{ title:{en:"Invite Treasure Box",hi:"इनवाइट ट्रेज़र बॉक्स"},
+   note:{en:"Each friend who deposits ₹100 and completes ₹400 valid betting = 1 valid invite (₹50). Reach the invite milestones below for bonus rewards.",hi:"हर मित्र जो ₹100 जमा करे और ₹400 वैध दांव पूरा करे = 1 वैध रेफरल (₹50)। नीचे दिए रेफरल माइलस्टोन पर बोनस इनाम।"},
+   tabs:[{label:{en:"Milestones",hi:"माइलस्टोन"},head:{en:["Invites","Bonus (₹)"],hi:["रेफरल","बोनस (₹)"]},rows:[
+     ["1","50"],["2","50"],["3","50"],["4","50"],
+     ["5","250"],["10","250"],["15","250"],["20","250"],
+     ["30","500"],["40","500"],["50","500"],["60","500"],["70","500"],["80","500"],["90","500"],["100","500"],
+     ["150","2,500"],["200","2,500"],["250","2,500"],["300","2,500"],["350","2,500"],["400","2,500"],["450","2,500"],["500","2,500"],
+     ["600","5,000"],["700","5,000"],["800","5,000"],["900","5,000"],["1,000","5,000"],
+     ["1,500","25,000"],["2,000","25,000"],
+     ["3,000","40,000"],["4,000","40,000"],["5,000","40,000"],["6,000","40,000"],["7,000","40,000"],
+     ["8,000","50,000"],
+     ["10,000","1,00,000"],["15,000","2,50,000"],["20,000","3,00,000"]
+   ]}]},
+ slots:{ title:{en:"Slots Extra Bonus",hi:"स्लॉट्स एक्स्ट्रा बोनस"},
+   note:{en:"Hit a win multiplier and a bet amount in the same tier to earn the extra bonus. Daily = how many times it can trigger per day.",hi:"एक ही टियर में जीत मल्टीप्लायर और दांव राशि दोनों पूरे करने पर अतिरिक्त बोनस मिलता है। Daily = प्रति दिन कितनी बार ट्रिगर हो सकता है।"},
+   tabs:[
+    {label:{en:"20×–39×",hi:"20×–39×"},head:slotsHead(),rows:[["10 – 99","6","1"],["100 – 999","16","1"],["1,000 – 9,999","66","1"],["10,000 – 9,99,999","166","1"]]},
+    {label:{en:"40×–59×",hi:"40×–59×"},head:slotsHead(),rows:[["10 – 99","17","2"],["100 – 999","57","2"],["1,000 – 9,999","277","2"],["10,000 – 9,99,999","577","2"]]},
+    {label:{en:"60×+",hi:"60×+"},head:slotsHead(),rows:[["10 – 99","58","2"],["100 – 999","108","2"],["1,000 – 9,999","588","2"],["10,000 – 9,99,999","1,888","2"]]},
+   ]},
+ piggy:{ title:{en:"Piggy Bank Bonus",hi:"पिगी बैंक बोनस"},
+   note:{en:"Every deposit earns an extra 50% Piggy bonus. Complete the required wagering to unlock it — each VIP level has its own unlock rate (shown below).",hi:"हर जमा पर अतिरिक्त 50% पिगी बोनस मिलता है। इसे अनलॉक करने के लिए ज़रूरी दांव पूरा करें — हर VIP स्तर की अपनी अनलॉक दर है (नीचे देखें)।"},
+   tabs:[{label:{en:"Unlock Rate",hi:"अनलॉक दर"},head:{en:["VIP","Unlock Rate (‰)"],hi:["VIP","अनलॉक दर (‰)"]},rows:LVL.map((l,i)=>[l,T_RES[i]])}]},
+ tasks:{ title:{en:"Daily Task Rewards",hi:"डेली टास्क पुरस्कार"},
+   note:{en:"Daily tasks reset every 24 hours. Top-up NOW! is a weekly task — complete it once a week.",hi:"डेली टास्क हर 24 घंटे रीसेट होते हैं। Top-up NOW! एक साप्ताहिक टास्क है — इसे सप्ताह में एक बार पूरा करें।"},
+   tabs:[
+    {label:{en:"GO~LOTTERY!",hi:"GO~LOTTERY!"},head:{en:["Min VIP","Valid Bet (₹)","Recharge (₹)","Reward (₹)","EXP"],hi:["न्यूनतम VIP","वैध दांव (₹)","रिचार्ज (₹)","पुरस्कार (₹)","EXP"]},rows:[["≥VIP0","350","100","2","2"],["≥VIP0","2,700","800","4","3"],["≥VIP1","6,600","2,000","10","5"],["≥VIP1","16,500","5,000","25","10"],["≥VIP2","33,000","10,000","45","15"],["≥VIP2","66,000","20,000","95","20"],["≥VIP3","1,65,000","50,000","318","25"],["≥VIP4","3,30,000","1,00,000","555","30"]]},
+    {label:{en:"Slot Master!",hi:"Slot Master!"},head:{en:["Min VIP","Valid Bet (₹)","Recharge (₹)","Reward (₹)","EXP"],hi:["न्यूनतम VIP","वैध दांव (₹)","रिचार्ज (₹)","पुरस्कार (₹)","EXP"]},rows:[["≥VIP0","700","200","3","2"],["≥VIP0","1,900","500","5","3"],["≥VIP1","3,800","1,000","7","5"],["≥VIP1","11,000","3,000","27","10"],["≥VIP2","22,800","6,000","57","15"],["≥VIP2","38,000","10,000","117","20"],["≥VIP3","76,000","20,000","217","25"],["≥VIP4","1,90,000","50,000","577","30"]]},
+    {label:{en:"Top-up NOW! (Weekly)",hi:"Top-up (साप्ताहिक)"},head:{en:["Min VIP","Reward (₹)","Recharge (₹)","EXP"],hi:["न्यूनतम VIP","पुरस्कार (₹)","रिचार्ज (₹)","EXP"]},rows:[["≥VIP0","59","20,000","10"],["≥VIP0","119","40,000","20"],["≥VIP0","339","70,000","50"]]}
+   ]},
+ signin:{ title:{en:"Daily Sign-in Bonus",hi:"डेली साइन-इन बोनस"},
+   note:{en:"Day 7 is the Super Day. Cycle repeats every 10 days.",hi:"दिन 7 सुपर डे है। चक्र हर 10 दिन दोहराता है।"},
+   tabs:[
+    {label:{en:"VIP0",hi:"VIP0"},head:signHead(),rows:[["1","100","1","N"],["2","100","2","N"],["3","200","2","N"],["4","300","3","N"],["5","500","4","N"],["6","600","5","N"],["7","1,000","20","⭐"],["8","1,500","11","N"],["9","2,000","15","N"],["10","3,000","25","N"]]},
+    {label:{en:"VIP1–4",hi:"VIP1–4"},head:signHead(),rows:[["1","100","2","N"],["2","200","3","N"],["3","300","4","N"],["4","400","5","N"],["5","600","6","N"],["6","800","9","N"],["7","1,000","30","⭐"],["8","1,600","20","N"],["9","2,000","22","N"],["10","3,000","39","N"]]},
+    {label:{en:"VIP5–7",hi:"VIP5–7"},head:signHead(),rows:[["1","500","8","N"],["2","800","11","N"],["3","1,500","20","N"],["4","2,000","28","N"],["5","2,500","33","N"],["6","3,500","42","N"],["7","5,000","150","⭐"],["8","6,000","80","N"],["9","8,000","102","N"],["10","10,000","122","N"]]},
+    {label:{en:"VIP8–10",hi:"VIP8–10"},head:signHead(),rows:[["1","1,000","15","N"],["2","2,000","30","N"],["3","4,000","55","N"],["4","5,000","75","N"],["5","6,000","90","N"],["6","8,000","105","N"],["7","10,000","300","⭐"],["8","20,000","300","N"],["9","30,000","450","N"],["10","50,000","750","N"]]},
+    {label:{en:"VIP11–12",hi:"VIP11–12"},head:signHead(),rows:[["1","3,000","51","N"],["2","5,000","80","N"],["3","15,000","200","N"],["4","20,000","300","N"],["5","30,000","400","N"],["6","50,000","700","N"],["7","80,000","2,400","⭐"],["8","1,00,000","1,500","N"],["9","1,50,000","2,500","N"],["10","2,00,000","3,000","N"]]},
+   ]},
+ rescue:{ title:{en:"Loss Rescue Fund",hi:"लॉस रेस्क्यू फंड"},
+   note:{en:"Based on previous day's net loss, credited automatically next day. Minimum loss ₹300.",hi:"पिछले दिन के शुद्ध नुकसान पर, अगले दिन स्वचालित। न्यूनतम नुकसान ₹300।"},
+   tabs:[
+    {label:{en:"VIP0–4",hi:"VIP0–4"},head:rescueHead(),rows:[["1","300 – 999","0.35%","0"],["2","1,000 – 4,999","0.36%","0"],["3","5,000 – 19,999","0.37%","39"],["4","20,000 – 49,999","0.45%","139"],["5","50,000 – 99,999","0.50%","299"],["6","1,00,000 – 2,99,999","0.51%","999"],["7","3,00,000 – 4,99,999","0.52%","1,999"],["8","5,00,000+","0.55%","5,999"]]},
+    {label:{en:"VIP5–12",hi:"VIP5–12"},head:rescueHead(),rows:[["1","300 – 999","0.60%","0"],["2","1,000 – 4,999","0.65%","0"],["3","5,000 – 19,999","0.70%","99"],["4","20,000 – 49,999","0.75%","299"],["5","50,000 – 99,999","0.80%","599"],["6","1,00,000 – 2,99,999","0.85%","1,999"],["7","3,00,000 – 4,99,999","0.90%","3,999"],["8","5,00,000+","1.20%","15,999"]]},
+   ]},
+ rebate:{ title:{en:"Bet Rebate",hi:"बेट रिबेट"},
+   note:{en:"Calculated in real-time on every valid bet. Credited automatically — win or lose.",hi:"हर वैध दांव पर रियल-टाइम। स्वचालित रूप से दी जाती है।"},
+   tabs:[{label:{en:"All",hi:"सभी"},head:{en:["VIP","Slot %","Sport %","Casino %","Lottery %","Rummy %"],hi:["VIP","स्लॉट %","स्पोर्ट %","कैसीनो %","लॉटरी %","रम्मी %"]},rows:[["VIP 0","0.03","0.03","0.03","0.03","0.03"],["VIP 1","0.05","0.05","0.05","0.05","0.05"],["VIP 2","0.08","0.10","0.10","0.08","0.08"],["VIP 3","0.10","0.12","0.12","0.10","0.10"],["VIP 4","0.12","0.15","0.15","0.12","0.12"],["VIP 5","0.15","0.18","0.18","0.15","0.15"],["VIP 6","0.18","0.30","0.30","0.18","0.18"],["VIP 7","0.30","0.75","0.75","0.30","0.30"],["VIP 8","0.75","1.00","1.00","0.75","0.75"],["VIP 9","1.00","1.20","1.20","1.00","1.00"],["VIP 10","1.20","1.50","1.50","1.20","1.20"],["VIP 11","1.50","1.80","1.80","1.50","1.50"],["VIP 12","1.80","2.00","2.00","1.80","1.80"]]}]},
+ spin:{ title:{en:"Recharge Lucky Spin",hi:"रिचार्ज लकी स्पिन"},
+   note:{en:"Special Wheel unlocks after all three standard wheels. 100% win rate.",hi:"तीनों स्टैंडर्ड व्हील के बाद स्पेशल व्हील। 100% जीत दर।"},
+   tabs:[
+    {label:{en:"Silver",hi:"सिल्वर"},head:spinHead(),rows:[["500","1","9 / 19 / 59 / 199 / 399 / 999 / Gold Spin×1 / iPhone Duo ₹3,24,900"],["3,000","1","9 / 19 / 59 / 199 / 399 / 999 / Gold Spin×1 / iPhone Duo ₹3,24,900"],["5,000","1","9 / 19 / 59 / 199 / 399 / 999 / Gold Spin×1 / iPhone Duo ₹3,24,900"]]},
+    {label:{en:"Gold",hi:"गोल्ड"},head:spinHead(),rows:[["8,000","1","19 / 39 / 99 / 399 / 999 / 1,999 / Diamond Spin×1 / iPhone Duo ₹3,24,900"],["20,000","1","19 / 39 / 99 / 399 / 999 / 1,999 / Diamond Spin×1 / iPhone Duo ₹3,24,900"],["50,000","2","19 / 39 / 99 / 399 / 999 / 1,999 / Diamond Spin×1 / iPhone Duo ₹3,24,900"]]},
+    {label:{en:"Diamond",hi:"डायमंड"},head:spinHead(),rows:[["80,000","1","39 / 99 / 199 / 999 / 2,999 / 3,999 / Diamond Spin×2 / iPhone Duo ₹3,24,900"],["1,50,000","2","39 / 99 / 199 / 999 / 2,999 / 3,999 / Diamond Spin×2 / iPhone Duo ₹3,24,900"],["3,00,000","2","39 / 99 / 199 / 999 / 2,999 / 3,999 / Diamond Spin×2 / iPhone Duo ₹3,24,900"]]},
+    {label:{en:"Special",hi:"स्पेशल"},head:spinHead(),rows:[["50,000","1","99 / 199 / 999 / 2,999 / 9,999 / Silver Spin×3 / Gold Spin×2 / iPhone Duo ₹3,24,900"]]},
+   ]},
+ invite:{ title:{en:"Invite & Win ₹500",hi:"आमंत्रित करें और ₹500 जीतें"},
+   note:{en:"Higher VIP = higher approval rate. Unlimited referrals, no cap on ₹500 bonuses.",hi:"उच्च VIP = अधिक अनुमोदन दर। असीमित रेफरल, ₹500 बोनस की कोई सीमा नहीं।"},
+   tabs:[{label:{en:"Steps",hi:"चरण"},head:{en:["Step","Action","Result"],hi:["चरण","कार्य","परिणाम"]},rows:[
+     ["1",{en:"Invite a friend to register",hi:"मित्र को रजिस्टर कराएं"},{en:"Friend joins your network",hi:"मित्र आपके नेटवर्क में"}],
+     ["2",{en:"Friend deposits ≥ ₹200",hi:"मित्र ≥₹200 जमा करता है"},{en:"You get 1 spin chance",hi:"आपको 1 स्पिन मिलती है"}],
+     ["3",{en:"Unlock 4 treasure chests",hi:"4 ट्रेजर बॉक्स अनलॉक करें"},{en:"Accumulate toward ₹500",hi:"₹500 की ओर जमा करें"}],
+     ["4",{en:"Spin until total = ₹500",hi:"स्पिन करें जब तक ₹500"},{en:"₹500 credited to account",hi:"₹500 खाते में जमा"}],
+   ]}]},
+};
+function signHead(){return {en:["Day","Recharge (₹)","Reward (₹)","Type"],hi:["दिन","रिचार्ज (₹)","पुरस्कार (₹)","प्रकार"]};}
+function rescueHead(){return {en:["Tier","Loss Range (₹)","Rate","Max (₹)"],hi:["स्तर","नुकसान सीमा (₹)","दर","अधिकतम (₹)"]};}
+function spinHead(){return {en:["Recharge (₹)","Spins","Prizes (₹)"],hi:["रिचार्ज (₹)","स्पिन","पुरस्कार (₹)"]};}
+function slotsHead(){return {en:["Bet Range (₹)","Reward (₹)","Daily"],hi:["दांव सीमा (₹)","पुरस्कार (₹)","Daily"]};}
+
+/* i18n（区块文案） */
+const I={
+ heroTitle:{en:"The Higher You Climb,<br>The More You <b>Win</b>",hi:"जितना ऊपर चढ़ें,<br>उतना अधिक <b>जीतें</b>"},
+ heroSub:{en:"BDG's VIP Growth System — a 13-tier journey from VIP0 to the legendary VIP12. Every level up brings bigger bonuses and elite privileges.",hi:"BDG का VIP ग्रोथ सिस्टम — VIP0 से VIP12 तक 13 स्तर। हर स्तर पर बड़े बोनस और एलीट सुविधाएं।"},
+ intro_h:{en:"A VIP System Built Around You",hi:"आपके लिए बना VIP सिस्टम"},
+ intro_p:{en:"The more you play and grow, the higher your tier and the greater the rewards.",hi:"जितना अधिक खेलें, उतना ऊंचा स्तर और बड़े पुरस्कार।"},
+ intro_card:{en:"From <b>VIP0 to VIP12</b>, each level brings exclusive gifts, richer weekly rewards, priority service and compounding benefits. <b>No ceiling. Pure progression.</b>",hi:"<b>VIP0 से VIP12</b> तक — एक्सक्लूसिव गिफ्ट, बेहतर साप्ताहिक पुरस्कार और प्राथमिकता सेवा। <b>कोई सीमा नहीं।</b>"},
+ upg_h:{en:"VIP Upgrade & Retention",hi:"VIP अपग्रेड और रिटेंशन"},
+ upg_p:{en:"Meet both deposit and valid-bet requirements to upgrade. Maintain monthly activity to keep your tier.",hi:"अपग्रेड के लिए जमा और वैध दांव दोनों पूरे करें। स्तर बनाए रखने के लिए मासिक गतिविधि।"},
+ upg_note:{en:"Upgrade: both cumulative deposit AND valid bet required. Retention: monthly valid bet only — no deposit. Failure results in demotion.",hi:"अपग्रेड: संचयी जमा और वैध दांव दोनों। रिटेंशन: केवल मासिक वैध दांव। शर्त पूरी न होने पर पिछले स्तर पर।"},
+ gift_h:{en:"Upgrade Gifts & Weekly Rewards",hi:"अपग्रेड गिफ्ट और साप्ताहिक पुरस्कार"},
+ gift_p:{en:"Instant upgrade bonus at each new tier, plus weekly rewards — no deposit needed, just meet the valid-bet requirement.",hi:"हर नए स्तर पर तुरंत बोनस। साप्ताहिक पुरस्कार के लिए केवल वैध दांव।"},
+ promo_h:{en:"Member Promotions",hi:"सदस्य प्रमोशन"},
+ promo_p:{en:"Six powerful daily & weekly promotions — active every day, stacking your earnings.",hi:"छह शक्तिशाली दैनिक और साप्ताहिक प्रमोशन — हर दिन सक्रिय।"},
+ perk_h:{en:"Hidden VIP Perks",hi:"छिपे VIP विशेषाधिकार"},
+ perk_p:{en:"Beyond the numbers — exclusive privileges that grow with your VIP level.",hi:"संख्याओं से परे — VIP स्तर के साथ बढ़ते विशेषाधिकार।"},
+ cta_h:{en:"Start Your VIP Journey Today",hi:"आज अपनी VIP यात्रा शुरू करें"},
+ cta_p:{en:"Register free, make your first deposit, and watch every tier unlock greater rewards and prestige.",hi:"मुफ्त रजिस्टर करें और देखें कैसे हर स्तर बड़े पुरस्कार अनलॉक करता है।"},
+ cta_btn:{en:"Register Free Now",hi:"अभी मुफ्त रजिस्टर करें"},
+ more:{en:"View Details",hi:"विवरण देखें"},
+ chips:{en:["Daily Sign-in","Daily Tasks","Loss Rescue","Bet Rebate","Upgrade Gifts","Weekly Rewards","Lucky Spin","Invite & Win"],hi:["डेली साइन-इन","डेली टास्क","लॉस रेस्क्यू","बेट रिबेट","अपग्रेड गिफ्ट","साप्ताहिक पुरस्कार","लकी स्पिन","इनवाइट"]},
+};
+
+/* ============================================================
+   通用逻辑
+   ============================================================ */
+const SUPPORT_FALLBACK="https://t.me/wwwBDGbot";
+let MAIN_URL="https://BDG.pro";
+let lang="en"; try{const s=localStorage.getItem("dw_lang");if(s==="en"||s==="hi")lang=s;}catch(_){}
+const pick=o=>(o?(o[lang]??o.en??""):"");
+const esc=v=>String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("year").textContent=new Date().getFullYear();
+(function(){const bi=document.getElementById("brandImg"),bt=document.getElementById("brandTxt");bi.onload=()=>{bi.style.display="block";bt.style.display="none";};bi.onerror=()=>{bi.style.display="none";};bi.src="";})();
+
+function tableHTML(head,rows){
+  const h=head[lang]||head.en;
+  return `<table class="t"><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>`+
+    rows.map(r=>{const max=/VIP 12|👑/.test(String(r[0]));return `<tr class="${max?'vipmax':''}">`+r.map(c=>`<td>${esc(typeof c==="object"?pick(c):c)}</td>`).join("")+`</tr>`;}).join("")+`</tbody></table>`;
+}
+function renderStatic(){
+  document.getElementById("heroTitle").innerHTML=I.heroTitle[lang];
+  document.getElementById("heroSub").textContent=pick(I.heroSub);
+  document.getElementById("chips").innerHTML=I.chips[lang].map(c=>`<span class="chip">${esc(c)}</span>`).join("");
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i");if(I[k])el.textContent=pick(I[k]);});
+  document.getElementById("introCard").innerHTML=`<p style="color:var(--ink-2);font-weight:600;font-size:13px;line-height:1.7">${I.intro_card[lang]}</p>`;
+  document.getElementById("backTxt").textContent={en:"Back",hi:"वापस"}[lang];
+  document.getElementById("supportTxt").textContent={en:"24/7 Live Support",hi:"24/7 लाइव सहायता"}[lang];
+  // 规则
+  document.getElementById("rulesBox").innerHTML=
+    `<div class="rule-h">⬆️ ${lang==='hi'?'अपग्रेड नियम':'Upgrade Rules'}</div>`+
+    [ {en:"Both cumulative deposit AND valid bet must be met to upgrade.",hi:"अपग्रेड के लिए संचयी जमा और वैध दांव दोनों।"},
+      {en:"Upgrade gifts are credited instantly on reaching a new tier.",hi:"नए स्तर पर अपग्रेड गिफ्ट तुरंत।"},
+      {en:"VIP levels progress from VIP0 (free) to elite VIP12.",hi:"VIP0 (मुफ्त) से एलीट VIP12 तक।"} ].map(r=>`<div class="rule"><span class="ri">✓</span>${esc(pick(r))}</div>`).join("")+
+    `<div class="rule-h" style="margin-top:10px">🛡️ ${lang==='hi'?'रिटेंशन नियम':'Retention Rules'}</div>`+
+    [ {en:"Retention is calculated monthly.",hi:"रिटेंशन मासिक आधार पर।"},
+      {en:"No deposit required — just meet the monthly valid-bet requirement.",hi:"कोई जमा नहीं — केवल मासिक वैध दांव।"},
+      {en:"Failure results in demotion to the previous VIP level.",hi:"शर्त पूरी न होने पर पिछले स्तर पर वापसी।"} ].map(r=>`<div class="rule"><span class="ri">✓</span>${esc(pick(r))}</div>`).join("");
+}
+let benTab=0;
+const fmtIN=n=>(n==="-"||n===""||n==null)?"-":new Intl.NumberFormat("en-IN").format(n);
+function renderBenefits(){
+  document.getElementById("benTabs").innerHTML=BEN.map((b,i)=>`<button class="bentab${i===benTab?' active':''}" data-b="${i}">${esc(pick(b.label))}</button>`).join("");
+  const b=BEN[benTab];
+  const rows=b.data.map((r,i)=>[LVL[i], ...r.map(v=>b.fmt?fmtIN(v):v)]);
+  document.getElementById("benTbl").innerHTML=tableHTML(b.head,rows);
+}
+document.getElementById("benTabs").addEventListener("click",e=>{const x=e.target.closest("[data-b]");if(!x)return;benTab=+x.dataset.b;renderBenefits();});
+function renderTables(){ renderBenefits(); }
+// 卡片显示顺序（按 modal 键；改这里即可调整次序）
+const PROMO_ORDER=["invite","spin","piggy","invitebox","rescue","tasks","slots","rebate","signin"];
+function renderPromos(){
+  const ordered=PROMO_ORDER.map(k=>PROMOS.find(p=>p.modal===k)).filter(Boolean)
+    .concat(PROMOS.filter(p=>!PROMO_ORDER.includes(p.modal)));
+  document.getElementById("promos").innerHTML=ordered.map((p,i)=>`
+    <div class="promo ripple" data-m="${p.modal}">
+      <div class="promo-top"><div class="promo-ic">${p.ic}</div>
+        <div><div class="promo-tag">${esc(pick(p.tag))}</div><div class="promo-name">${esc(pick(p.name))}</div></div></div>
+      <div class="promo-desc">${esc(pick(p.desc))}</div>
+      <div class="promo-hi"><div class="hl">${esc(pick(p.hl))}</div><div class="hv">${esc(p.hv)}</div></div>
+      <div class="promo-more">${esc(pick(I.more))} →</div>
+    </div>`).join("");
+}
+function renderPerks(){
+  document.getElementById("perks").innerHTML=PERKS.map(p=>`<div class="perk"><div class="pe">${p.e}</div><h3>${esc(pick(p.t))}</h3><p>${esc(pick(p.d))}</p></div>`).join("");
+}
+
+/* 弹窗 */
+let curModal=null,curTab=0;
+function openM(id){curModal=MODALS[id];curTab=0;if(!curModal)return;renderModal();document.getElementById("modal").classList.add("show");document.body.style.overflow="hidden";}
+function closeM(){document.getElementById("modal").classList.remove("show");document.body.style.overflow="";}
+function renderModal(){
+  const m=curModal;
+  document.getElementById("mTitle").textContent=pick(m.title);
+  document.getElementById("mNote").textContent=pick(m.note);
+  const tabs=m.tabs;
+  document.getElementById("mTabs").innerHTML=tabs.length>1?tabs.map((t,i)=>`<button class="mtab${i===curTab?' active':''}" data-t="${i}">${esc(pick(t.label))}</button>`).join(""):"";
+  const t=tabs[curTab];
+  document.getElementById("mBody").innerHTML=tableHTML(t.head,t.rows);
+}
+document.getElementById("mTabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;curTab=+b.dataset.t;renderModal();});
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeM();});
+document.getElementById("promos").addEventListener("click",e=>{const p=e.target.closest("[data-m]");if(p)openM(p.dataset.m);});
+window.closeM=closeM;
+
+function render(){renderStatic();renderTables();renderPromos();renderPerks();}
+function setLang(l){lang=l;try{localStorage.setItem("dw_lang",l);}catch(_){}document.documentElement.lang=l;document.body.classList.toggle("lang-hi",l==="hi");document.querySelectorAll("#langtog button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));render();if(document.getElementById("modal").classList.contains("show"))renderModal();}
+document.getElementById("langtog").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]");if(b)setLang(b.dataset.lang);});
+
+(async()=>{try{const r=await fetch("/api/domains",{cache:"no-store"});const d=await r.json();if(d&&d.ok&&d.main)MAIN_URL=d.main;}catch(_){}document.getElementById("ctaBtn").href=MAIN_URL;})();
+(async()=>{let href=SUPPORT_FALLBACK;try{const r=await fetch("/api/content",{cache:"no-store"});const d=await r.json();if(d&&d.ok&&d.support)href=d.support;}catch(_){}document.getElementById("supportBtn").href=href;})();
+
+const prog=document.getElementById("progress"),topBar=document.getElementById("top");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%";topBar.classList.toggle("stuck",h.scrollTop>8);},{passive:true});
+addEventListener("pointerdown",e=>{const el=e.target.closest(".ripple");if(!el)return;const r=el.getBoundingClientRect(),rp=document.createElement("span");rp.className="rp";const s=Math.max(r.width,r.height)*2;rp.style.width=rp.style.height=s+"px";rp.style.left=(e.clientX-r.left)+"px";rp.style.top=(e.clientY-r.top)+"px";el.appendChild(rp);setTimeout(()=>rp.remove(),600);});
+
+setLang(lang);
+</script>
+<!-- 🎄 圣诞装饰（全站通用：描边+彩灯+挂饰+飘雪+Logo帽+角落树） -->
+<style>
+.xmas-snow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(80,30,0,.18);animation:xsnow linear infinite;will-change:transform}
+@keyframes xsnow{0%{transform:translateY(-24px) rotate(0)}100%{transform:translateY(104vh) rotate(360deg)}}
+.xmas-edge{position:fixed;top:0;left:0;right:0;height:6px;z-index:88;pointer-events:none;background:repeating-linear-gradient(45deg,#d82a24 0 14px,#fff 14px 28px,#1a8a42 28px 42px,#fff 42px 56px);box-shadow:0 1px 4px rgba(80,30,0,.3)}
+.xmas-lights{position:fixed;top:6px;left:0;right:0;height:16px;z-index:86;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.xmas-lights s{position:relative;width:9px;height:9px;border-radius:50%;margin-top:4px;animation:xglow 1.8s ease-in-out infinite}
+.xmas-lights s::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:3px;height:4px;background:#6a4a2a;border-radius:1px}
+@keyframes xglow{0%,100%{opacity:.45;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.xmas-orn{position:fixed;top:8px;right:16px;z-index:75;pointer-events:none;display:flex;gap:17px}
+.xmas-orn b{position:relative;display:block;width:2px;background:rgba(255,255,255,.65);transform-origin:top center;animation:xsway 3.4s ease-in-out infinite}
+.xmas-orn b:nth-child(1){height:26px}
+.xmas-orn b:nth-child(2){height:44px;animation-delay:.6s}
+.xmas-orn b:nth-child(3){height:34px;animation-delay:1.1s}
+.xmas-orn b::after{content:"";position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.55)}
+.xmas-orn b:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#ff7a6f,#c41e16)}
+.xmas-orn b:nth-child(2)::after{background:radial-gradient(circle at 35% 30%,#86e09a,#1a8a42)}
+.xmas-orn b:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#ffe39a,#f0a30f)}
+@keyframes xsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-hat{position:absolute;top:-13px;left:-11px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;z-index:6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+.xmas-corner{position:fixed;left:10px;bottom:10px;z-index:75;pointer-events:none;display:flex;gap:2px;align-items:flex-end;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.xmas-corner span{line-height:1;animation:xbob 3s ease-in-out infinite}
+.xmas-corner span:nth-child(1){font-size:32px}
+.xmas-corner span:nth-child(2){font-size:22px;animation-delay:.8s}
+@keyframes xbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow,.xmas-orn b,.xmas-lights s,.xmas-corner span{animation:none}}
+</style>
+<div class="xmas-edge" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<div class="xmas-orn" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="xmas-snow" aria-hidden="true" id="xmasSnow"></div>
+<div class="xmas-corner" aria-hidden="true"><span>🎄</span><span>🎁</span></div>
+<script>(function(){
+  var n=document.getElementById("xmasSnow");
+  if(n){var N=window.innerWidth<520?20:30,g="❄❅❆·";for(var i=0;i<N;i++){var s=document.createElement("i");s.textContent=g[i%g.length];s.style.left=(Math.random()*100).toFixed(2)+"vw";s.style.fontSize=(Math.random()*13+7).toFixed(1)+"px";s.style.animationDuration=(Math.random()*7+6).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*10).toFixed(1)+"s";s.style.opacity=(Math.random()*.5+.4).toFixed(2);n.appendChild(s);}}
+  var lw=document.getElementById("xmasLights");
+  if(lw){var cols=["#ff5a4f","#ffd23e","#54c96a","#59a8ff","#ff8ad1"],L=window.innerWidth<520?12:18;for(var k=0;k<L;k++){var b=document.createElement("s");var c=cols[k%cols.length];b.style.background="radial-gradient(circle at 35% 30%,#fff6,"+c+")";b.style.boxShadow="0 0 8px "+c;b.style.animationDelay=(-(k%5)*0.3).toFixed(2)+"s";lw.appendChild(b);}}
+  var box=document.querySelector(".logo-box, .brand, .logo");
+  if(box){if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var hat=document.createElement("span");hat.className="xmas-hat";hat.setAttribute("aria-hidden","true");
+    hat.innerHTML='<svg viewBox="0 0 64 56" width="30" height="26"><path d="M10 46 C12 24 34 10 55 15 C50 32 33 46 15 50 Z" fill="#D82A24"/><path d="M6 45 q16 -8 30 5 q-16 9 -31 3 Z" fill="#fff"/><circle cx="56" cy="14" r="7.5" fill="#fff"/></svg>';
+    box.appendChild(hat);}
+})();</script>
+</body>
+</html>

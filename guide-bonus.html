@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  var isLocal = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+  if(!isLocal) return;
+  var origFetch = window.fetch;
+  window.fetch = function(input, init){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if(url.indexOf("/api/domains") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({
+        ok:true,
+        links:[
+          {domain:"bdg3.cc", url:"https://bdg3.cc//#/register?invitationCode=8143320885067"},
+          {domain:"bdgwin89.com", url:"https://bdgwin89.com/#/register?invitationCode=7516816233314"}
+        ]
+      }), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    if(url.indexOf("/api/content") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({ok:false}), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    return origFetch.apply(this, arguments);
+  };
+})();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BDG · Mystery Bonus Guide</title>
+<link rel="icon" type="image/png" href="images/bdggame.png">
+<link rel="apple-touch-icon" href="images/bdggame.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans:wght@300;400;500;700&family=Rajbdg:wght@600;700&display=swap');
+
+:root {
+  --bg:        #1a0d04;
+  --gold:      #FFC02E;
+  --gold-dim:  #c9a030;
+  --purple-lt: #a855f7;
+  --text:      #FFF3E6;
+  --dim:       #C9A98A;
+  --muted:     #3d3560;
+  --m1-bg:     #0f0d2a;
+  --m1-card:   #16133a;
+  --m1-border: rgba(245,158,21,0.22);
+  --m1-accent: #F59A15;
+  --m2-bg:     #150f06;
+  --m2-card:   #1e1508;
+  --m2-border: rgba(245,180,42,0.2);
+  --m2-accent: #f5b82a;
+  --m3-bg:     #061816;
+  --m3-card:   #0a2420;
+  --m3-border: rgba(245,158,21,0.2);
+  --m3-accent: #F59A15;
+  --border-g:  rgba(245,200,66,0.3);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans',sans-serif;font-weight:300;line-height:1.75;overflow-x:hidden;}
+body.zh{font-family:'Noto Sans SC',sans-serif;}
+
+/* ── ANIMATED BG ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 0%,rgba(245,158,21,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 100%,rgba(245,200,66,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 60% 50%,rgba(245,158,21,0.04) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+  animation:bgPulse 8s ease infinite alternate;
+}
+@keyframes bgPulse{
+  0%{opacity:1;}
+  50%{opacity:.7;}
+  100%{opacity:1;}
+}
+
+/* ── GRID ── */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(245,158,21,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(245,158,21,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px;}
+
+/* ── LANG BAR ── */
+.lang-bar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,8,32,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(245,158,21,.25);
+  padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lang-bar-logo{height:28px;object-fit:contain;}
+
+/* ── HAMBURGER MENU ── */
+.lang-bar-left{display:flex;align-items:center;gap:10px;}
+.hamburger{
+  width:32px;height:32px;border-radius:6px;
+  background:transparent;border:1px solid var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;cursor:pointer;transition:all .2s;flex-shrink:0;padding:0;
+}
+.hamburger:hover{border-color:var(--gold);background:rgba(245,200,66,.08);}
+.hamburger span{display:block;width:16px;height:1.5px;background:var(--dim);border-radius:2px;transition:all .2s;}
+.hamburger:hover span{background:var(--gold);}
+
+.dropdown-wrap{position:relative;}
+.dropdown-menu{
+  display:none;position:absolute;top:calc(100% + 10px);left:0;
+  background:rgba(13,8,40,.97);backdrop-filter:blur(16px);
+  border:1px solid rgba(245,158,21,.3);border-radius:10px;
+  min-width:200px;overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 0 1px rgba(245,158,21,.1);
+  animation:dropIn .2s cubic-bezier(.25,.46,.45,.94);
+  z-index:200;
+}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
+.dropdown-menu.open{display:block;}
+.dropdown-title{
+  font-size:10px;font-weight:700;letter-spacing:2px;
+  color:var(--dim);text-transform:uppercase;
+  padding:12px 16px 8px;border-bottom:1px solid rgba(245,158,21,.15);
+}
+.dropdown-item{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 16px;font-size:13px;font-weight:500;color:var(--text);
+  text-decoration:none;transition:background .15s,color .15s;
+  border-bottom:1px solid rgba(245,158,21,.08);
+}
+.dropdown-item:last-child{border-bottom:none;}
+.dropdown-item:hover{background:rgba(245,200,66,.08);color:var(--gold);}
+.dropdown-item-icon{font-size:16px;flex-shrink:0;}
+
+.lang-btns{display:flex;gap:6px;}
+.lang-btn{
+  background:transparent;border:1px solid var(--muted);
+  border-radius:6px;padding:5px 14px;
+  font-size:12px;font-weight:500;color:var(--dim);
+  cursor:pointer;transition:all .2s;
+}
+.lang-btn:hover{border-color:var(--gold);color:var(--text);}
+.lang-btn.active{background:var(--gold);border-color:var(--gold);color:#1a1000;font-weight:700;}
+
+/* ── FLOATING TG ── */
+.tg-float-wrap{
+  position:fixed;right:16px;bottom:40px;z-index:200;
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+}
+.tg-float-close{
+  background:rgba(30,20,60,.9);border:1px solid var(--muted);
+  color:var(--dim);font-size:11px;border-radius:10px;
+  padding:2px 8px;cursor:pointer;transition:all .2s;
+  align-self:center;
+}
+.tg-float-close:hover{border-color:var(--gold);color:var(--gold);}
+.tg-float{
+  width:56px;height:56px;border-radius:50%;overflow:hidden;
+  box-shadow:0 4px 24px rgba(0,136,204,.4);
+  transition:transform .2s,box-shadow .2s;
+  display:block;
+  animation:tgPulse 3s ease infinite;
+}
+@keyframes tgPulse{
+  0%,100%{box-shadow:0 4px 24px rgba(0,136,204,.4);}
+  50%{box-shadow:0 4px 32px rgba(0,136,204,.7),0 0 0 6px rgba(0,136,204,.12);}
+}
+.tg-float:hover{transform:scale(1.12);box-shadow:0 6px 32px rgba(0,136,204,.7);}
+.tg-float img{width:100%;height:100%;object-fit:cover;}
+.tg-float-wrap.hidden{display:none;}
+
+/* ── HERO ── */
+.hero{padding:56px 0 40px;text-align:center;}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border-g);color:var(--gold);
+  font-size:11px;font-weight:700;letter-spacing:3px;
+  padding:5px 18px;border-radius:2px;margin-bottom:28px;
+  text-transform:uppercase;
+  animation:fadeDown .7s ease both;
+  box-shadow:0 0 20px rgba(245,200,66,.15);
+}
+
+/* HERO TITLE — gradient glow */
+.hero-title{
+  font-family:'Rajbdg',sans-serif;
+  font-size:clamp(34px,6.5vw,62px);
+  font-weight:700;line-height:1.05;
+  margin-bottom:14px;
+  animation:fadeDown .7s .1s ease both;
+  letter-spacing:1px;
+}
+.hero-title .t-white{color:var(--text);}
+.hero-title .t-glow{
+  background:linear-gradient(90deg,#ffd447,#b44fff,#00c2ff,#ffd447);
+  background-size:300% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gradientShift 4s ease infinite;
+  filter:drop-shadow(0 0 18px rgba(180,79,255,.7));
+}
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.hero-sub{
+  font-size:14px;color:var(--dim);
+  max-width:440px;margin:0 auto 22px;line-height:1.8;
+  animation:fadeDown .7s .2s ease both;
+}
+.hero-intro{
+  font-size:14px;color:var(--dim);
+  max-width:560px;margin:0 auto;line-height:1.9;
+  background:rgba(245,158,21,.08);
+  border:1px solid rgba(245,158,21,.25);
+  border-radius:12px;padding:20px 24px;
+  animation:fadeDown .7s .3s ease both;
+  position:relative;overflow:hidden;
+}
+.hero-intro::after{
+  content:'';position:absolute;top:0;left:-100%;right:100%;bottom:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);
+  animation:shimmer 4s 1s ease infinite;
+}
+@keyframes shimmer{to{left:100%;right:-100%;}}
+.hero-intro b{color:var(--gold);font-weight:500;}
+
+.divider{display:flex;align-items:center;margin:36px 0 44px;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--muted),transparent);}
+.divider-dot{
+  width:8px;height:8px;background:var(--gold);border-radius:50%;
+  margin:0 14px;box-shadow:0 0 12px rgba(245,200,66,.6);
+  animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+
+/* ── MODULE ── */
+.module{
+  margin-bottom:10px;
+  opacity:0;transform:translateY(32px);
+  transition:opacity .7s ease,transform .7s ease;
+  border-radius:20px;padding:36px 28px;
+  position:relative;overflow:hidden;
+}
+.module.visible{opacity:1;transform:none;}
+
+/* module ambient glow */
+.module::before{
+  content:'';position:absolute;inset:0;border-radius:20px;
+  opacity:0;transition:opacity .6s;pointer-events:none;
+}
+.module.visible::before{opacity:1;}
+.mod-1{background:var(--m1-bg);border:1px solid var(--m1-border);}
+.mod-1::before{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(245,158,21,.08) 0%,transparent 70%);}
+.mod-2{background:var(--m2-bg);border:1px solid var(--m2-border);}
+.mod-2::before{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(245,184,42,.08) 0%,transparent 70%);}
+.mod-3{background:var(--m3-bg);border:1px solid var(--m3-border);}
+.mod-3::before{background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(245,158,21,.08) 0%,transparent 70%);}
+
+.module-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px;position:relative;z-index:1;}
+.module-num{font-family:'Rajbdg',sans-serif;font-size:60px;font-weight:700;line-height:1;opacity:.15;flex-shrink:0;margin-top:-8px;}
+.mod-1 .module-num{color:var(--m1-accent);}
+.mod-2 .module-num{color:var(--m2-accent);}
+.mod-3 .module-num{color:var(--m3-accent);}
+.module-meta{flex:1;}
+.module-tag{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.mod-1 .module-tag{color:var(--m1-accent);}
+.mod-2 .module-tag{color:var(--m2-accent);}
+.mod-3 .module-tag{color:var(--m3-accent);}
+
+/* MODULE TITLE — shimmer sweep */
+.module-title{
+  font-family:'Rajbdg',sans-serif;
+  font-size:clamp(20px,4vw,28px);
+  font-weight:700;color:var(--text);line-height:1.2;
+  position:relative;display:inline-block;overflow:hidden;
+}
+.module-title::after{
+  content:'';
+  position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
+  transform:skewX(-15deg);
+}
+.mod-1.visible .module-title::after{animation:sweep 3s 0.5s ease infinite;}
+.mod-2.visible .module-title::after{animation:sweep 3s 0.8s ease infinite;}
+.mod-3.visible .module-title::after{animation:sweep 3s 1.1s ease infinite;}
+@keyframes sweep{
+  0%{left:-100%;}
+  40%,100%{left:150%;}
+}
+
+/* ── STEPS NAV ── */
+.steps-nav{display:flex;align-items:flex-start;gap:0;margin-bottom:18px;position:relative;z-index:1;}
+.sn-col{display:flex;flex-direction:column;align-items:center;flex:1;}
+.sn-dot{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.05);border:1px solid var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:var(--dim);flex-shrink:0;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);cursor:pointer;
+  position:relative;
+}
+.sn-dot:hover{color:var(--text);transform:scale(1.12);}
+.mod-1 .sn-dot.active{background:var(--m1-accent);border-color:var(--m1-accent);color:#fff;transform:scale(1.2);box-shadow:0 0 20px rgba(245,158,21,.6);}
+.mod-2 .sn-dot.active{background:var(--m2-accent);border-color:var(--m2-accent);color:#1a1000;transform:scale(1.2);box-shadow:0 0 20px rgba(245,184,42,.6);}
+.mod-3 .sn-dot.active{background:var(--m3-accent);border-color:var(--m3-accent);color:#001a16;transform:scale(1.2);box-shadow:0 0 20px rgba(245,158,21,.6);}
+
+/* dot ripple */
+.sn-dot.active::after{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:2px solid currentColor;opacity:.4;
+  animation:ripple 1.5s ease infinite;
+}
+.mod-1 .sn-dot.active::after{border-color:var(--m1-accent);}
+.mod-2 .sn-dot.active::after{border-color:var(--m2-accent);}
+.mod-3 .sn-dot.active::after{border-color:var(--m3-accent);}
+@keyframes ripple{0%{transform:scale(1);opacity:.4;}100%{transform:scale(1.8);opacity:0;}}
+
+.sn-label{font-size:10px;color:var(--dim);margin-top:5px;text-align:center;line-height:1.3;max-width:68px;transition:color .3s;cursor:pointer;}
+.sn-label.active{color:var(--text);font-weight:500;}
+.sn-line{flex:1;height:1px;background:var(--muted);margin-top:15px;opacity:.3;}
+
+/* ── STEP CARD ── */
+.step-card{
+  border-radius:14px;padding:24px 20px;min-height:260px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  overflow:hidden;position:relative;z-index:1;
+}
+.mod-1 .step-card{background:var(--m1-card);border:1px solid var(--m1-border);}
+.mod-2 .step-card{background:var(--m2-card);border:1px solid var(--m2-border);}
+.mod-3 .step-card{background:var(--m3-card);border:1px solid var(--m3-border);}
+
+.step-panel{width:100%;display:flex;flex-direction:column;align-items:center;}
+.step-panel.hidden{display:none;}
+.step-panel.slide-in{animation:slideIn .35s cubic-bezier(.25,.46,.45,.94) both;}
+.step-panel.slide-out{animation:slideOut .25s ease both;}
+@keyframes slideIn{from{opacity:0;transform:translateX(28px);}to{opacity:1;transform:none;}}
+@keyframes slideOut{from{opacity:1;transform:none;}to{opacity:0;transform:translateX(-28px);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:none;}}
+
+/* STEP TITLE */
+.step-title{
+  font-family:'Rajbdg',sans-serif;font-size:20px;font-weight:700;
+  color:var(--text);text-align:center;margin-bottom:10px;letter-spacing:.3px;
+}
+.step-title.gold{
+  background:linear-gradient(90deg,var(--gold),#ffb700,var(--gold));
+  background-size:200% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:goldShimmer 2.5s ease infinite;
+  filter:drop-shadow(0 0 8px rgba(245,200,66,.5));
+}
+@keyframes goldShimmer{0%{background-position:0%;}100%{background-position:200%;}}
+
+/* TEXT BOX */
+.text-box{border-radius:10px;padding:14px 16px;width:100%;max-width:480px;font-size:13px;color:var(--dim);line-height:1.9;margin-bottom:18px;text-align:left;}
+.mod-1 .text-box{border:1px solid var(--m1-border);background:rgba(245,158,21,.06);}
+.mod-2 .text-box{border:1px solid var(--m2-border);background:rgba(245,184,42,.05);}
+.mod-3 .text-box{border:1px solid var(--m3-border);background:rgba(245,158,21,.05);}
+.text-box b{color:var(--text);font-weight:500;}
+.text-box .gold{color:var(--gold);font-weight:700;}
+
+.example-box{border:1px dashed var(--border-g);border-radius:8px;padding:14px 16px;width:100%;max-width:480px;font-size:13px;color:var(--dim);line-height:1.8;margin-bottom:18px;background:rgba(245,200,66,.04);}
+.example-box .label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:8px;}
+.example-box .calc{font-family:'Rajbdg',sans-serif;font-size:22px;font-weight:700;color:var(--gold);margin-top:6px;text-shadow:0 0 12px rgba(245,200,66,.4);}
+
+.notice-box{border:1px solid var(--border-g);border-radius:10px;padding:14px 16px;width:100%;max-width:480px;font-size:13px;color:var(--dim);line-height:2;margin-bottom:18px;background:rgba(245,200,66,.06);text-align:left;}
+.notice-box b{color:var(--gold);font-weight:700;}
+.notice-box ol{padding-left:18px;margin-top:6px;}
+.notice-box ol li{margin-bottom:8px;}
+
+.rule-intro{font-size:13px;color:var(--dim);text-align:center;max-width:440px;line-height:1.8;margin-bottom:14px;}
+
+/* BUTTONS */
+.btn{background:transparent;border:1px solid var(--muted);border-radius:8px;padding:10px 20px;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;transition:all .2s;font-family:inherit;}
+.btn:hover{border-color:var(--dim);background:rgba(255,255,255,.04);}
+.btn:active{transform:scale(.97);}
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),#ffb700);
+  border-color:var(--gold);color:#1a1000;font-weight:700;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+  transform:skewX(-15deg);
+}
+.btn-primary:hover::after{animation:btnSweep .5s ease;}
+@keyframes btnSweep{0%{left:-100%;}100%{left:150%;}}
+.btn-primary:hover{box-shadow:0 0 24px rgba(245,200,66,.5);}
+.mod-3 .btn-primary{background:linear-gradient(135deg,var(--m3-accent),#00b090);border-color:var(--m3-accent);color:#001a16;}
+.mod-3 .btn-primary:hover{box-shadow:0 0 24px rgba(245,158,21,.5);}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+
+.fake-btn-primary{background:linear-gradient(135deg,#FFC02E,#d4a017);color:#1a1000;border:none;border-radius:24px;padding:13px 28px;font-size:14px;font-weight:700;font-family:inherit;cursor:default;width:100%;max-width:320px;margin-bottom:10px;box-shadow:0 4px 20px rgba(245,200,66,.3);}
+.fake-btn-secondary{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:24px;padding:11px 28px;font-size:14px;font-weight:500;font-family:inherit;cursor:default;width:100%;max-width:320px;margin-bottom:16px;}
+
+/* PHONE */
+.phone{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.1);flex-shrink:0;background:rgba(255,255,255,.03);cursor:zoom-in;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.phone:hover{transform:scale(1.04);box-shadow:0 0 40px rgba(245,158,21,.4),0 12px 40px rgba(0,0,0,.5);border-color:rgba(245,158,21,.4);}
+.phone img{width:100%;display:block;}
+
+.screens{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;width:100%;margin-bottom:18px;}
+.screen-item{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.screen-label{font-size:11px;color:var(--muted);text-align:center;max-width:160px;line-height:1.4;}
+
+/* MULT BADGE */
+.mult-badge{
+  background:rgba(245,200,66,.08);border:1px solid var(--border-g);
+  border-radius:12px;padding:14px 28px;text-align:center;margin-bottom:18px;
+  position:relative;overflow:hidden;
+}
+.mult-badge::before{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(135deg,rgba(245,200,66,.06),transparent,rgba(180,79,255,.06));
+  animation:badgeGlow 3s ease infinite alternate;
+}
+@keyframes badgeGlow{0%{opacity:.5;}100%{opacity:1;}}
+.mult-num{
+  font-family:'Rajbdg',sans-serif;font-size:52px;font-weight:700;
+  background:linear-gradient(90deg,var(--gold),#ffb700,var(--gold));
+  background-size:200% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:goldShimmer 2s ease infinite;
+  line-height:1;position:relative;z-index:1;
+}
+.mult-label{font-size:12px;color:var(--gold-dim);margin-top:4px;position:relative;z-index:1;}
+
+.rules-table{width:100%;max-width:380px;border-collapse:collapse;font-size:13px;margin-bottom:14px;}
+.rules-table th{background:rgba(255,255,255,.05);color:var(--dim);font-weight:500;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;}
+.rules-table td{padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text);}
+.rules-table tr:last-child td{border-bottom:none;}
+.rules-table tr.top td{background:rgba(245,200,66,.08);color:var(--gold);font-weight:700;}
+
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px;margin-bottom:18px;}
+.entry-card{border-radius:12px;padding:14px 10px;text-align:center;transition:border-color .2s,transform .2s,box-shadow .2s;}
+.mod-3 .entry-card{background:rgba(245,158,21,.05);border:1px solid var(--m3-border);}
+.entry-card:hover{transform:translateY(-4px);}
+.mod-3 .entry-card:hover{border-color:var(--m3-accent);box-shadow:0 0 16px rgba(245,158,21,.2);}
+.entry-icon{font-size:24px;margin-bottom:6px;}
+.entry-name{font-size:12px;font-weight:500;color:var(--text);margin-bottom:4px;}
+.entry-hint{font-size:11px;color:var(--dim);line-height:1.5;}
+
+.hl-card{border-radius:12px;padding:14px 18px;width:100%;max-width:440px;margin-bottom:16px;}
+.mod-2 .hl-card{background:rgba(245,184,42,.05);border:1px solid var(--m2-border);}
+.hl-row{display:flex;align-items:flex-start;gap:12px;padding:9px 0;}
+.hl-row+.hl-row{border-top:1px solid rgba(255,255,255,.06);}
+.hl-row.featured{background:rgba(245,200,66,.06);margin:0 -18px;padding:10px 18px;}
+.hl-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.hl-name{font-size:13px;font-weight:500;color:var(--gold);margin-bottom:2px;}
+.hl-desc{font-size:12px;color:var(--dim);line-height:1.6;}
+.prob{display:inline-flex;align-items:center;background:rgba(245,200,66,.12);border:1px solid rgba(245,200,66,.3);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:700;color:var(--gold);}
+
+/* PROG */
+.prog-wrap{width:100%;max-width:440px;margin-bottom:18px;}
+.prog-top{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:6px;}
+.prog-track{height:8px;background:var(--muted);border-radius:4px;overflow:hidden;position:relative;}
+.prog-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--purple-lt),var(--gold));
+  border-radius:4px;
+  transition:width 1.4s cubic-bezier(.25,.46,.45,.94);
+  position:relative;overflow:hidden;
+}
+.prog-fill::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  animation:progShimmer 2s 1.5s ease infinite;
+}
+@keyframes progShimmer{0%{left:-100%;}100%{left:200%;}}
+
+.bonusbox-img{
+  width:130px;margin:10px auto 18px;display:block;
+  filter:drop-shadow(0 0 24px rgba(245,200,66,.5));
+  animation:float 3s ease infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+
+.secret-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;color:var(--dim);text-transform:uppercase;text-align:center;margin-bottom:8px;}
+.secret-headline{font-size:14px;color:var(--text);text-align:center;max-width:380px;line-height:1.7;margin-bottom:4px;}
+
+.coupon-list{display:flex;flex-direction:column;gap:8px;width:100%;max-width:440px;margin-bottom:16px;}
+.coupon-row{display:flex;align-items:center;gap:10px;border-radius:10px;padding:10px 14px;transition:border-color .2s,transform .2s,box-shadow .2s;}
+.mod-3 .coupon-row{background:rgba(245,158,21,.05);border:1px solid var(--m3-border);}
+.coupon-row:hover{transform:translateX(5px);}
+.mod-3 .coupon-row:hover{border-color:var(--m3-accent);box-shadow:0 0 12px rgba(245,158,21,.15);}
+.c-icon{font-size:20px;flex-shrink:0;}
+.c-body{flex:1;}
+.c-name{font-size:13px;font-weight:500;color:var(--text);}
+.c-desc{font-size:11px;color:var(--dim);margin-top:2px;}
+.c-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px;background:rgba(245,158,21,.15);color:var(--m3-accent);border:1px solid rgba(245,158,21,.3);white-space:nowrap;}
+
+.faq-list{display:flex;flex-direction:column;gap:8px;width:100%;max-width:480px;margin-top:4px;}
+.faq-item{border-radius:10px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.mod-3 .faq-item{background:rgba(245,158,21,.04);border:1px solid var(--m3-border);}
+.mod-3 .faq-item.open{border-color:var(--m3-accent);box-shadow:0 0 12px rgba(245,158,21,.15);}
+.mod2-faq{background:rgba(245,184,42,.04);border:1px solid var(--m2-border) !important;border-radius:10px;overflow:hidden;transition:border-color .2s;}
+.mod2-faq.open{border-color:var(--m2-accent) !important;box-shadow:0 0 12px rgba(245,184,42,.15);}
+.faq-q{padding:13px 16px;font-weight:500;font-size:13px;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none;}
+.faq-q:hover{background:rgba(255,255,255,.03);}
+.faq-arr{font-size:16px;font-weight:700;transition:transform .3s;flex-shrink:0;color:var(--m3-accent);}
+.faq-item.open .faq-arr{transform:rotate(90deg);}
+.faq-a{max-height:0;overflow:hidden;font-size:12px;color:var(--dim);line-height:1.85;transition:max-height .4s ease,padding .3s;padding:0 16px;}
+.faq-item.open .faq-a{max-height:300px;padding:4px 16px 14px;}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out;padding:20px;}
+.lightbox.show{display:flex;animation:lbIn .2s ease;}
+@keyframes lbIn{from{opacity:0;}to{opacity:1;}}
+.lightbox img{max-width:92vw;max-height:92vh;border-radius:12px;object-fit:contain;box-shadow:0 0 60px rgba(245,158,21,.3),0 20px 80px rgba(0,0,0,.8);animation:lbImgIn .3s cubic-bezier(.34,1.56,.64,1);}
+@keyframes lbImgIn{from{transform:scale(.8);}to{transform:scale(1);}}
+.lightbox-close{position:absolute;top:20px;right:24px;color:#fff;font-size:28px;cursor:pointer;opacity:.7;transition:opacity .2s,transform .2s;background:none;border:none;line-height:1;}
+.lightbox-close:hover{opacity:1;transform:scale(1.2) rotate(90deg);}
+
+/* FOOTER */
+.footer{text-align:center;padding:44px 0 60px;border-top:1px solid rgba(255,255,255,.06);margin-top:32px;}
+.footer-logo{height:40px;object-fit:contain;margin-bottom:16px;filter:drop-shadow(0 0 14px rgba(245,200,66,.35));animation:float 3s ease infinite;}
+.footer-text{font-size:14px;color:var(--dim);}
+.footer-text b{color:var(--gold);}
+.footer-sub{font-size:12px;color:var(--muted);margin-top:10px;}
+
+@media(max-width:520px){
+  .module{padding:22px 14px;}
+  .entry-grid{grid-template-columns:1fr 1fr;}
+  .screens{gap:10px;}
+  .phone{width:130px !important;}
+  .lang-bar{padding:8px 14px;}
+  .tg-float-wrap{right:10px;bottom:30px;}
+}
+</style>
+<link rel="icon" href="images/bdggame.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{background:radial-gradient(1000px 520px at 50% -8%,#5a2a0c,transparent),linear-gradient(180deg,#241206,#160b03)!important;background-attachment:fixed!important}
+body.lang-hi{font-family:'Noto Sans Devanagari','Noto Sans',sans-serif}
+.topbarBDG{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;padding:11px 14px;background:rgba(26,13,4,.82);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,192,46,.16)}
+.backBDG{display:inline-flex;align-items:center;gap:4px;color:#FFF3E6;font-weight:700;font-size:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 13px;border-radius:999px;text-decoration:none}
+.backBDG:hover{background:rgba(255,255,255,.18)}
+.brandBDG{margin:0 auto;display:flex;align-items:center}
+.brandBDG img{height:28px;width:auto;display:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.brandBDG #brandTxtBDG{font-family:'Fredoka',sans-serif;font-weight:700;font-size:20px;color:#FFC02E;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.supportBDG{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:460px;margin:26px auto 0;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;color:#5a2c00;padding:15px;border-radius:15px;text-decoration:none;background:linear-gradient(180deg,#FFE39A,#FFC02E 55%,#F59A15);box-shadow:0 14px 28px -10px rgba(240,150,10,.8)}
+.supportBDG svg{width:21px;height:21px}
+</style>
+<style id="bdg-bonus-black-gold">
+:root{
+  --bg:#0A0A0C!important;--gold:#F7BE45!important;--gold-dim:#D88C16!important;
+  --text:#FFF6E0!important;--dim:#C4B08A!important;--muted:#8C7A5B!important;
+  --m1-accent:#F7BE45!important;--m2-accent:#F7BE45!important;--m3-accent:#F7BE45!important;
+}
+body{background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.12), transparent 70%), linear-gradient(180deg,#0A0A0C 0%,#040406 100%)!important;background-attachment:fixed!important;color:#FFF6E0!important}
+.grid-bg{display:none!important}
+.topbar9k{background:rgba(16,14,11,.9)!important;border-bottom:1px solid rgba(247,190,69,.2)!important}
+.back9k{color:#FFF0B8!important;background:rgba(247,190,69,.12)!important;border:1px solid rgba(247,190,69,.32)!important}
+.brand9k #brandTxt9k{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#F7BE45!important;text-shadow:none!important;
+}
+.lang-btn{color:#C4B08A!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(247,190,69,.28)!important}
+.lang-btn.active{background:linear-gradient(180deg,#FFF0B8,#F7BE45)!important;color:#261600!important;border-color:transparent!important}
+.hero,.hero p,.hero span,.hero-sub,.hero-eyebrow{color:#C4B08A!important}
+.hero-title .t-white{color:#FFF6E0!important}
+.hero .t-glow,.hero b,.hero strong{color:#FFE28A!important;-webkit-text-fill-color:#FFE28A!important;background:none!important}
+.module,.mod-1,.mod-2,.mod-3{background:#1A1713!important;border:1px solid rgba(247,190,69,.2)!important;box-shadow:0 16px 34px -20px rgba(0,0,0,.85)!important}
+.module-num,.mod-1 .module-num,.mod-2 .module-num,.mod-3 .module-num{color:#F7BE45!important;opacity:.28!important}
+.module-title{color:#FFF6E0!important}
+.module-tag,.mod-1 .module-tag,.mod-2 .module-tag,.mod-3 .module-tag,.faq-arr,.step-title.gold,.gold{color:#F7BE45!important}
+.sn-dot{background:#252019!important;color:#C4B08A!important;border:1px solid rgba(247,190,69,.22)!important}
+.sn-dot.active{background:linear-gradient(180deg,#FFF0B8,#F7BE45)!important;color:#261600!important;border-color:transparent!important}
+.sn-label{color:#C4B08A!important}
+.sn-label.active{color:#FFF0B8!important}
+.sn-line{background:rgba(247,190,69,.2)!important}
+.step-card,.mod-1 .step-card,.mod-2 .step-card,.mod-3 .step-card{background:#221D16!important;border:1px solid rgba(247,190,69,.18)!important}
+.step-title{color:#FFF6E0!important}
+.text-box,.mod-1 .text-box,.mod-2 .text-box,.mod-3 .text-box{background:#14120F!important;border:1px solid rgba(247,190,69,.16)!important;color:#C4B08A!important}
+.text-box b,.faq-a b,.faq-q b,.step-panel b{color:#FFE28A!important}
+.btn{background:#252019!important;border:1px solid rgba(247,190,69,.25)!important;color:#FFF0B8!important}
+.btn-primary,.mod-3 .btn-primary{background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;border-color:transparent!important;color:#261600!important}
+.phone{background:#14120F!important;border:1px solid rgba(247,190,69,.22)!important}
+.screen-label{color:#C4B08A!important}
+.entry-card,.mod-3 .entry-card,.coupon-row,.mod-3 .coupon-row{background:#221D16!important;border:1px solid rgba(247,190,69,.18)!important}
+.entry-name,.c-name{color:#FFF6E0!important}
+.entry-hint,.c-desc{color:#C4B08A!important}
+.c-tag{background:rgba(247,190,69,.14)!important;color:#F7BE45!important;border:1px solid rgba(247,190,69,.32)!important}
+.faq-item,.mod2-faq,.mod-3 .faq-item{background:#1A1713!important;border:1px solid rgba(247,190,69,.18)!important}
+.faq-item.open,.mod2-faq.open,.mod-3 .faq-item.open{border-color:#F7BE45!important}
+.faq-q{color:#FFF6E0!important}
+.faq-a{color:#C4B08A!important}
+.footer{border-top:1px solid rgba(247,190,69,.2)!important}
+.footer-text{color:rgba(255,246,224,.75)!important}.footer-text b{color:#FFF0B8!important}
+.footer-sub{color:rgba(255,246,224,.55)!important}
+.support9k{background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;color:#261600!important}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- FLOATING TG -->
+
+
+<!-- TOP BAR (BDG) -->
+<header class="topbarBDG">
+  <a class="backBDG" href="index.html">‹ <span data-en="Back" data-hi="वापस">Back</span></a>
+  <div class="brandBDG"><img id="brandImgBDG" alt="BDG"><span id="brandTxtBDG">BDG</span></div>
+  <div class="lang-btns">
+    <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" id="btnHi" onclick="setLang('hi')">हिं</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow" data-en="🎰 BDG · Bonus Guide" data-hi="🎰 BDG · बोनस गाइड" data-zh="🎰 BDG · 福利指南">🎰 BDG · Bonus Guide</div>
+  <h1 class="hero-title">
+    <span class="t-white" data-en="Mystery Bonus " data-hi="रहस्यमय बोनस " data-zh="神秘彩金">Mystery Bonus </span><span class="t-glow" data-en="Full Guide" data-hi="पूरी गाइड" data-zh="全攻略">Full Guide</span>
+  </h1>
+  <p class="hero-sub" data-en="Where is the mystery bonus? · Step-by-step guide<br>Every login could trigger your exclusive jackpot!" data-hi="रहस्यमय बोनस कहाँ है? · चरण-दर-चरण मार्गदर्शिका<br>हर लॉगिन आपका विशेष जैकपॉट ट्रिगर कर सकता है!" data-zh="神秘彩金在哪里？· 手把手教你领取<br>每天登录都可能触发专属大奖">Where is the mystery bonus? · Step-by-step guide<br>Every login could trigger your exclusive jackpot!</p>
+  <div class="hero-intro">
+    <span data-en="The promotions you can see are called regular bonuses. But at <b>BDG</b>, the mystery bonuses are far more rewarding. Let us now unveil the secret." data-hi="दिखाई देने वाले प्रमोशन को नियमित बोनस कहते हैं। लेकिन <b>BDG</b> पर रहस्यमय बोनस कहीं अधिक फायदेमंद हैं। आइए इस रहस्य से पर्दा उठाते हैं।" data-zh="能看到的会员优惠活动我们称为常规活动，但是你知道吗？在 <b>BDG</b> 神秘彩金才是最丰富的。现在让我们揭开它的神秘面纱。">The promotions you can see are called regular bonuses. But at <b>BDG</b>, the mystery bonuses are far more rewarding. Let us now unveil the secret.</span>
+  </div>
+</div>
+
+<div class="divider"><div class="divider-dot"></div></div>
+
+
+<!-- ══ MODULE 01 ══ -->
+<div class="module mod-1" id="mod1" data-anchor="bonus1"><a id="bonus1" style="position:relative;top:-70px;display:block;visibility:hidden;"></a>
+  <div class="module-header">
+    <div class="module-num">01</div>
+    <div class="module-meta">
+      <div class="module-tag" data-en="Registration Bonus" data-hi="पंजीकरण बोनस" data-zh="注册彩金">Registration Bonus</div>
+      <div class="module-title" data-en="New Member Registration<br>Your Mystery Journey Begins Here" data-hi="नए सदस्य पंजीकरण<br>आपकी रहस्यमय यात्रा यहाँ से शुरू" data-zh="新人注册<br>神秘彩金由此而开始">New Member Registration<br>Your Mystery Journey Begins Here</div>
+    </div>
+  </div>
+  <div class="steps-nav">
+    <div class="sn-col"><div class="sn-dot active" id="s1d0" onclick="goStep(1,0)">1</div><div class="sn-label active" id="s1l0" onclick="goStep(1,0)" data-en="Chest Arrives" data-hi="चेस्ट आती है" data-zh="宝箱降临">Chest Arrives</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s1d1" onclick="goStep(1,1)">2</div><div class="sn-label" id="s1l1" onclick="goStep(1,1)" data-en="Open Chest" data-hi="चेस्ट खोलें" data-zh="宝箱开启">Open Chest</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s1d2" onclick="goStep(1,2)">3</div><div class="sn-label" id="s1l2" onclick="goStep(1,2)" data-en="Multiply" data-hi="गुणा करें" data-zh="选择倍数">Multiply</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s1d3" onclick="goStep(1,3)">4</div><div class="sn-label" id="s1l3" onclick="goStep(1,3)" data-en="Rules" data-hi="नियम" data-zh="规则详情">Rules</div></div>
+  </div>
+  <div class="step-card">
+    <div class="step-panel" id="m1s0">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-reg1.jpg')"><img src="images/bonus-reg1.jpg" alt="Registration popup"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Your Lucky Journey Starts at BDG!" data-hi="आपकी भाग्यशाली यात्रा BDG से शुरू!" data-zh="幸运之路，从注册 BDG 开始！">Your Lucky Journey Starts at BDG!</div>
+      <div class="text-box" data-en="After registering, congratulations! You will receive a mystery chest as shown above. Open it to claim a bonus full of magic! Click Next to continue." data-hi="पंजीकरण के बाद, बधाई हो! आपको ऊपर दिखाई गई रहस्यमय चेस्ट मिलेगी। इसे खोलें और जादुई बोनस पाएं!" data-zh="注册成功后，恭喜您！您可以获得一个神秘宝箱，如上图所示！打开宝箱后，你可获得一笔彩金，这笔彩金充满魔力！点击「下一步」，继续查看！">After registering, congratulations! You will receive a mystery chest as shown above. Open it to claim a bonus full of magic! Click Next to continue.</div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="goStep(1,1)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m1s1">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-reg2.jpg')"><img src="images/bonus-reg2.jpg" alt="Chest opens"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="The Chest Opens — Bonus Incoming!" data-hi="चेस्ट खुलती है — बोनस आ रहा है!" data-zh="打开宝箱后，彩金降临！">The Chest Opens — Bonus Incoming!</div>
+      <div class="text-box" data-en="After opening the chest, the system randomly grants you ₹3–₹128 registration gift. Click Claim to start your bonus multiplier journey!" data-hi="चेस्ट खोलने के बाद, आपको ₹3–₹128 का यादृच्छिक उपहार मिलता है। Claim पर क्लिक करें और मल्टीप्लायर यात्रा शुरू करें!" data-zh="打开宝箱后，系统将随机赠送您 3～128 元的注册礼金，点击「Claim」后，开始彩金暴涨之旅！点击「下一步」继续查看彩金魔力！">After opening the chest, the system randomly grants you ₹3–₹128 registration gift. Click Claim to start your bonus multiplier journey!</div>
+      <div class="btn-row"><button class="btn" onclick="goStep(1,0)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button><button class="btn btn-primary" onclick="goStep(1,2)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m1s2">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-reg3.jpg')"><img src="images/bonus-reg3.jpg" alt="Multiplier"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Multiply Your Registration Bonus!" data-hi="अपना पंजीकरण बोनस गुणा करें!" data-zh="放大你的注册彩金！">Multiply Your Registration Bonus!</div>
+      <div class="text-box"><span data-en="After opening the chest, choose " data-hi="चेस्ट खोलने के बाद, चुनें " data-zh="打开彩金宝箱后，你可以选择 ">After opening the chest, choose </span><b class="gold">「Claim Multiplied Bonus」</b><span data-en=" or " data-hi=" या " data-zh=" 或 "> or </span><b class="gold">「Continue to claim」</b></div>
+      <div style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:320px;margin-bottom:14px;">
+        <div class="fake-btn-primary">Claim Multiplied Bonus</div>
+        <div class="fake-btn-secondary">Continue to claim</div>
+      </div>
+      <div class="notice-box"><span data-en="⚠️ Note: Choosing " data-hi="⚠️ ध्यान दें: " data-zh="⚠️ 请注意：选择 ">⚠️ Note: Choosing </span><b>「Claim Multiplied Bonus」</b><span data-en=" only requires completing the deposit to multiply your bonus! Choosing " data-hi=" के लिए केवल जमा पूरी करनी है! " data-zh=" 只需要完成对应倍数的充值金额，即可成倍数放大你的注册彩金！！一旦选择 "> only requires completing the deposit to multiply your bonus! Choosing </span><b>「Continue to claim」</b><span data-en=" means you forfeit this opportunity." data-hi=" का मतलब है अवसर छोड़ना।" data-zh=" 则视为你放弃这次加倍彩金的机会。"> means you forfeit this opportunity.</span></div>
+      <div class="example-box"><div class="label" data-en="EXAMPLE" data-hi="उदाहरण" data-zh="举例">EXAMPLE</div><span data-en="Your registration bonus is ₹3. After depositing ₹300, you get 6x." data-hi="आपका बोनस ₹3 है। ₹300 जमा करने पर 6x मिलता है।" data-zh="你获得的注册幸运彩金是 ₹3，根据加倍规则，在充值 ₹300 后，可获得 6 倍基础彩金。">Your registration bonus is ₹3. After depositing ₹300, you get 6x.</span><div class="calc">₹3 × 6 = ₹18!</div></div>
+      <div class="mult-badge"><div class="mult-num">50×</div><div class="mult-label" data-en="Max Multiplier" data-hi="अधिकतम गुणक" data-zh="最高倍数加成">Max Multiplier</div></div>
+      <div class="btn-row"><button class="btn" onclick="goStep(1,1)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button><button class="btn btn-primary" onclick="goStep(1,3)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m1s3">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-reg4.jpg')"><img src="images/bonus-reg4.jpg" alt="Rules"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Mystery Registration Bonus Rules" data-hi="रहस्यमय पंजीकरण बोनस नियम" data-zh="神秘注册彩金加倍规则以及重要说明">Mystery Registration Bonus Rules</div>
+      <div class="rule-intro" data-en="Choose the right multiplier plan and claim your first lucky bonus!" data-hi="सही मल्टीप्लायर प्लान चुनें और पहला भाग्यशाली बोनस पाएं!" data-zh="根据以下标准选择适合自己的彩金加倍方案，轻松斩获第一笔幸运彩金！">Choose the right multiplier plan and claim your first lucky bonus!</div>
+      <table class="rules-table">
+        <thead><tr><th data-en="Deposit Amount" data-hi="जमा राशि" data-zh="存款金额">Deposit Amount</th><th data-en="Bonus Multiplier" data-hi="बोनस गुणक" data-zh="彩金倍数">Bonus Multiplier</th></tr></thead>
+        <tbody>
+          <tr><td>≥ ₹100</td><td>2×</td></tr><tr><td>≥ ₹200</td><td>4×</td></tr><tr><td>≥ ₹300</td><td>6×</td></tr><tr><td>≥ ₹500</td><td>8×</td></tr><tr><td>≥ ₹1,000</td><td>10×</td></tr><tr><td>≥ ₹2,000</td><td>15×</td></tr><tr><td>≥ ₹3,000</td><td>25×</td></tr><tr><td>≥ ₹5,000</td><td>30×</td></tr>
+          <tr class="top"><td>≥ ₹10,000</td><td>50× 🏆</td></tr>
+        </tbody>
+      </table>
+      <div class="notice-box"><b data-en="Terms:" data-hi="नियम:" data-zh="活动规则：">Terms:</b><ol><li data-en="Stacks with <b>first deposit bonus</b> — both added <b>simultaneously to your account</b>." data-hi="<b>पहली जमा बोनस</b> के साथ जुड़ता है — दोनों <b>एक साथ खाते में जुड़ते हैं</b>।" data-zh="本彩金与<b>首充彩金</b>叠加，完成充值后，首充彩金和注册神秘彩金将<b>同时添加到会员账户</b>；">Stacks with <b>first deposit bonus</b> — both added <b>simultaneously to your account</b>.</li><li data-en="「Continue to claim」 = base bonus only, no multiplier." data-hi="「Continue to claim」 = केवल बेस बोनस।" data-zh="如果选择「Continue to claim」视为不进行彩金加倍，只能领取基础的彩金。">「Continue to claim」 = base bonus only, no multiplier.</li><li data-en="Multiplied bonus requires 1x valid turnover." data-hi="गुणित बोनस के लिए 1x वैध टर्नओवर।" data-zh="加倍彩金需要完成 1 倍有效投注。">Multiplied bonus requires 1x valid turnover.</li></ol></div>
+      <div class="btn-row"><button class="btn" onclick="goStep(1,2)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ MODULE 02 ══ -->
+<div class="module mod-2" id="mod2"><a id="bonus2" style="position:relative;top:-70px;display:block;visibility:hidden;"></a>
+  <div class="module-header">
+    <div class="module-num">02</div>
+    <div class="module-meta">
+      <div class="module-tag" data-en="Active Player Mystery Bonus" data-hi="सक्रिय खिलाड़ी रहस्यमय बोनस" data-zh="活跃玩家神秘彩金">Active Player Mystery Bonus</div>
+      <div class="module-title" data-en="A Hidden Bonus You Can<br>Trigger Every Day!" data-hi="एक छिपा बोनस जो आप<br>हर दिन ट्रिगर कर सकते हैं!" data-zh="每天都可以触发<br>的隐藏彩金！">A Hidden Bonus You Can<br>Trigger Every Day!</div>
+    </div>
+  </div>
+  <div class="steps-nav">
+    <div class="sn-col"><div class="sn-dot active" id="s2d0" onclick="goStep(2,0)">1</div><div class="sn-label active" id="s2l0" onclick="goStep(2,0)" data-en="Lucky Box Tips" data-hi="लकी बॉक्स टिप्स" data-zh="幸运盒子攻略">Lucky Box Tips</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s2d1" onclick="goStep(2,1)">2</div><div class="sn-label" id="s2l1" onclick="goStep(2,1)" data-en="Box Appears" data-hi="बॉक्स आता है" data-zh="盒子降临">Box Appears</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s2d2" onclick="goStep(2,2)">3</div><div class="sn-label" id="s2l2" onclick="goStep(2,2)" data-en="Open It!" data-hi="इसे खोलें!" data-zh="打开它！">Open It!</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s2d3" onclick="goStep(2,3)">4</div><div class="sn-label" id="s2l3" onclick="goStep(2,3)" data-en="Multiply" data-hi="गुणा करें" data-zh="加倍好运">Multiply</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s2d4" onclick="goStep(2,4)">5</div><div class="sn-label" id="s2l4" onclick="goStep(2,4)" data-en="Rules" data-hi="नियम" data-zh="规则详情">Rules</div></div>
+  </div>
+  <div class="step-card">
+    <div class="step-panel" id="m2s0">
+      <div class="secret-eyebrow" data-en="ACTIVE PLAYER MYSTERY BONUS" data-hi="सक्रिय खिलाड़ी रहस्यमय बोनस" data-zh="活跃玩家神秘彩金">ACTIVE PLAYER MYSTERY BONUS</div>
+      <div class="secret-headline" data-en="A secret known to 99% of BDG players — now you know too. Remember what this lucky box looks like." data-hi="BDG के 99% खिलाड़ियों को यह रहस्य पता है — अब आप भी जानते हैं।" data-zh="99% 的 BDG 玩家都知道的秘密，现在也告诉你，请记住这个幸运盒子的样子。">A secret known to 99% of BDG players — now you know too. Remember what this lucky box looks like.</div>
+      <img class="bonusbox-img" src="images/bonusbox.webp" alt="Lucky Bonus Box">
+      <div class="hl-card">
+        <div class="hl-row"><div class="hl-icon">📅</div><div><div class="hl-name" data-en="Tip 1" data-hi="टिप 1" data-zh="攻略1">Tip 1</div><div class="hl-desc" data-en="Log in to BDG every day — 99% chance of getting the lucky box!" data-hi="हर दिन BDG में लॉग इन करें — 99% संभावना!" data-zh="每天都来 BDG，99% 会获得幸运宝箱！">Log in to BDG every day — 99% chance of getting the lucky box!</div></div></div>
+        <div class="hl-row featured"><div class="hl-icon">💳</div><div><div class="hl-name">Tip 2 &nbsp;<span class="prob" data-en="100% Trigger Rate" data-hi="100% ट्रिगर दर" data-zh="触发概率 100%">100% Trigger Rate</span></div><div class="hl-desc" data-en="Deposit and play on the same day — the lucky box will definitely appear!" data-hi="उसी दिन जमा करें और खेलें — लकी बॉक्स जरूर आएगा!" data-zh="当日充值并游戏。幸运宝箱一定降临！">Deposit and play on the same day — the lucky box will definitely appear!</div></div></div>
+        <div class="hl-row"><div class="hl-icon">🎮</div><div><div class="hl-name" data-en="Tip 3" data-hi="टिप 3" data-zh="攻略3">Tip 3</div><div class="hl-desc" data-en="Higher wagering = bigger box bonus!" data-hi="अधिक वेजरिंग = बड़ा बोनस!" data-zh="打码量！有效投注额越高，宝箱彩金越大！">Higher wagering = bigger box bonus!</div></div></div>
+        <div class="hl-row"><div class="hl-icon">⚡</div><div><div class="hl-name" data-en="Tip 4" data-hi="टिप 4" data-zh="攻略4">Tip 4</div><div class="hl-desc" data-en="Multiply your bonus to boost your member status. Loyal members deserve more!" data-hi="अपना बोनस गुणा करें और सदस्य स्थिति बढ़ाएं। वफादार सदस्य अधिक के हकदार हैं!" data-zh="加倍彩金。按照条件放大彩金，进一步提升会员权重。忠诚会员值得更好的">Multiply your bonus to boost your member status. Loyal members deserve more!</div></div></div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-top"><span data-en="Deposit + Play Trigger Rate" data-hi="जमा + खेलने की ट्रिगर दर" data-zh="充值 + 游戏触发概率">Deposit + Play Trigger Rate</span><span style="color:var(--gold);font-weight:700;">100%</span></div>
+        <div class="prog-track"><div class="prog-fill" id="progFill2"></div></div>
+      </div>
+      <button class="btn btn-primary" onclick="goStep(2,1)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button>
+    </div>
+    <div class="step-panel hidden" id="m2s1">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-active1.jpg')"><img src="images/bonus-active1.jpg" alt="Box appears"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title gold">BONUS · YOU HAVE A GIFT!</div>
+      <div class="text-box" data-en="When you see this screen, you've received a Mystery Bonus Box! Coins rain down — today's exclusive surprise is yours. Open it and claim your lucky bonus!" data-hi="यह स्क्रीन देखने पर आपको रहस्यमय बोनस बॉक्स मिला है! इसे खोलें और अपना भाग्यशाली बोनस पाएं!" data-zh="当您看到如图界面时，意味着您获得了一个「神秘彩金盒子」。金币满天飞散——这是只属于你今天的惊喜。打开它！斩获您的幸运彩金。">When you see this screen, you've received a Mystery Bonus Box! Coins rain down — today's exclusive surprise is yours. Open it and claim your lucky bonus!</div>
+      <div class="btn-row"><button class="btn" onclick="goStep(2,0)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button><button class="btn btn-primary" onclick="goStep(2,2)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m2s2">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-active2.jpg')"><img src="images/bonus-active2.jpg" alt="Bonus collected"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Your Bonus Is Ready!" data-hi="आपका बोनस तैयार है!" data-zh="您的彩金已准备好！">Your Bonus Is Ready!</div>
+      <div class="text-box"><span data-en="After opening the box, this is your 「Base Mystery Bonus」. Click " data-hi="बॉक्स खोलने पर यह आपका 「बेस रहस्यमय बोनस」 है। क्लिक करें " data-zh="当您打开彩金盒子后，这是系统随机给您派送的「基础神秘彩金」。点击 ">After opening the box, this is your 「Base Mystery Bonus」. Click </span><b class="gold">Claim</b><span data-en=" to confirm and view your multiplier opportunity." data-hi=" पुष्टि करने के लिए।" data-zh=" 确认领取并查看倍数加成机会。"> to confirm and view your multiplier opportunity.</span></div>
+      <div class="btn-row"><button class="btn" onclick="goStep(2,1)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button><button class="btn btn-primary" onclick="goStep(2,3)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m2s3">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-active3.jpg')"><img src="images/bonus-active3.jpg" alt="Multiplier"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Multiply Your Lucky Bonus!" data-hi="अपना भाग्यशाली बोनस गुणा करें!" data-zh="加倍你的幸运彩金！">Multiply Your Lucky Bonus!</div>
+      <div class="text-box">
+        <span data-en="⚠️ The following is very important! " data-hi="⚠️ निम्नलिखित बहुत महत्वपूर्ण है! " data-zh="以下内容非常重要！">⚠️ The following is very important! </span><br><br>
+        <span data-en="You can choose " data-hi="आप चुन सकते हैं " data-zh="你可以选择 ">You can choose </span><b style="color:var(--dim)">「Continue to claim」</b><span data-en=" to receive the base bonus; " data-hi=" बेस बोनस प्राप्त करने के लिए; " data-zh="（灰色加粗）领取基础彩金；"> to receive the base bonus; </span><br><br>
+        <span data-en="🔥 Most importantly! Choose " data-hi="🔥 सबसे महत्वपूर्ण! चुनें " data-zh="重点来啦！你可以选择 ">🔥 Most importantly! Choose </span><b class="gold">「Claim Multiplied Bonus」</b><span data-en="! Then follow the deposit amounts in 「Rule Details」 to multiply your bonus explosively!!" data-hi="! फिर 「Rule Details」 में दी गई जमा राशि के अनुसार अपना बोनस तेज़ी से बढ़ाएं!!" data-zh="（高亮黄色加粗）！然后根据「Rule Details」里面的充值金额和倍数进行彩金暴增！！">! Then follow the deposit amounts in 「Rule Details」 to multiply your bonus explosively!!</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;width:100%;max-width:320px;margin-bottom:14px;">
+        <div class="fake-btn-primary">Claim Multiplied Bonus</div>
+        <div class="fake-btn-secondary">Continue to claim</div>
+      </div>
+      <div class="notice-box">
+        <span data-en="⚠️ Note: After clicking " data-hi="⚠️ ध्यान दें: क्लिक करने के बाद " data-zh="⚠️ Note: 点击">⚠️ Note: After clicking </span><b>「Claim Multiplied Bonus」</b><span data-en=", you will be redirected directly to the " data-hi=", आपको सीधे " data-zh="后会直接跳转到">, you will be redirected directly to the </span><b class="gold" data-en="Deposit Page" data-hi="जमा पृष्ठ" data-zh="充值界面">Deposit Page</b><span data-en=". Simply deposit the corresponding amount as per the rules to automatically multiply your bonus! Clicking " data-hi=" पर पुनर्निर्देशित किया जाएगा। नियमों के अनुसार राशि जमा करें और बोनस स्वचालित रूप से गुणा होगा! क्लिक करना " data-zh="，你只需要按照规则里面的金额存入对应金额，即可自动加倍奖金！如果点击">. Simply deposit the corresponding amount as per the rules to automatically multiply your bonus! Clicking </span><b>「Continue to claim」</b><span data-en=" means you only want the base bonus — don't miss out!" data-hi=" का मतलब है कि आप केवल बेस बोनस चाहते हैं — अवसर मत गंवाएं!" data-zh="则意味着你只想拿到基础的彩金，错失良机！"> means you only want the base bonus — don't miss out!</span>
+      </div>
+      <div class="btn-row"><button class="btn" onclick="goStep(2,2)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button><button class="btn btn-primary" onclick="goStep(2,4)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m2s4">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:200px;" onclick="openLightbox('images/bonus-active4.jpg')"><img src="images/bonus-active4.jpg" alt="Details"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करने के लिए क्लिक करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Mystery Bonus Details" data-hi="रहस्यमय बोनस विवरण" data-zh="神秘彩金详情">Mystery Bonus Details</div>
+      <div class="notice-box"><ol>
+        <li data-en="Deposit the corresponding amount from the table above to unlock the matching multiplier!" data-hi="ऊपर दी गई तालिका के अनुसार जमा करें और संबंधित गुणक प्राप्त करें!" data-zh="根据列表里的金额进行充值，以获得对应的翻倍倍数！">Deposit the corresponding amount from the table above to unlock the matching multiplier!</li>
+        <li data-en="Example: Your base bonus is ₹10. Click <b class='gold'>「Claim Multiplied Bonus」</b>, then deposit ₹5,000 — you receive <b>₹10 × 15 = ₹150</b> bonus!" data-hi="उदाहरण: आपका बेस बोनस ₹10 है। <b class='gold'>「Claim Multiplied Bonus」</b> पर क्लिक करें, फिर ₹5,000 जमा करें — आपको <b>₹10 × 15 = ₹150</b> बोनस मिलता है!" data-zh="以上图为例：你领取到的基础彩金是10卢比，点击<b class='gold'>「Claim Multiplied Bonus」</b>，然后充值5000卢比，你就可以获得 10卢比 × 15 = <b>150卢比</b>的奖金！">Example: Your base bonus is ₹10. Click <b class="gold">「Claim Multiplied Bonus」</b>, then deposit ₹5,000 — you receive <b>₹10 × 15 = ₹150</b> bonus!</li>
+        <li data-en="Only <b>1x valid turnover</b> required before withdrawal!" data-hi="निकासी से पहले केवल <b>1x वैध टर्नओवर</b> आवश्यक!" data-zh="奖金只需要1倍有效投注即可提现！">Only <b>1x valid turnover</b> required before withdrawal!</li>
+        <li data-en="This bonus can be stacked with other promotions." data-hi="यह बोनस अन्य प्रमोशन के साथ जोड़ा जा सकता है।" data-zh="本奖金还可以叠加其他活动。">This bonus can be stacked with other promotions.</li>
+      </ol></div>
+
+      <!-- FAQ -->
+      <div class="faq-list" style="max-width:480px;width:100%;margin-top:8px;">
+        <div class="faq-item mod2-faq" id="m2faq1">
+          <div class="faq-q" onclick="toggleFaq('m2faq1')">
+            <span data-en="Q1: Is the multiplied bonus added automatically?" data-hi="Q1: क्या गुणित बोनस स्वचालित रूप से जुड़ता है?" data-zh="Q1: 加倍彩金是自动添加的吗？">Q1: Is the multiplied bonus added automatically?</span>
+            <span class="faq-arr" style="color:var(--m2-accent);">›</span>
+          </div>
+          <div class="faq-a" data-en="Yes! After clicking <b class='gold'>「Claim Multiplied Bonus」</b> and completing the deposit on the deposit page, the multiplied bonus is automatically credited to your account." data-hi="हाँ! <b class='gold'>「Claim Multiplied Bonus」</b> पर क्लिक करने और जमा पूरी करने के बाद, गुणित बोनस स्वचालित रूप से आपके खाते में जमा हो जाता है।" data-zh="是的，当你点击<b class='gold'>「Claim Multiplied Bonus」</b>跳转到充值页面后，完成充值后，彩金自动到账。">Yes! After clicking <b class="gold">「Claim Multiplied Bonus」</b> and completing the deposit, the multiplied bonus is automatically credited to your account.</div>
+        </div>
+        <div class="faq-item mod2-faq" id="m2faq2">
+          <div class="faq-q" onclick="toggleFaq('m2faq2')">
+            <span data-en="Q2: What happens if I only choose 「Continue to claim」?" data-hi="Q2: अगर मैं केवल 「Continue to claim」 चुनूं तो क्या होगा?" data-zh="Q2: 我如果只选择「Continue to claim」会怎么样？">Q2: What happens if I only choose 「Continue to claim」?</span>
+            <span class="faq-arr" style="color:var(--m2-accent);">›</span>
+          </div>
+          <div class="faq-a" data-en="No worries, dear! This is our way of rewarding members. We hope you earn more — the more bonus you have, the greater your chances of winning big!" data-hi="चिंता मत करो, प्रिय! यह हमारे सदस्यों को पुरस्कृत करने का हमारा तरीका है। हम चाहते हैं कि आप अधिक कमाएं!" data-zh="没事的，亲爱的。这是我们回馈会员的一个方式，我们希望你赚更多，所以当你的彩金越多，你的赚钱希望越大。">No worries, dear! This is our way of rewarding members. We hope you earn more — the more bonus you have, the greater your chances of winning big!</div>
+        </div>
+        <div class="faq-item mod2-faq" id="m2faq3">
+          <div class="faq-q" onclick="toggleFaq('m2faq3')">
+            <span data-en="Q3: My deposit arrived but the multiplied bonus didn't — what should I do?" data-hi="Q3: मेरी जमा आ गई लेकिन गुणित बोनस नहीं — मुझे क्या करना चाहिए?" data-zh="Q3: 充值到账了，加倍彩金没到怎么办？">Q3: My deposit arrived but the multiplied bonus didn't — what should I do?</span>
+            <span class="faq-arr" style="color:var(--m2-accent);">›</span>
+          </div>
+          <div class="faq-a" data-en="Please contact our live customer support. We will assist you in resolving the issue as soon as possible." data-hi="कृपया हमारे लाइव ग्राहक सहायता से संपर्क करें। हम आपकी समस्या जल्द से जल्द हल करने में सहायता करेंगे।" data-zh="找在线客服咨询，我们会协助你处理。">Please contact our live customer support. We will assist you in resolving the issue as soon as possible.</div>
+        </div>
+        <div class="faq-item mod2-faq" id="m2faq4">
+          <div class="faq-q" onclick="toggleFaq('m2faq4')">
+            <span data-en="Q4: When is the mystery bonus usually distributed?" data-hi="Q4: रहस्यमय बोनस आमतौर पर कब वितरित होता है?" data-zh="Q4: 神秘彩金一般都在什么时候发放？">Q4: When is the mystery bonus usually distributed?</span>
+            <span class="faq-arr" style="color:var(--m2-accent);">›</span>
+          </div>
+          <div class="faq-a" data-en="After midnight India time, our bonus team begins reviewing your member activity and calculating the best bonus plan for you. Distribution generally starts after 2:00 AM." data-hi="भारतीय समय के अनुसार मध्यरात्रि के बाद, हमारी बोनस टीम आपकी सदस्य गतिविधि की समीक्षा शुरू करती है। वितरण आमतौर पर रात 2:00 बजे के बाद शुरू होता है।" data-zh="印度时间凌晨后，我们的彩金组开始统计你的会员行为，并给出最佳的彩金方案，一般在凌晨2点后开始。">After midnight India time, our bonus team begins reviewing your member activity and calculating the best bonus plan for you. Distribution generally starts after 2:00 AM.</div>
+        </div>
+        <div class="faq-item mod2-faq" id="m2faq5">
+          <div class="faq-q" onclick="toggleFaq('m2faq5')">
+            <span data-en="Q5: Can the bonus be withdrawn directly?" data-hi="Q5: क्या बोनस सीधे निकाला जा सकता है?" data-zh="Q5: 彩金可以直接领取吗？">Q5: Can the bonus be withdrawn directly?</span>
+            <span class="faq-arr" style="color:var(--m2-accent);">›</span>
+          </div>
+          <div class="faq-a" data-en="The bonus is real money! Simply complete 1x valid turnover as required, and you can withdraw it immediately." data-hi="बोनस असली पैसा है! बस आवश्यकतानुसार 1x वैध टर्नओवर पूरा करें, और आप तुरंत निकाल सकते हैं।" data-zh="彩金也是钱！按照要求完成1倍有效投注后，即可提现。">The bonus is real money! Simply complete 1x valid turnover as required, and you can withdraw it immediately.</div>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px;"><button class="btn" onclick="goStep(2,3)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ MODULE 03 ══ -->
+<div class="module mod-3" id="mod3"><a id="bonus3" style="position:relative;top:-70px;display:block;visibility:hidden;"></a>
+  <div class="module-header">
+    <div class="module-num">03</div>
+    <div class="module-meta">
+      <div class="module-tag" data-en="Inbox & Coupons" data-hi="इनबॉक्स और कूपन" data-zh="站内信 & 优惠券">Inbox & Coupons</div>
+      <div class="module-title" data-en="Don't Miss the Bonus<br>Notifications in Your Inbox!" data-hi="इनबॉक्स में बोनस<br>सूचनाएं मिस न करें!" data-zh="别错过站内信<br>里的彩金通知">Don't Miss the Bonus<br>Notifications in Your Inbox!</div>
+    </div>
+  </div>
+  <div class="steps-nav">
+    <div class="sn-col"><div class="sn-dot active" id="s3d0" onclick="goStep(3,0)">1</div><div class="sn-label active" id="s3l0" onclick="goStep(3,0)" data-en="Find Entry" data-hi="प्रवेश खोजें" data-zh="找到入口">Find Entry</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s3d1" onclick="goStep(3,1)">2</div><div class="sn-label" id="s3l1" onclick="goStep(3,1)" data-en="Inbox List" data-hi="इनबॉक्स सूची" data-zh="站内信列表">Inbox List</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s3d2" onclick="goStep(3,2)">3</div><div class="sn-label" id="s3l2" onclick="goStep(3,2)" data-en="Notification" data-hi="सूचना" data-zh="彩金通知">Notification</div></div>
+    <div class="sn-line"></div>
+    <div class="sn-col"><div class="sn-dot" id="s3d3" onclick="goStep(3,3)">4</div><div class="sn-label" id="s3l3" onclick="goStep(3,3)" data-en="Coupons" data-hi="कूपन" data-zh="领取优惠券">Coupons</div></div>
+  </div>
+  <div class="step-card">
+    <div class="step-panel" id="m3s0">
+      <div class="step-title" style="margin-bottom:8px;" data-en="Mystery Bonus Pops from Your Inbox!" data-hi="रहस्यमय बोनस आपके इनबॉक्स से आता है!" data-zh="神秘彩金从站内信蹦出来！">Mystery Bonus Pops from Your Inbox!</div>
+      <div class="text-box" style="text-align:left;margin-bottom:14px;" data-en="Besides the pop-up bonus box, there's another mystery channel — your Inbox! These are 2 completely different bonus systems. A platform that rewards players in multiple ways is truly great! Follow the guide to find these 2 inbox entry points:" data-hi="पॉप-अप बोनस बॉक्स के अलावा एक और रहस्यमय चैनल है — आपका इनबॉक्स! ये 2 अलग बोनस सिस्टम हैं। नीचे 2 इनबॉक्स प्रवेश बिंदु खोजें:" data-zh="除了弹出的彩金盒子，我们还有一处神秘彩金触发地——站内信！这是2个完全不同的彩金体系，不要混淆！对玩家的多方式回馈，才是真正的好平台！请跟着指示找到如下2个站内信入口：">Besides the pop-up bonus box, there's another mystery channel — your Inbox! These are 2 completely different bonus systems. A platform that rewards players in multiple ways is truly great! Follow the guide to find these 2 inbox entry points:</div>
+      <div class="entry-grid">
+        <div class="entry-card"><div class="entry-icon">✉️</div><div class="entry-name" data-en="Top Envelope Icon" data-hi="शीर्ष लिफाफा" data-zh="顶部信封图标">Top Envelope Icon</div><div class="entry-hint" data-en="Top right corner — red dot = new message" data-hi="ऊपरी दाएं — लाल बिंदु = नया संदेश" data-zh="首页右上角，有新消息时红点闪烁">Top right corner — red dot = new message</div></div>
+        <div class="entry-card"><div class="entry-icon">👤</div><div class="entry-name">Mine → Notifications</div><div class="entry-hint" data-en="Bottom nav Mine tab → Notifications" data-hi="नीचे Mine टैब → Notifications" data-zh="底部导航 Mine，点击 Notifications">Bottom nav Mine → Notifications</div></div>
+      </div>
+      <div class="screens">
+        <div class="screen-item"><div class="phone" style="width:155px;" onclick="openLightbox('images/bonus-inbox1.gif')"><img src="images/bonus-inbox1.gif" alt="Envelope"></div><div class="screen-label" data-en="Top envelope icon" data-hi="शीर्ष लिफाफा" data-zh="顶部信封图标">Top envelope icon</div></div>
+        <div class="screen-item"><div class="phone" style="width:155px;" onclick="openLightbox('images/bonus-inbox2.gif')"><img src="images/bonus-inbox2.gif" alt="Mine"></div><div class="screen-label">Mine → Notifications</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="goStep(3,1)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button>
+    </div>
+    <div class="step-panel hidden" id="m3s1">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:210px;" onclick="openLightbox('images/bonus-inbox3.jpg')"><img src="images/bonus-inbox3.jpg" alt="Inbox list"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Inbox List" data-hi="इनबॉक्स सूची" data-zh="站内信列表">Inbox List</div>
+      <div class="text-box"><span data-en="You'll see " data-hi="आपको दिखेगा " data-zh="进入后看到 ">You'll see </span><b>Personal</b><span data-en=" and Platform tabs. Bonus notifications are under " data-hi=" और Platform टैब। बोनस सूचनाएं " data-zh=" 和 Platform 两个分类。彩金通知在 "> and Platform tabs. Bonus notifications are under </span><b style="color:var(--m3-accent)">Personal</b><span data-en=" — a red dot means unread." data-hi=" टैब में — लाल बिंदु = अपठित।" data-zh=" 标签下，红点代表未读消息。"> — a red dot means unread.</span></div>
+      <div class="btn-row"><button class="btn" onclick="goStep(3,0)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button><button class="btn btn-primary" onclick="goStep(3,2)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m3s2">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:210px;" onclick="openLightbox('images/bonus-inbox4.jpg')"><img src="images/bonus-inbox4.jpg" alt="Message detail"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Bonus Notification Detail" data-hi="बोनस सूचना विवरण" data-zh="彩金通知详情">Bonus Notification Detail</div>
+      <div class="text-box"><span data-en="Click the message to open the detail page. First click " data-hi="संदेश पर क्लिक करें। पहले " data-zh="点击消息进入详情页，里面包含平台发放给你的专属奖励。先点击 ">Click the message to open the detail page. First click </span><b class="gold">Claim</b><span data-en=" to collect your rewards, then click " data-hi=" क्लिक करें, फिर " data-zh=" 领取专属奖励，再点击 "> to collect your rewards, then click </span><b class="gold">「GO &amp; Redeem」</b><span data-en=" to enter your Coupons page!" data-hi=" कूपन पेज पर जाएं!" data-zh=" 进入「Coupons」优惠券页面！"> to enter your Coupons page!</span></div>
+      <div class="btn-row"><button class="btn" onclick="goStep(3,1)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button><button class="btn btn-primary" onclick="goStep(3,3)" data-en="Next →" data-hi="अगला →" data-zh="下一步 →">Next →</button></div>
+    </div>
+    <div class="step-panel hidden" id="m3s3">
+      <div class="screens"><div class="screen-item"><div class="phone" style="width:210px;" onclick="openLightbox('images/bonus-inbox5.jpg')"><img src="images/bonus-inbox5.jpg" alt="Coupons"></div><div class="screen-label" data-en="Click to enlarge" data-hi="बड़ा करें" data-zh="点击图片放大查看">Click to enlarge</div></div></div>
+      <div class="step-title" data-en="Claim Your Exclusive Coupons" data-hi="अपने विशेष कूपन पाएं" data-zh="领取你的专属优惠券">Claim Your Exclusive Coupons</div>
+      <div class="text-box" style="margin-bottom:12px;" data-en="Mystery bonuses from inbox are usually issued as 「Coupons」. Main types:" data-hi="इनबॉक्स से रहस्यमय बोनस आमतौर पर 「कूपन」 के रूप में जारी होते हैं।" data-zh="站内信的神秘彩金一般以「优惠券」形式发放。以下是主要的优惠券形式：">Mystery bonuses from inbox are usually issued as 「Coupons」. Main types:</div>
+      <div class="coupon-list">
+        <div class="coupon-row"><div class="c-icon">🎁</div><div class="c-body"><div class="c-name">Free Bonus Coupon</div><div class="c-desc" data-en="Free bonus credited — no deposit needed" data-hi="बिना जमा के बोनस मिलता है" data-zh="免费彩金直接入账，无需充值">Free bonus credited — no deposit needed</div></div><div class="c-tag" data-en="Example" data-hi="उदाहरण" data-zh="示例">Example</div></div>
+        <div class="coupon-row"><div class="c-icon">💳</div><div class="c-body"><div class="c-name">Deposit Discount Coupon</div><div class="c-desc" data-en="Extra percentage bonus when depositing" data-hi="जमा करने पर अतिरिक्त बोनस" data-zh="充值时使用，享受额外百分比加成">Extra percentage bonus when depositing</div></div><div class="c-tag" data-en="Example" data-hi="उदाहरण" data-zh="示例">Example</div></div>
+        <div class="coupon-row"><div class="c-icon">🎡</div><div class="c-body"><div class="c-name">Lucky Wheel Ticket</div><div class="c-desc" data-en="Free spin — 100% guaranteed win" data-hi="मुफ्त स्पिन — 100% जीत" data-zh="转盘免费抽奖，100% 必中奖金">Free spin — 100% guaranteed win</div></div><div class="c-tag" data-en="Example" data-hi="उदाहरण" data-zh="示例">Example</div></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" id="faq1"><div class="faq-q" onclick="toggleFaq('faq1')"><span data-en="Q1: Why is there no coupon in my inbox?" data-hi="Q1: इनबॉक्स में कूपन क्यों नहीं?" data-zh="Q1：为什么我点开站内信，没有优惠券？">Q1: Why is there no coupon in my inbox?</span><span class="faq-arr">›</span></div><div class="faq-a" data-en="Coupons are sent to specific members. Stay active and you'll have a 100% chance of receiving one!" data-hi="कूपन विशिष्ट सदस्यों को भेजे जाते हैं। सक्रिय रहें — 100% मिलेगा!" data-zh="优惠券一般会按照特定会员赠送，如果您保持活跃，将 100% 概率收到本优惠券。">Coupons are sent to specific members. Stay active and you'll have a 100% chance of receiving one!</div></div>
+        <div class="faq-item" id="faq2"><div class="faq-q" onclick="toggleFaq('faq2')"><span data-en="Q2: Why can't I use my coupon?" data-hi="Q2: कूपन उपयोग क्यों नहीं?" data-zh="Q2：为什么我的优惠券用不了？">Q2: Why can't I use my coupon?</span><span class="faq-arr">›</span></div><div class="faq-a"><span data-en="Some coupons have specific requirements. Click " data-hi="कुछ कूपनों की आवश्यकताएं हैं। क्लिक करें " data-zh="有些优惠券有特定使用要求，请点击 ">Some coupons have specific requirements. Click </span><b style="color:var(--gold)">「Detail」</b><span data-en=" to check." data-hi=" जांचने के लिए।" data-zh=" 查看要求。"> to check.</span></div></div>
+        <div class="faq-item" id="faq3"><div class="faq-q" onclick="toggleFaq('faq3')"><span data-en="Q3: Do coupons expire?" data-hi="Q3: कूपन समाप्त होते हैं?" data-zh="Q3：优惠券会不会过期？">Q3: Do coupons expire?</span><span class="faq-arr">›</span></div><div class="faq-a"><span data-en="Most coupons are valid for 7 days, saved to your " data-hi="अधिकांश कूपन 7 दिन वैध हैं, आपके " data-zh="大多数情况下有效期 7 天，自动存入您的 ">Most coupons are valid for 7 days, saved to your </span><b style="color:var(--gold)">「Coupons」</b><span data-en=" — use before they expire!" data-hi=" में सहेजे जाते हैं!" data-zh=" 中，请及时使用！"> — use before they expire!</span></div></div>
+        <div class="faq-item" id="faq4"><div class="faq-q" onclick="toggleFaq('faq4')"><span data-en="Q4: Can I transfer my coupon?" data-hi="Q4: कूपन ट्रांसफर?" data-zh="Q4：优惠券可不可以转赠？">Q4: Can I transfer my coupon?</span><span class="faq-arr">›</span></div><div class="faq-a" data-en="No — the system does not support coupon transfers." data-hi="नहीं — सिस्टम ट्रांसफर का समर्थन नहीं करता।" data-zh="当前系统不支持转赠给其他用户。">No — the system does not support coupon transfers.</div></div>
+        <div class="faq-item" id="faq5"><div class="faq-q" onclick="toggleFaq('faq5')"><span data-en="Q5: Can coupons be stacked?" data-hi="Q5: कूपन स्टैक?" data-zh="Q5：优惠券可不可以叠加使用？">Q5: Can coupons be stacked?</span><span class="faq-arr">›</span></div><div class="faq-a" data-en="Yes! Same-type coupons can be stacked and combined with other promotions!" data-hi="हाँ! एक प्रकार के कूपन स्टैक हो सकते हैं और अन्य प्रमोशन के साथ भी!" data-zh="是的，相同类型的优惠券，可以叠加使用，并且可以与其他活动一并进行！">Yes! Same-type coupons can be stacked and combined with other promotions!</div></div>
+        <div class="faq-item" id="faq6"><div class="faq-q" onclick="toggleFaq('faq6')"><span data-en="Q6: Other Notes" data-hi="Q6: अन्य नोट्स" data-zh="Q6：其他说明">Q6: Other Notes</span><span class="faq-arr">›</span></div><div class="faq-a" data-en="1. All coupon bonuses require 1x valid turnover.<br>2. The company reserves the right to modify or cancel coupon activities without prior notice." data-hi="1. सभी कूपन बोनस के लिए 1x वैध टर्नओवर।<br>2. कंपनी पूर्व सूचना के बिना संशोधन/रद्द करने का अधिकार रखती है।" data-zh="1. 优惠券所得彩金均需要进行 1x 有效投注；<br>2. 本公司对优惠券活动保留一切解释权和无需提前通知的修改/撤销权。">1. All coupon bonuses require 1x valid turnover.<br>2. The company reserves the right to modify or cancel coupon activities without prior notice.</div></div>
+      </div>
+      <div class="btn-row" style="margin-top:10px;"><button class="btn" onclick="goStep(3,2)" data-en="← Back" data-hi="← वापस" data-zh="← 上一步">← Back</button></div>
+    </div>
+  </div>
+</div>
+
+
+<a class="supportBDG" id="supportBtnBDG" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M20 19a5 5 0 0 1-5 4h-2"/></svg><span data-en="24/7 Live Support" data-hi="24/7 लाइव सहायता">24/7 Live Support</span></a>
+
+<!-- FOOTER -->
+<div class="footer">
+  <img class="footer-logo" src="" alt="BDG" onerror="this.style.display='none'">
+  <p class="footer-text" data-en="You now know all the mystery bonus secrets!<br><b>Go deposit, play, and let the surprises find you!</b>" data-hi="अब आप सभी रहस्यमय बोनस रहस्य जानते हैं!<br><b>जाएं जमा करें, खेलें और आश्चर्यों को आने दें!</b>" data-zh="现在你已掌握所有神秘彩金的获取方式<br><b>去充值游戏，让惊喜主动找上你！</b>">You now know all the mystery bonus secrets!<br><b>Go deposit, play, and let the surprises find you!</b></p>
+  <p class="footer-sub" data-en="Questions? Contact our 24/7 live support" data-hi="सवाल? हमारे 24/7 लाइव सपोर्ट से संपर्क करें" data-zh="如有疑问请联系在线客服 · 7×24 小时全天候服务">Questions? Contact our 24/7 live support</p>
+</div>
+
+</div>
+
+<script>
+// ── LANG ──
+var LANG='en';
+function setLang(l){
+  LANG=l;
+  try{localStorage.setItem('dw_lang',l);}catch(e){}
+  document.body.classList.toggle('lang-hi',l==='hi');
+  document.getElementById('btnEn').classList.toggle('active',l==='en');
+  document.getElementById('btnHi').classList.toggle('active',l==='hi');
+  document.body.classList.toggle('zh',l==='zh');
+  document.querySelectorAll('[data-'+l+']').forEach(function(el){
+    var val=el.getAttribute('data-'+l);
+    if(val)el.innerHTML=val;
+  });
+}
+
+// ── HAMBURGER ──
+function toggleMenu(){
+  var m=document.getElementById('dropdownMenu');
+  m.classList.toggle('open');
+}
+document.addEventListener('click',function(e){
+  var btn=document.getElementById('hamburgerBtn');
+  var menu=document.getElementById('dropdownMenu');
+  if(menu&&btn&&!btn.contains(e.target)&&!menu.contains(e.target)){
+    menu.classList.remove('open');
+  }
+});
+(function(){
+  var s;try{s=localStorage.getItem('dw_lang');}catch(e){}
+  setLang(s==='hi'?'hi':'en');
+})();
+
+// ── TG CLOSE ──
+function closeTg(){
+  document.getElementById('tgWrap').classList.add('hidden');
+}
+
+// ── STEPS ──
+var cur={1:0,2:0,3:0};
+var total={1:4,2:5,3:4};
+function goStep(mod,to){
+  var from=cur[mod];
+  if(from===to)return;
+  var fromEl=document.getElementById('m'+mod+'s'+from);
+  fromEl.classList.add('slide-out');
+  setTimeout(function(){
+    fromEl.classList.add('hidden');
+    fromEl.classList.remove('slide-out');
+    var toEl=document.getElementById('m'+mod+'s'+to);
+    toEl.classList.remove('hidden');
+    toEl.classList.add('slide-in');
+    setTimeout(function(){toEl.classList.remove('slide-in');},400);
+  },220);
+  for(var i=0;i<total[mod];i++){
+    var d=document.getElementById('s'+mod+'d'+i);
+    var l=document.getElementById('s'+mod+'l'+i);
+    if(d)d.classList.toggle('active',i===to);
+    if(l)l.classList.toggle('active',i===to);
+  }
+  cur[mod]=to;
+  if(mod===2&&to===0){
+    setTimeout(function(){
+      var pf=document.getElementById('progFill2');
+      if(pf){pf.style.width='0%';setTimeout(function(){pf.style.width='100%';},100);}
+    },300);
+  }
+}
+
+// ── FAQ ──
+function toggleFaq(id){
+  var item=document.getElementById(id);
+  var isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});
+  if(!isOpen)item.classList.add('open');
+}
+
+// ── LIGHTBOX ──
+function openLightbox(src){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightbox').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('show');
+  document.getElementById('lightboxImg').src='';
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox();});
+
+// ── SCROLL REVEAL ──
+var observer=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}
+  });
+},{threshold:0.05});
+document.querySelectorAll('.module').forEach(function(m){observer.observe(m);});
+
+// ── PROG BAR ──
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var pf=document.getElementById('progFill2');
+    if(pf)pf.style.width='100%';
+  },700);
+});
+</script>
+<script>
+(async function(){var href="https://t.me/wwwBDGbot";try{var r=await fetch("/api/content",{cache:"no-store"});var d=await r.json();if(d&&d.ok&&d.support)href=d.support;}catch(e){}var b=document.getElementById("supportBtnBDG");if(b)b.href=href;
+var im=document.getElementById("brandImgBDG"),tx=document.getElementById("brandTxtBDG");if(im){im.onload=function(){im.style.display="block";if(tx)tx.style.display="none";};im.onerror=function(){im.style.display="none";};im.src="";}})();
+</script>
+<!-- 🎄 圣诞装饰（全站通用：描边+彩灯+挂饰+飘雪+Logo帽+角落树） -->
+<style>
+.xmas-snow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(80,30,0,.18);animation:xsnow linear infinite;will-change:transform}
+@keyframes xsnow{0%{transform:translateY(-24px) rotate(0)}100%{transform:translateY(104vh) rotate(360deg)}}
+.xmas-edge{position:fixed;top:0;left:0;right:0;height:6px;z-index:88;pointer-events:none;background:repeating-linear-gradient(45deg,#d82a24 0 14px,#fff 14px 28px,#1a8a42 28px 42px,#fff 42px 56px);box-shadow:0 1px 4px rgba(80,30,0,.3)}
+.xmas-lights{position:fixed;top:6px;left:0;right:0;height:16px;z-index:86;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.xmas-lights s{position:relative;width:9px;height:9px;border-radius:50%;margin-top:4px;animation:xglow 1.8s ease-in-out infinite}
+.xmas-lights s::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:3px;height:4px;background:#6a4a2a;border-radius:1px}
+@keyframes xglow{0%,100%{opacity:.45;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.xmas-orn{position:fixed;top:8px;right:16px;z-index:75;pointer-events:none;display:flex;gap:17px}
+.xmas-orn b{position:relative;display:block;width:2px;background:rgba(255,255,255,.65);transform-origin:top center;animation:xsway 3.4s ease-in-out infinite}
+.xmas-orn b:nth-child(1){height:26px}
+.xmas-orn b:nth-child(2){height:44px;animation-delay:.6s}
+.xmas-orn b:nth-child(3){height:34px;animation-delay:1.1s}
+.xmas-orn b::after{content:"";position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.55)}
+.xmas-orn b:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#ff7a6f,#c41e16)}
+.xmas-orn b:nth-child(2)::after{background:radial-gradient(circle at 35% 30%,#86e09a,#1a8a42)}
+.xmas-orn b:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#ffe39a,#f0a30f)}
+@keyframes xsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-hat{position:absolute;top:-13px;left:-11px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;z-index:6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+.xmas-corner{position:fixed;left:10px;bottom:10px;z-index:75;pointer-events:none;display:flex;gap:2px;align-items:flex-end;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.xmas-corner span{line-height:1;animation:xbob 3s ease-in-out infinite}
+.xmas-corner span:nth-child(1){font-size:32px}
+.xmas-corner span:nth-child(2){font-size:22px;animation-delay:.8s}
+@keyframes xbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow,.xmas-orn b,.xmas-lights s,.xmas-corner span{animation:none}}
+</style>
+<div class="xmas-edge" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<div class="xmas-orn" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="xmas-snow" aria-hidden="true" id="xmasSnow"></div>
+<div class="xmas-corner" aria-hidden="true"><span>🎄</span><span>🎁</span></div>
+<script>(function(){
+  var n=document.getElementById("xmasSnow");
+  if(n){var N=window.innerWidth<520?20:30,g="❄❅❆·";for(var i=0;i<N;i++){var s=document.createElement("i");s.textContent=g[i%g.length];s.style.left=(Math.random()*100).toFixed(2)+"vw";s.style.fontSize=(Math.random()*13+7).toFixed(1)+"px";s.style.animationDuration=(Math.random()*7+6).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*10).toFixed(1)+"s";s.style.opacity=(Math.random()*.5+.4).toFixed(2);n.appendChild(s);}}
+  var lw=document.getElementById("xmasLights");
+  if(lw){var cols=["#ff5a4f","#ffd23e","#54c96a","#59a8ff","#ff8ad1"],L=window.innerWidth<520?12:18;for(var k=0;k<L;k++){var b=document.createElement("s");var c=cols[k%cols.length];b.style.background="radial-gradient(circle at 35% 30%,#fff6,"+c+")";b.style.boxShadow="0 0 8px "+c;b.style.animationDelay=(-(k%5)*0.3).toFixed(2)+"s";lw.appendChild(b);}}
+  var box=document.querySelector(".logo-box, .brand, .logo");
+  if(box){if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var hat=document.createElement("span");hat.className="xmas-hat";hat.setAttribute("aria-hidden","true");
+    hat.innerHTML='<svg viewBox="0 0 64 56" width="30" height="26"><path d="M10 46 C12 24 34 10 55 15 C50 32 33 46 15 50 Z" fill="#D82A24"/><path d="M6 45 q16 -8 30 5 q-16 9 -31 3 Z" fill="#fff"/><circle cx="56" cy="14" r="7.5" fill="#fff"/></svg>';
+    box.appendChild(hat);}
+})();</script>
+</body>
+</html>

@@ -412,7 +412,7 @@ input{font:inherit}
   <!-- 4. GETTING STARTED -->
   <section class="sect">
     <div class="sect-head"><span class="dot"></span><h2 data-i18n="guide_title">Getting Started</h2></div>
-    <a class="ticket-cta ripple" href="https://9kclub.pages.dev/guide-ticket.html">
+    <a class="ticket-cta ripple" href="guide-ticket.html">
       <span class="tc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2.2a2 2 0 0 0 0 3.6V15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.2a2 2 0 0 0 0-3.6z"></path><path d="M14 5v14"></path></svg></span>
       <span class="tc-body">
         <span class="tc-title"><span data-i18n="ticket_cta_title">Deposit / Withdrawal not received?</span><span class="tc-badge" data-i18n="ticket_cta_badge">TICKET</span></span>
@@ -470,11 +470,11 @@ input{font:inherit}
 
 <!-- FLOATING ACTION STACK -->
 <div class="float-stack">
-  <a class="float-btn" id="supportFloat" href="https://cs.9kclub.com" target="_blank" rel="noopener">
+  <a class="float-btn" id="supportFloat" href="https://t.me/Bdgofficialassitant_bot" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"></path><rect x="2.5" y="13" width="4" height="6" rx="1.6"></rect><rect x="17.5" y="13" width="4" height="6" rx="1.6"></rect><path d="M20 19a5 5 0 0 1-5 4h-2"></path></svg>
     <span data-i18n="support_float">Support</span>
   </a>
-  <a class="float-btn" href="https://9kclub.pages.dev/guide-app.html">
+  <a class="float-btn" href="guide-app.html">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="M8 11l4 4 4-4"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
     <span data-i18n="app_float">App</span>
   </a>
@@ -588,16 +588,14 @@ const DEFAULT_CONTENT = {
     whatsapp: "https://wa.me/",
     telegram: "https://t.me/"
   },
-  support: "https://t.me/"
+  support: "https://t.me/Bdgofficialassitant_bot"
 };
 
 const GUIDES = [
-  { icon:"wingo",  key:"guide_wingo",  url:"https://9kclub.pages.dev/wingo.html", embed:true },
-  { icon:"player", key:"guide_player", url:"https://9kclub.pages.dev/guide-player.html" },
-  { icon:"agent",  key:"guide_agent",  url:"https://9kclub.pages.dev/guide-agent.html" },
-  { icon:"app",    key:"guide_app",    url:"https://9kclub.pages.dev/guide-app.html" },
-  { icon:"bonus",  key:"guide_bonus",  url:"https://9kclub.pages.dev/guide-bonus.html" },
-  { icon:"vip",    key:"guide_vip",    url:"https://9kclub.pages.dev/guide-vip.html" },
+  { icon:"wingo",  key:"guide_wingo",  url:"wingo.html",        embed:true },
+  { icon:"player", key:"guide_player", url:"guide-player.html" },
+  { icon:"agent",  key:"guide_agent",  url:"guide-agent.html" },
+  { icon:"app",    key:"guide_app",    url:"guide-app.html" },
 ];
 
 const CHANNELS = [
@@ -607,7 +605,7 @@ const CHANNELS = [
   { icon:"telegram",  name:"Telegram",  url:"https://t.me/",          color:"var(--tg)" },
 ];
 
-const SUPPORT_URL = "https://t.me/";
+const SUPPORT_URL = "https://t.me/Bdgofficialassitant_bot";
 
 /* ============================================================
    I18N
@@ -888,7 +886,7 @@ function renderGuides(){
     </a>`).join("");
 }
 
-const WG_URL = "https://9kclub.pages.dev/wingo.html?embed=1&theme=orange";
+const WG_URL = "wingo.html?embed=1&theme=gold";
 function wgFit(){ try{ const h=wgFrame.contentDocument.body.offsetHeight; if(h>100) wgFrame.style.height=h+"px"; }catch(_){} }
 function openWingo(scroll){
   const sec=document.getElementById("wgSect"), box=document.getElementById("wgBox");

@@ -6,6 +6,11 @@ images/rajaicon.png
 images/bdggame.jpg
 images/bdgwin.jpg
 
+# Secrets & runtime data
+.env
+tickets.json
+__pycache__/
+
 # OS & editor files
 .DS_Store
 Thumbs.db

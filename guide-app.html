@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(function(){
+  var isLocal = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || location.protocol === "file:";
+  if(!isLocal) return;
+  var origFetch = window.fetch;
+  window.fetch = function(input, init){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if(url.indexOf("/api/domains") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({
+        ok:true,
+        links:[
+          {domain:"bdg3.cc", url:"https://bdg3.cc//#/register?invitationCode=8143320885067"},
+          {domain:"bdgwin89.com", url:"https://bdgwin89.com/#/register?invitationCode=7516816233314"}
+        ]
+      }), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    if(url.indexOf("/api/content") !== -1){
+      return Promise.resolve(new Response(JSON.stringify({ok:false}), {status:200, headers:{"Content-Type":"application/json"}}));
+    }
+    return origFetch.apply(this, arguments);
+  };
+})();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>App Download · BDG</title>
+<link rel="icon" href="images/bdggame.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#F5811F; --brand-deep:#E1611A; --brand-bright:#FB9D2B;
+  --gold-1:#FFE39A; --gold-2:#FFC02E; --gold-3:#F59A15;
+  --surface:#FFFFFF; --surface-2:#FFF5EA; --ink:#3B2413; --ink-2:#8A6A4F;
+  --line:#F1DEC7; --page-max:480px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#EC7A1B}
+body.lang-hi{font-family:"Noto Sans Devanagari",system-ui,sans-serif}
+body.lang-hi h1,body.lang-hi h2,body.lang-hi .support span,body.lang-hi .back,body.lang-hi .dl-action,body.lang-hi .sec-h{font-family:"Noto Sans Devanagari",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:left}
+:focus-visible{outline:3px solid var(--gold-1);outline-offset:2px;border-radius:8px}
+
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#F79A3D 0%,#EC6E17 46%,#8f3a10 100%)}
+.bg::before,.bg::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.5}
+.bg::before{width:70vw;height:70vw;top:-20vw;left:-15vw;background:radial-gradient(circle,rgba(255,210,110,.9),transparent 60%);animation:d1 18s ease-in-out infinite}
+.bg::after{width:60vw;height:60vw;bottom:-15vw;right:-20vw;background:radial-gradient(circle,rgba(255,150,40,.8),transparent 60%);animation:d2 22s ease-in-out infinite}
+@keyframes d1{0%,100%{transform:translate(0,0)}50%{transform:translate(8vw,6vw)}}
+@keyframes d2{0%,100%{transform:translate(0,0)}50%{transform:translate(-7vw,-5vw)}}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(90,30,0,.35))}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--gold-1),var(--gold-3));box-shadow:0 0 10px rgba(255,192,46,.8)}
+.wrap{width:100%;max-width:var(--page-max);margin:0 auto;padding:0 14px calc(34px + env(safe-area-inset-bottom))}
+
+/* 顶栏（保留：返回 + logo + 语种切换） */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 2px;transition:padding .25s}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .25s;background:rgba(220,105,20,.82);backdrop-filter:blur(10px);box-shadow:0 6px 20px -8px rgba(90,30,0,.5)}
+.top.stuck::before{opacity:1}
+.top.stuck{padding:9px 12px;margin:0 -12px;max-width:none}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);padding:8px 13px;border-radius:999px;backdrop-filter:blur(4px);transition:transform .15s,background .15s}
+.back:hover{background:rgba(255,255,255,.28);transform:translateX(-2px)}.back:active{transform:scale(.96)}
+.back svg{width:15px;height:15px}
+.brand{margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:21px;
+  background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 50%,var(--gold-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(90,40,0,.45))}
+.brand img{height:30px;width:auto;display:none;filter:drop-shadow(0 1px 2px rgba(90,40,0,.4))}
+.brand #brandTxt{-webkit-text-fill-color:#fff!important;color:#fff!important;background:none!important;text-shadow:0 1px 3px rgba(90,30,0,.5)}
+.langtog{display:flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.34);border-radius:999px;padding:3px;backdrop-filter:blur(4px)}
+.langtog button{padding:5px 10px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;opacity:.8;transition:.15s}
+.langtog button.active{background:linear-gradient(180deg,var(--gold-1),var(--gold-2));color:#5a2c00;opacity:1}
+
+/* Hero */
+.hero{text-align:center;padding:16px 6px 6px}
+.hero-logo{width:88px;height:88px;border-radius:22px;margin:0 auto;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#FFFDF9,#FFEBC8);box-shadow:0 16px 34px -14px rgba(60,20,0,.6),inset 0 0 0 1px rgba(245,154,21,.2)}
+.hero-logo img{width:100%;height:100%;object-fit:contain;padding:14%}
+.hero-logo .fb{font-family:"Fredoka",sans-serif;font-weight:700;font-size:26px;background:linear-gradient(180deg,var(--gold-2),var(--gold-3));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1{margin-top:12px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:26px;color:#fff;text-shadow:0 3px 10px rgba(90,30,0,.4)}
+.hero-sub{margin-top:6px;color:rgba(255,255,255,.92);font-weight:700;font-size:13px;text-shadow:0 1px 4px rgba(90,30,0,.3)}
+.rating{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+.rating .stars{color:#FFD54A;letter-spacing:1px;font-size:13px;text-shadow:0 1px 2px rgba(90,30,0,.4)}
+.rating .rtxt{color:#fff;font-weight:800;font-size:12px}
+
+/* 卡片通用 */
+.card{background:rgba(255,255,255,.97);border-radius:18px;box-shadow:0 14px 30px -18px rgba(60,20,0,.6);backdrop-filter:blur(6px);margin-top:14px}
+
+/* 下载卡 */
+.dl{padding:16px}
+.dl-top{display:flex;align-items:center;gap:14px}
+.dl-ic{flex:0 0 auto;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff}
+.dl-ic svg{width:28px;height:28px}
+.dl-ic.and{background:linear-gradient(180deg,#5ac36a,#2ea043)}
+.dl-ic.ios{background:linear-gradient(180deg,#4a4f57,#22252b)}
+.dl-meta{flex:1;min-width:0}
+.dl-plat{font-family:"Fredoka",sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+.dl-name{font-weight:800;font-size:13.5px;color:var(--ink);margin-top:1px}
+.dl-info{color:var(--ink-2);font-weight:600;font-size:11.5px;margin-top:2px}
+.dl-action{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;
+  font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;color:#fff;padding:14px;border-radius:13px;
+  background:linear-gradient(180deg,#5ac36a,#2ea043);box-shadow:0 10px 22px -10px rgba(46,160,67,.9),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+.dl-action:hover{transform:translateY(-2px)}.dl-action:active{transform:translateY(1px)}
+.dl-action.disabled{background:var(--surface-2);color:var(--ink-2);box-shadow:none;border:1px solid var(--line);cursor:default}
+.dl-action svg{width:18px;height:18px}
+
+/* 分隔 */
+.sep{display:flex;align-items:center;gap:12px;margin:20px 4px 4px}
+.sep-line{flex:1;height:1px;background:rgba(255,255,255,.35)}
+.sep-txt{color:#fff;font-weight:800;font-size:12px;text-shadow:0 1px 3px rgba(90,30,0,.3)}
+
+/* iOS 步骤 */
+.ios-toggle{display:flex;align-items:center;gap:8px;margin-top:14px;justify-content:center;font-weight:800;font-size:13.5px;color:var(--gold-3);
+  background:var(--surface-2);border:1px solid var(--line);padding:11px;border-radius:12px}
+.ios-toggle svg{width:16px;height:16px}
+.ios-toggle .arr{margin-left:2px;transition:transform .3s}
+.ios-card.open .ios-toggle .arr{transform:rotate(180deg)}
+.guide-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.4,0,.2,1)}
+.ios-card.open .guide-wrap{grid-template-rows:1fr}
+.guide-in{overflow:hidden}
+.guide{margin-top:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.guide-head{display:flex;align-items:center;gap:8px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:13px;color:var(--ink);margin-bottom:10px}
+.ios-video{position:relative;width:100%;margin:0 0 12px;border-radius:12px;overflow:hidden;background:#1a1208;box-shadow:0 8px 20px -10px rgba(120,50,0,.5)}
+.ios-video video{display:block;width:100%;height:auto}
+.ios-video .vtag{position:absolute;top:8px;left:8px;z-index:2;font-weight:800;font-size:10px;letter-spacing:.3px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-3));padding:4px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(120,50,0,.35)}
+.guide-head svg{width:16px;height:16px;color:var(--gold-3)}
+.srow{display:flex;gap:11px;padding:8px 0}
+.srow+.srow{border-top:1px dashed var(--line)}
+.sn{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-family:"Fredoka",sans-serif;font-weight:700;font-size:12px;color:#5a2c00;background:linear-gradient(180deg,var(--gold-1),var(--gold-2))}
+.stxt{font-weight:700;font-size:13px;color:var(--ink);line-height:1.45}
+.stxt b{font-weight:800}
+.ssub{color:var(--ink-2);font-weight:600;font-size:11.5px;margin-top:3px}
+.urlrow{display:flex;align-items:center;gap:7px;margin-top:6px}
+.urlchip{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--gold-3);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-weight:700}
+.copybtn{flex-shrink:0;display:flex;align-items:center;gap:4px;background:linear-gradient(180deg,var(--brand-bright),var(--brand-deep));color:#fff;border-radius:8px;padding:6px 11px;font-size:11.5px;font-weight:800}
+.copybtn svg{width:13px;height:13px}
+
+/* 特性 */
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.feat{background:rgba(255,255,255,.97);border-radius:15px;padding:15px 13px;box-shadow:0 12px 26px -20px rgba(60,20,0,.6);transition:transform .14s}
+.feat:hover{transform:translateY(-3px)}
+.feat .ico{font-size:22px;line-height:1}
+.feat-l{font-family:"Fredoka",sans-serif;font-weight:700;font-size:13.5px;color:var(--ink);margin-top:8px}
+.feat-d{color:var(--ink-2);font-weight:600;font-size:11.5px;margin-top:2px;line-height:1.4}
+
+/* 区标题 */
+.sec-h{display:flex;align-items:center;gap:8px;color:#fff;margin:24px 4px 12px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:17px;text-shadow:0 1px 4px rgba(90,30,0,.3)}
+.sec-h .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(180deg,var(--gold-1),var(--gold-3));box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+
+/* 截图轮播 */
+.ss-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ss-scroll::-webkit-scrollbar{display:none}
+.ss-card{flex:0 0 auto;width:150px;scroll-snap-align:center}
+.ss-img{width:150px;height:280px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#3a1a06,#170a02);display:grid;place-items:center;box-shadow:0 14px 30px -16px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1)}
+.ss-img img{width:100%;height:100%;object-fit:cover}
+.ss-ph{color:rgba(255,220,160,.7);text-align:center;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px}
+.ss-ph svg{width:30px;height:30px;opacity:.7}
+.ss-label{text-align:center;color:#fff;font-weight:800;font-size:12px;margin-top:8px;text-shadow:0 1px 3px rgba(90,30,0,.3)}
+.ss-dots{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.ss-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:.2s;cursor:pointer}
+.ss-dot.active{background:#fff;width:18px;border-radius:4px}
+
+/* 评价 */
+.rev-score{display:flex;gap:16px;align-items:center;padding:16px}
+.big-score{font-family:"Fredoka",sans-serif;font-weight:700;font-size:40px;color:var(--ink);line-height:1}
+.score-stars{color:#FFC02E;font-size:13px;letter-spacing:1px}
+.score-total{color:var(--ink-2);font-weight:700;font-size:11px;margin-top:2px}
+.bars{flex:1;display:flex;flex-direction:column;gap:4px}
+.bar-row{display:flex;align-items:center;gap:7px}
+.bar-label{color:var(--ink-2);font-weight:700;font-size:10px;width:8px}
+.bar-track{flex:1;height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--gold-2),var(--gold-3));border-radius:3px}
+.bar-count{color:var(--ink-2);font-weight:700;font-size:10px;width:30px;text-align:right}
+.rev-scroll{display:flex;gap:12px;overflow-x:auto;margin-top:14px;padding:2px 0 6px;scrollbar-width:none}
+.rev-scroll::-webkit-scrollbar{display:none}
+.rev-item{flex:0 0 auto;width:270px;background:rgba(255,255,255,.97);border-radius:15px;padding:14px;box-shadow:0 12px 26px -20px rgba(60,20,0,.6)}
+.rev-top{display:flex;align-items:center;gap:10px}
+.avatar{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.rev-name{font-weight:800;font-size:13px;color:var(--ink)}
+.rev-loc{color:var(--ink-2);font-weight:600;font-size:11px}
+.rev-stars{color:#FFC02E;font-size:11px;margin-left:auto}
+.rev-body{color:var(--ink-2);font-weight:600;font-size:12.5px;line-height:1.55;margin-top:9px}
+.rev-tag{display:inline-flex;align-items:center;gap:5px;margin-top:9px;color:#1f8f56;font-weight:800;font-size:10.5px;background:#E9F8EF;padding:3px 9px;border-radius:999px}
+.rev-tag svg{width:12px;height:12px}
+.rev-date{color:var(--ink-2);font-weight:600;font-size:10.5px;margin-top:7px;opacity:.7}
+
+/* 客服 CTA */
+.support{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:24px;font-family:"Fredoka",sans-serif;font-weight:700;font-size:18px;color:#5a2c00;padding:17px;border-radius:17px;overflow:hidden;background:linear-gradient(180deg,var(--gold-1),var(--gold-2) 55%,var(--gold-3));box-shadow:0 16px 30px -10px rgba(240,150,10,1),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s}
+.support:hover{transform:translateY(-2px)}.support:active{transform:translateY(1px)}
+.support svg{width:22px;height:22px}
+.support .glow{position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:shine 3s ease 1.2s infinite}
+@keyframes shine{to{left:130%}}
+.foot{margin-top:16px;text-align:center;color:rgba(255,255,255,.75);font-size:11.5px;font-weight:600}
+
+/* 灯箱 */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.85);display:none;place-items:center;padding:24px}
+.lightbox.show{display:grid}
+.lightbox img{max-width:100%;max-height:100%;border-radius:12px}
+
+.ripple{position:relative;overflow:hidden}
+.ripple .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:translate(-50%,-50%) scale(0);animation:rp .6s ease-out;pointer-events:none}
+@keyframes rp{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#2b1708;color:#fff;font-weight:700;font-size:13px;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:210}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="bdg-black-gold-theme">
+:root{
+  --brand:#F7BE45!important; --brand-deep:#C98212!important; --brand-bright:#FFE28A!important;
+  --gold-1:#FFF0B8!important; --gold-2:#F7BE45!important; --gold-3:#D88C16!important;
+  --surface:#1A1713!important; --surface-2:#252019!important; --ink:#FFF6E0!important; --ink-2:#C4B08A!important;
+  --line:rgba(247,190,69,.18)!important; --ok:#27C46E!important; --ok-bg:rgba(31,168,92,.16)!important;
+}
+body{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+  background-attachment:fixed!important;
+  color:#FFF6E0!important;
+}
+.bg{
+  background:radial-gradient(80% 45% at 50% 0%, rgba(247,190,69,.14), transparent 70%),
+    linear-gradient(180deg, #0A0A0C 0%, #040406 100%)!important;
+}
+.bg::before{background:radial-gradient(circle,rgba(247,190,69,.22),transparent 60%)!important;opacity:.45!important}
+.bg::after{background:radial-gradient(circle,rgba(216,140,22,.18),transparent 60%)!important;opacity:.4!important}
+.vignette{background:radial-gradient(120% 80% at 50% 30%,transparent 55%,rgba(0,0,0,.55))!important}
+.top::before{background:rgba(16,14,11,.88)!important;box-shadow:0 6px 20px -8px rgba(0,0,0,.85)!important;border-bottom:1px solid rgba(247,190,69,.18)!important}
+.back{color:#FFF0B8!important;background:rgba(247,190,69,.12)!important;border:1px solid rgba(247,190,69,.32)!important}
+.back:hover{background:rgba(247,190,69,.24)!important}
+.brand #brandTxt{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:#F7BE45!important;
+  text-shadow:none!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.75))!important;
+}
+.langtog{background:rgba(255,255,255,.07)!important;border:1px solid rgba(247,190,69,.32)!important}
+.langtog button{color:#C4B08A!important}
+.langtog button.active{background:linear-gradient(180deg,#FFF0B8,#F7BE45)!important;color:#261600!important}
+.hero h1{color:#FFF6E0!important;text-shadow:0 3px 10px rgba(0,0,0,.6)!important}
+.hero h1 b,.hero p b{color:#FFE28A!important}
+.hero p{color:#C4B08A!important}
+.sec-h{color:#FFF0B8!important;text-shadow:none!important}
+.sec-h .dot{box-shadow:0 0 0 4px rgba(247,190,69,.18)!important}
+.sec-sub{color:#C4B08A!important}
+.card,.topic,.faq-item,.step,.panel,.box,.tier,.rule-card,.os-card,.tip,.callout,.cta-card,.table-wrap,.tab-bar,.tabs{
+  background:#1A1713!important;color:#FFF6E0!important;
+  border-color:rgba(247,190,69,.18)!important;
+  box-shadow:0 14px 30px -18px rgba(0,0,0,.85), inset 0 0 0 1px rgba(247,190,69,.16)!important;
+}
+.topic-head,.t-head,.faq-q,.step-head,.tier-head{color:#FFF6E0!important}
+.t-ic,.step-num,.step-n,.badge,.num-badge,.ic-box{
+  background:linear-gradient(180deg,#302514,#22190C)!important;
+  color:#F7BE45!important;border:1px solid rgba(247,190,69,.28)!important;
+}
+.chip,.cta-btn,.btn-primary,.go-btn,.dl-btn,.tab.active,.os-tab.active,.mode-btn.active{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;border-color:transparent!important;
+}
+.tab,.os-tab,.mode-btn,.btn-ghost,.copy-btn{
+  background:#252019!important;color:#C4B08A!important;border:1px solid rgba(247,190,69,.22)!important;
+}
+.support{
+  background:linear-gradient(180deg,#FFF0B8,#F7BE45 55%,#D88C16)!important;
+  color:#261600!important;box-shadow:0 14px 30px -10px rgba(0,0,0,.85)!important;
+}
+.note,.warn,.info-box,.hint,.sub-box,.example,.code-box{
+  background:#252019!important;border-color:rgba(247,190,69,.22)!important;color:#C4B08A!important;
+}
+.note b,.warn b,.info-box b,.hint b,.card b,.topic b,.step b,.faq-a b{color:#FFF0B8!important}
+table th{background:#252019!important;color:#FFF0B8!important;border-color:rgba(247,190,69,.18)!important}
+table td{color:#C4B08A!important;border-color:rgba(247,190,69,.14)!important}
+.foot,.footer,.footer-text{color:rgba(255,246,224,.65)!important}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="vignette"></div>
+<div class="progress" id="progress"></div>
+
+<div class="wrap">
+  <!-- 顶栏（保留） -->
+  <header class="top" id="top">
+    <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="back" data-en="Back" data-hi="वापस" style="background:none;border:0;padding:0;backdrop-filter:none">Back</span></a>
+    <div class="brand"><img id="brandImg" alt="BDG"><span id="brandTxt">BDG</span></div>
+    <div class="langtog" id="langtog"><button data-lang="en" class="active">EN</button><button data-lang="hi">हिं</button></div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-logo"><img id="heroLogo" alt="BDG"><span class="fb" id="heroFb" style="display:none">9K</span></div>
+    <h1 data-en="BDG App" data-hi="BDG ऐप">BDG App</h1>
+    <p class="hero-sub" data-en="Win Daily · Fast Withdrawal · Safe &amp; Secure" data-hi="रोज़ जीतें · तेज़ निकासी · सुरक्षित">Win Daily · Fast Withdrawal · Safe &amp; Secure</p>
+    <div class="rating"><span class="stars">★★★★★</span><span class="rtxt" data-en="4.9 · 50k+ Downloads" data-hi="4.9 · 50k+ डाउनलोड">4.9 · 50k+ Downloads</span></div>
+  </section>
+
+  <!-- Android -->
+  <div class="card dl">
+    <div class="dl-top">
+      <div class="dl-ic and"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18a1 1 0 0 0 1 1h1v3.5a1.5 1.5 0 0 0 3 0V19h2v3.5a1.5 1.5 0 0 0 3 0V19h1a1 1 0 0 0 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v6a1.5 1.5 0 0 0 3 0v-6A1.5 1.5 0 0 0 3.5 8m17 0A1.5 1.5 0 0 0 19 9.5v6a1.5 1.5 0 0 0 3 0v-6A1.5 1.5 0 0 0 20.5 8M15.5 3.6l1.3-1.9a.4.4 0 1 0-.66-.45L14.8 3.2a6.9 6.9 0 0 0-5.6 0L7.86 1.25a.4.4 0 1 0-.66.45L8.5 3.6A5.9 5.9 0 0 0 6 7h12a5.9 5.9 0 0 0-2.5-3.4M9.5 5.6a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3m5 0a.65.65 0 1 1 0-1.3.65.65 0 0 1 0 1.3"/></svg></div>
+      <div class="dl-meta">
+        <p class="dl-plat">Android</p>
+        <p class="dl-name" data-en="Download APK" data-hi="APK डाउनलोड करें">Download APK</p>
+        <p class="dl-info" id="verInfo">v1.0 · Android 5.0+</p>
+      </div>
+    </div>
+    <a id="apkBtn" class="dl-action ripple" data-en="⬇ Download Now" data-hi="⬇ अभी डाउनलोड करें" target="_blank" rel="noopener">⬇ Download Now</a>
+  </div>
+
+  <div class="sep"><div class="sep-line"></div><span class="sep-txt" data-en="iPhone / iPad Users" data-hi="iPhone / iPad यूज़र">iPhone / iPad Users</span><div class="sep-line"></div></div>
+
+  <!-- iOS -->
+  <div class="card dl ios-card" id="iosCard">
+    <div class="dl-top">
+      <div class="dl-ic ios"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1 2.8-2.1c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9M14.2 5.6c.6-.8 1-1.9.9-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-.9 2.9 1 .1 2.1-.5 2.7-1.3"/></svg></div>
+      <div class="dl-meta">
+        <p class="dl-plat">iPhone / iPad</p>
+        <p class="dl-name" data-en="Add to Home Screen" data-hi="होम स्क्रीन पर जोड़ें">Add to Home Screen</p>
+        <p class="dl-info" data-en="No App Store needed · Instant access" data-hi="App Store की ज़रूरत नहीं · तुरंत एक्सेस">No App Store needed · Instant access</p>
+      </div>
+    </div>
+    <button class="ios-toggle" id="iosBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span data-en="View Install Steps" data-hi="इंस्टॉल स्टेप्स देखें">View Install Steps</span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="guide-wrap"><div class="guide-in"><div class="guide">
+      <div class="guide-head"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.9c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1 2.8-2.1c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.9"/></svg><span data-en="iOS Install Guide" data-hi="iOS इंस्टॉल गाइड">iOS Install Guide</span></div>
+      <div class="ios-video">
+        <span class="vtag" data-en="DEMO" data-hi="डेमो">DEMO</span>
+        <video src="videos/ios-bookmark.mp4" muted autoplay loop playsinline controls preload="metadata"></video>
+      </div>
+      <div class="srow"><div class="sn">1</div><div style="flex:1">
+        <p class="stxt" data-en="Copy the link below, then open <b>Safari</b> and paste it" data-hi="नीचे दिया लिंक कॉपी करें, फिर <b>Safari</b> में खोलें">Copy the link below, then open <b>Safari</b> and paste it</p>
+        <div class="urlrow"><span class="urlchip" id="urlChip">https://bdg3.cc</span>
+          <button class="copybtn ripple" id="copyBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span id="copyTxt" data-en="Copy" data-hi="कॉपी">Copy</span></button>
+        </div>
+        <p class="ssub" data-en="Do NOT open in Chrome / Firefox" data-hi="Chrome / Firefox में न खोलें">Do NOT open in Chrome / Firefox</p>
+      </div></div>
+      <div class="srow"><div class="sn">2</div><div><p class="stxt" data-en="Tap the <b>Share</b> button at the bottom" data-hi="नीचे <b>Share</b> बटन दबाएं">Tap the <b>Share</b> button at the bottom</p><p class="ssub" data-en="Box-with-arrow icon in the toolbar" data-hi="टूलबार में बॉक्स-एरो आइकन">Box-with-arrow icon in the toolbar</p></div></div>
+      <div class="srow"><div class="sn">3</div><div><p class="stxt" data-en='Select <b>"Add to Home Screen"</b>' data-hi='<b>"Add to Home Screen"</b> चुनें'>Select <b>"Add to Home Screen"</b></p><p class="ssub" data-en="Scroll down in the share menu" data-hi="शेयर मेनू में नीचे स्क्रॉल करें">Scroll down in the share menu</p></div></div>
+      <div class="srow"><div class="sn">4</div><div><p class="stxt" data-en='Tap <b>"Add"</b> at top right — done!' data-hi='ऊपर दाईं ओर <b>"Add"</b> दबाएं — हो गया!'>Tap <b>"Add"</b> at top right — done!</p><p class="ssub" data-en="The BDG icon appears on your home screen" data-hi="BDG आइकन होम स्क्रीन पर आ जाएगा">The BDG icon appears on your home screen</p></div></div>
+    </div></div></div>
+  </div>
+
+  <!-- 特性 -->
+  <div class="feats">
+    <div class="feat"><div class="ico">🏆</div><p class="feat-l" data-en="Daily Bonus" data-hi="रोज़ बोनस">Daily Bonus</p><p class="feat-d" data-en="Check-in rewards every day" data-hi="हर दिन चेक-इन इनाम">Check-in rewards every day</p></div>
+    <div class="feat"><div class="ico">🛡️</div><p class="feat-l" data-en="Safe &amp; Secure" data-hi="सुरक्षित">Safe &amp; Secure</p><p class="feat-d" data-en="Fast withdrawal guaranteed" data-hi="तेज़ निकासी की गारंटी">Fast withdrawal guaranteed</p></div>
+    <div class="feat"><div class="ico">📱</div><p class="feat-l" data-en="Smooth UI" data-hi="स्मूथ UI">Smooth UI</p><p class="feat-d" data-en="Native-like, zero lag" data-hi="देशी अनुभव, कोई रुकावट नहीं">Native-like, zero lag</p></div>
+    <div class="feat"><div class="ico">🎧</div><p class="feat-l" data-en="24/7 Support" data-hi="24/7 सहायता">24/7 Support</p><p class="feat-d" data-en="Always online, fast reply" data-hi="हमेशा ऑनलाइन, तुरंत जवाब">Always online, fast reply</p></div>
+  </div>
+
+  <!-- 截图 -->
+  <div class="sec-h"><span class="dot"></span><span data-en="App Screenshots" data-hi="ऐप स्क्रीनशॉट">App Screenshots</span></div>
+  <div class="ss-scroll" id="ssScroll"></div>
+  <div class="ss-dots" id="ssDots"></div>
+
+  <!-- 评价 -->
+  <div class="sec-h"><span class="dot"></span><span data-en="User Reviews" data-hi="यूज़र समीक्षाएं">User Reviews</span></div>
+  <div class="card rev-score">
+    <div style="text-align:center">
+      <div class="big-score">4.9</div>
+      <div class="score-stars">★★★★★</div>
+      <div class="score-total" data-en="out of 5" data-hi="5 में से">out of 5</div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span class="bar-label">5</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span class="bar-count">2341</span></div>
+      <div class="bar-row"><span class="bar-label">4</span><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div><span class="bar-count">238</span></div>
+      <div class="bar-row"><span class="bar-label">3</span><div class="bar-track"><div class="bar-fill" style="width:2%;opacity:.6"></div></div><span class="bar-count">52</span></div>
+      <div class="bar-row"><span class="bar-label">2</span><div class="bar-track"><div class="bar-fill" style="width:1%;opacity:.4"></div></div><span class="bar-count">19</span></div>
+      <div class="bar-row"><span class="bar-label">1</span><div class="bar-track"><div class="bar-fill" style="width:.5%;opacity:.3"></div></div><span class="bar-count">8</span></div>
+    </div>
+  </div>
+  <div class="rev-scroll" id="revScroll"></div>
+
+  <!-- 客服 CTA -->
+  <a class="support ripple" id="supportBtn" href="#" target="_blank" rel="noopener">
+    <span class="glow"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.6"/><rect x="17.5" y="13" width="4" height="6" rx="1.6"/><path d="M20 19a5 5 0 0 1-5 4h-2"/></svg>
+    <span data-en="24/7 Live Support" data-hi="24/7 लाइव सहायता">24/7 Live Support</span>
+  </a>
+  <div class="foot">© <span id="year"></span> BDG · Official</div>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   配置（改这里）
+   ============================================================ */
+const LOGO_URL   = "";   // 顶栏 logo（宽版）
+const HERO_ICON  = "https://BDG.pages.dev/images/BDGicon.png"; // Hero 顶部 app 方形图标
+const APK_URL    = "https://apk.aarhomufo71.com/4Gke3pg9v/BDG_1198_1221.apk"; // 安卓 APK 下载链接
+const APP_VERSION= "v1.0 · Android 5.0+";                  // 版本信息
+const COPY_URL   = "https://BDG.pro";                   // iOS 步骤里复制的网址
+const SUPPORT_FALLBACK = "https://t.me/wwwBDGbot";
+
+// 截图（图片留空=占位框；有图填 src）
+const SHOTS = [
+  { label:{en:"Home",hi:"होम"}, src:"/images/app-home.jpg" },
+  { label:{en:"Promotions",hi:"प्रमोशन"}, src:"/images/app-promotions.jpg" },
+  { label:{en:"Invitation Wheel",hi:"इनवाइट व्हील"}, src:"/images/app-invitation-wheel.jpg" },
+  { label:{en:"Deposit Wheel",hi:"डिपॉज़िट व्हील"}, src:"/images/app-deposit-wheel.jpg" },
+];
+
+// 用户评价（可自由增删/改文案）
+const REVIEWS = [
+  { name:"Karan Mehta", loc:"Pune, Maharashtra", ini:"Ka", av:"#4F8EF7", date:"Jun 21, 2026",
+    body:{en:"Signed up and got my first bonus within minutes. The app feels premium and never freezes. BDG is my go-to now.",hi:"साइन अप किया और मिनटों में पहला बोनस मिल गया। ऐप प्रीमियम लगता है और कभी हैंग नहीं होता। अब BDG मेरी पहली पसंद है।"} },
+  { name:"Fatima Sheikh", loc:"Hyderabad, Telangana", ini:"Fa", av:"#E85FBB", date:"Jun 19, 2026",
+    body:{en:"Added it to my iPhone home screen in seconds — opens like a real app, no App Store hassle. Love how clean it looks.",hi:"कुछ ही सेकंड में iPhone होम स्क्रीन पर जोड़ लिया — असली ऐप की तरह खुलता है, App Store का झंझट नहीं। लुक बहुत साफ है।"} },
+  { name:"Ravi Teja", loc:"Vijayawada, Andhra Pradesh", ini:"Rt", av:"#4FD1A5", date:"Jun 17, 2026",
+    body:{en:"Deposit and withdrawal both instant via UPI. Requested a payout at night and it landed in a few minutes. Trustworthy.",hi:"UPI से जमा और निकासी दोनों तुरंत। रात को निकासी माँगी और कुछ ही मिनटों में आ गई। भरोसेमंद है।"} },
+  { name:"Neha Bansal", loc:"Indore, Madhya Pradesh", ini:"Nb", av:"#F7C14F", date:"Jun 15, 2026",
+    body:{en:"The daily check-in and lucky spin keep me coming back. Support replied on Telegram in under two minutes. Impressed!",hi:"डेली चेक-इन और लकी स्पिन की वजह से रोज़ आती हूँ। सपोर्ट ने टेलीग्राम पर दो मिनट में जवाब दिया। कमाल!"} },
+  { name:"Arjun Reddy", loc:"Bengaluru, Karnataka", ini:"Ar", av:"#B87BF7", date:"Jun 12, 2026",
+    body:{en:"Switched from another app and the difference is huge — faster loading, cleaner design, zero crashes. Told my whole group.",hi:"दूसरे ऐप से बदला और फर्क साफ दिखा — तेज़ लोडिंग, बेहतर डिज़ाइन, कोई क्रैश नहीं। पूरे ग्रुप को बता दिया।"} },
+  { name:"Simran Kaur", loc:"Ludhiana, Punjab", ini:"Sk", av:"#3DD9EB", date:"Jun 9, 2026",
+    body:{en:"Was unsure at first, but registration was simple and my invite code worked right away. Smooth experience end to end.",hi:"पहले थोड़ा संकोच था, पर रजिस्ट्रेशन आसान था और मेरा इनवाइट कोड तुरंत चल गया। पूरा अनुभव स्मूथ रहा।"} },
+];
+
+/* ============================================================
+   通用逻辑
+   ============================================================ */
+const API_BASE="";
+let lang="en";
+try{ const s=localStorage.getItem("dw_lang"); if(s==="en"||s==="hi") lang=s; }catch(_){}
+const pick=o=>(o?(o[lang]??o.en??""):"");
+const esc=v=>String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("verInfo").textContent=APP_VERSION;
+document.getElementById("urlChip").textContent=COPY_URL;
+
+// logo（顶栏 + hero，带文字兜底）
+(function(){ 
+  const bi=document.getElementById("brandImg"),bt=document.getElementById("brandTxt");
+  bi.onload=()=>{bi.style.display="block";bt.style.display="none";}; bi.onerror=()=>{bi.style.display="none";}; bi.src=LOGO_URL;
+  const hl=document.getElementById("heroLogo"),hf=document.getElementById("heroFb");
+  hl.onload=()=>{hf.style.display="none";}; hl.onerror=()=>{hl.style.display="none";hf.style.display="block";}; hl.src=HERO_ICON;
+})();
+
+// 安卓按钮
+(function(){ const b=document.getElementById("apkBtn");
+  if(APK_URL){ b.href=APK_URL; }
+  else{ b.classList.add("disabled"); b.removeAttribute("target"); b.setAttribute("data-en","Coming soon"); b.setAttribute("data-hi","जल्द आ रहा है"); }
+})();
+
+// 截图
+function renderShots(){
+  document.getElementById("ssScroll").innerHTML = SHOTS.map((s,i)=>`
+    <div class="ss-card" data-idx="${i}">
+      <div class="ss-img" ${s.src?`data-full="${esc(s.src)}"`:""}>
+        ${ s.src ? `<img src="${esc(s.src)}" alt="${esc(pick(s.label))}" loading="lazy">`
+                 : `<div class="ss-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-4 4"/></svg>${esc(pick(s.label))}</div>` }
+      </div>
+      <div class="ss-label">${esc(pick(s.label))}</div>
+    </div>`).join("");
+  document.getElementById("ssDots").innerHTML = SHOTS.map((_,i)=>`<div class="ss-dot${i===0?" active":""}" data-dot="${i}"></div>`).join("");
+}
+// 评价
+function renderReviews(){
+  document.getElementById("revScroll").innerHTML = REVIEWS.map(r=>`
+    <div class="rev-item">
+      <div class="rev-top"><div class="avatar" style="background:${esc(r.av)}">${esc(r.ini)}</div>
+        <div style="flex:1"><p class="rev-name">${esc(r.name)}</p><p class="rev-loc">${esc(r.loc)}</p></div>
+        <div class="rev-stars">★★★★★</div></div>
+      <p class="rev-body">${esc(pick(r.body))}</p>
+      <span class="rev-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-en="Verified Download" data-hi="सत्यापित डाउनलोड">Verified Download</span></span>
+      <p class="rev-date">${esc(r.date)}</p>
+    </div>`).join("");
+  // 评价里也有 data-en 需要应用一次
+  applyStatic(document.getElementById("revScroll"));
+}
+
+// data-en/data-hi 文本应用
+function applyStatic(root){
+  (root||document).querySelectorAll("[data-en]").forEach(el=>{
+    const v=(lang==="hi"?el.getAttribute("data-hi"):el.getAttribute("data-en"))||el.getAttribute("data-en");
+    el.innerHTML=v;
+  });
+}
+function setLang(l){
+  lang=l; try{ localStorage.setItem("dw_lang",l); }catch(_){}
+  document.documentElement.lang=l;
+  document.body.classList.toggle("lang-hi",l==="hi");
+  document.querySelectorAll("#langtog button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
+  applyStatic(); renderShots(); renderReviews();
+}
+document.getElementById("langtog").addEventListener("click",e=>{const b=e.target.closest("button[data-lang]"); if(b) setLang(b.dataset.lang);});
+
+// iOS 折叠
+document.getElementById("iosBtn").addEventListener("click",()=>document.getElementById("iosCard").classList.toggle("open"));
+
+// 复制链接
+let tT;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("show"),1600);}
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  try{ await navigator.clipboard.writeText(COPY_URL); }catch(_){ const ta=document.createElement("textarea");ta.value=COPY_URL;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove(); }
+  toast(lang==="hi"?"लिंक कॉपी हो गया":"Link copied");
+});
+
+// 截图：点击放大 + 圆点
+document.getElementById("ssScroll").addEventListener("click",e=>{
+  const img=e.target.closest(".ss-img"); const full=img&&img.getAttribute("data-full");
+  if(full){ document.getElementById("lightboxImg").src=full; document.getElementById("lightbox").classList.add("show"); }
+});
+document.getElementById("lightbox").addEventListener("click",()=>document.getElementById("lightbox").classList.remove("show"));
+document.getElementById("ssDots").addEventListener("click",e=>{
+  const d=e.target.closest("[data-dot]"); if(!d) return;
+  const cards=document.querySelectorAll("#ssScroll .ss-card"); const t=cards[+d.dataset.dot]; if(t) t.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+});
+document.getElementById("ssScroll").addEventListener("scroll",()=>{
+  const sc=document.getElementById("ssScroll"); const cards=[...sc.querySelectorAll(".ss-card")];
+  const mid=sc.scrollLeft+sc.clientWidth/2; let idx=0,best=1e9;
+  cards.forEach((c,i)=>{const cc=c.offsetLeft+c.offsetWidth/2;const dd=Math.abs(cc-mid);if(dd<best){best=dd;idx=i;}});
+  document.querySelectorAll("#ssDots .ss-dot").forEach((d,i)=>d.classList.toggle("active",i===idx));
+},{passive:true});
+
+// 客服链接（读后台，兜底 wwwBDGbot）
+(async()=>{ let href=SUPPORT_FALLBACK;
+  try{ const r=await fetch(API_BASE+"/api/content",{cache:"no-store"});const d=await r.json();if(d&&d.ok&&d.support)href=d.support; }catch(_){}
+  document.getElementById("supportBtn").href=href;
+})();
+
+// 滚动进度 + 顶栏凝固
+const prog=document.getElementById("progress"),topBar=document.getElementById("top");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%";topBar.classList.toggle("stuck",h.scrollTop>8);},{passive:true});
+// 涟漪
+addEventListener("pointerdown",e=>{const el=e.target.closest(".ripple");if(!el)return;const r=el.getBoundingClientRect(),rp=document.createElement("span");rp.className="rp";const s=Math.max(r.width,r.height)*2;rp.style.width=rp.style.height=s+"px";rp.style.left=(e.clientX-r.left)+"px";rp.style.top=(e.clientY-r.top)+"px";el.appendChild(rp);setTimeout(()=>rp.remove(),600);});
+
+setLang(lang);
+</script>
+<!-- 🎄 圣诞装饰（全站通用：描边+彩灯+挂饰+飘雪+Logo帽+角落树） -->
+<style>
+.xmas-snow{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.xmas-snow i{position:absolute;top:-24px;color:#fff;opacity:.85;text-shadow:0 1px 3px rgba(80,30,0,.18);animation:xsnow linear infinite;will-change:transform}
+@keyframes xsnow{0%{transform:translateY(-24px) rotate(0)}100%{transform:translateY(104vh) rotate(360deg)}}
+.xmas-edge{position:fixed;top:0;left:0;right:0;height:6px;z-index:88;pointer-events:none;background:repeating-linear-gradient(45deg,#d82a24 0 14px,#fff 14px 28px,#1a8a42 28px 42px,#fff 42px 56px);box-shadow:0 1px 4px rgba(80,30,0,.3)}
+.xmas-lights{position:fixed;top:6px;left:0;right:0;height:16px;z-index:86;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start}
+.xmas-lights s{position:relative;width:9px;height:9px;border-radius:50%;margin-top:4px;animation:xglow 1.8s ease-in-out infinite}
+.xmas-lights s::before{content:"";position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:3px;height:4px;background:#6a4a2a;border-radius:1px}
+@keyframes xglow{0%,100%{opacity:.45;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.xmas-orn{position:fixed;top:8px;right:16px;z-index:75;pointer-events:none;display:flex;gap:17px}
+.xmas-orn b{position:relative;display:block;width:2px;background:rgba(255,255,255,.65);transform-origin:top center;animation:xsway 3.4s ease-in-out infinite}
+.xmas-orn b:nth-child(1){height:26px}
+.xmas-orn b:nth-child(2){height:44px;animation-delay:.6s}
+.xmas-orn b:nth-child(3){height:34px;animation-delay:1.1s}
+.xmas-orn b::after{content:"";position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);width:16px;height:16px;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 2px 3px rgba(255,255,255,.55)}
+.xmas-orn b:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#ff7a6f,#c41e16)}
+.xmas-orn b:nth-child(2)::after{background:radial-gradient(circle at 35% 30%,#86e09a,#1a8a42)}
+.xmas-orn b:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#ffe39a,#f0a30f)}
+@keyframes xsway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.xmas-hat{position:absolute;top:-13px;left:-11px;width:30px;height:auto;transform:rotate(-16deg);pointer-events:none;z-index:6;filter:drop-shadow(0 1px 2px rgba(0,0,0,.28))}
+.xmas-corner{position:fixed;left:10px;bottom:10px;z-index:75;pointer-events:none;display:flex;gap:2px;align-items:flex-end;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.xmas-corner span{line-height:1;animation:xbob 3s ease-in-out infinite}
+.xmas-corner span:nth-child(1){font-size:32px}
+.xmas-corner span:nth-child(2){font-size:22px;animation-delay:.8s}
+@keyframes xbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow,.xmas-orn b,.xmas-lights s,.xmas-corner span{animation:none}}
+</style>
+<div class="xmas-edge" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<div class="xmas-orn" aria-hidden="true"><b></b><b></b><b></b></div>
+<div class="xmas-snow" aria-hidden="true" id="xmasSnow"></div>
+<div class="xmas-corner" aria-hidden="true"><span>🎄</span><span>🎁</span></div>
+<script>(function(){
+  var n=document.getElementById("xmasSnow");
+  if(n){var N=window.innerWidth<520?20:30,g="❄❅❆·";for(var i=0;i<N;i++){var s=document.createElement("i");s.textContent=g[i%g.length];s.style.left=(Math.random()*100).toFixed(2)+"vw";s.style.fontSize=(Math.random()*13+7).toFixed(1)+"px";s.style.animationDuration=(Math.random()*7+6).toFixed(1)+"s";s.style.animationDelay=(-Math.random()*10).toFixed(1)+"s";s.style.opacity=(Math.random()*.5+.4).toFixed(2);n.appendChild(s);}}
+  var lw=document.getElementById("xmasLights");
+  if(lw){var cols=["#ff5a4f","#ffd23e","#54c96a","#59a8ff","#ff8ad1"],L=window.innerWidth<520?12:18;for(var k=0;k<L;k++){var b=document.createElement("s");var c=cols[k%cols.length];b.style.background="radial-gradient(circle at 35% 30%,#fff6,"+c+")";b.style.boxShadow="0 0 8px "+c;b.style.animationDelay=(-(k%5)*0.3).toFixed(2)+"s";lw.appendChild(b);}}
+  var box=document.querySelector(".logo-box, .brand, .logo");
+  if(box){if(getComputedStyle(box).position==="static")box.style.position="relative";
+    var hat=document.createElement("span");hat.className="xmas-hat";hat.setAttribute("aria-hidden","true");
+    hat.innerHTML='<svg viewBox="0 0 64 56" width="30" height="26"><path d="M10 46 C12 24 34 10 55 15 C50 32 33 46 15 50 Z" fill="#D82A24"/><path d="M6 45 q16 -8 30 5 q-16 9 -31 3 Z" fill="#fff"/><circle cx="56" cy="14" r="7.5" fill="#fff"/></svg>';
+    box.appendChild(hat);}
+})();</script>
+</body>
+</html>
