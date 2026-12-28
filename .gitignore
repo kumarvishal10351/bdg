@@ -6,6 +6,11 @@ images/rajaicon.png
 images/bdggame.jpg
 images/bdgwin.jpg
 
+# Removed Mystery Bonus & VIP Club pages/assets
+guide-bonus.html
+guide-vip.html
+images/bonus*
+
 # Secrets & runtime data
 .env
 tickets.json
