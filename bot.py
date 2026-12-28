@@ -1,13 +1,12 @@
 import html
+import http.client
 import json
 import os
 import random
 import re
 import string
+import threading
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 
 
 def load_env(path=".env"):
@@ -27,39 +26,65 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
 if not BOT_TOKEN:
     raise SystemExit("BOT_TOKEN is missing. Set it in .env or environment variables.")
 
-API_BASE = f"https://api.telegram.org/bot{BOT_TOKEN}"
 ADMIN_CHAT_ID = os.environ.get("ADMIN_CHAT_ID", "").strip()
 TICKETS_FILE = "tickets.json"
 
 # Per-user conversation state: chat_id -> {"step": ..., "data": {...}}
 SESSIONS = {}
+FILE_LOCK = threading.Lock()
+THREAD_LOCAL = threading.local()
 
 
-def api_call(method, payload=None, timeout=35):
-    url = f"{API_BASE}/{method}"
-    data = None
-    headers = {}
-    if payload is not None:
-        data = json.dumps(payload).encode("utf-8")
-        headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+def _get_conn():
+    conn = getattr(THREAD_LOCAL, "conn", None)
+    if conn is None:
+        conn = http.client.HTTPSConnection("api.telegram.org", timeout=35)
+        THREAD_LOCAL.conn = conn
+    return conn
+
+
+def api_call(method, payload=None):
+    path = f"/bot{BOT_TOKEN}/{method}"
+    body = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"Content-Type": "application/json", "Connection": "keep-alive"} if body else {"Connection": "keep-alive"}
+    for attempt in range(2):
+        conn = _get_conn()
+        try:
+            conn.request("POST" if body else "GET", path, body=body, headers=headers)
+            resp = conn.getresponse()
+            raw = resp.read().decode("utf-8")
+            data = json.loads(raw)
+            if not data.get("ok") and attempt == 0:
+                print(f"Telegram API {method} warning: {raw}", flush=True)
+            return data
+        except Exception:
+            try:
+                conn.close()
+            except Exception:
+                pass
+            THREAD_LOCAL.conn = None
+            if attempt == 1:
+                raise
 
 
 def send_message(chat_id, text, reply_markup=None, parse_mode="HTML"):
     payload = {
         "chat_id": chat_id,
         "text": text,
-        "parse_mode": parse_mode,
         "disable_web_page_preview": True,
     }
+    if parse_mode:
+        payload["parse_mode"] = parse_mode
     if reply_markup:
         payload["reply_markup"] = reply_markup
     try:
-        return api_call("sendMessage", payload)
+        res = api_call("sendMessage", payload)
+        if not res.get("ok") and parse_mode:
+            payload.pop("parse_mode", None)
+            res = api_call("sendMessage", payload)
+        return res
     except Exception as e:
-        print(f"sendMessage error for {chat_id}: {e}")
+        print(f"sendMessage error for {chat_id}: {e}", flush=True)
 
 
 def send_photo(chat_id, photo_file_id, caption, reply_markup=None, parse_mode="HTML"):
@@ -67,14 +92,19 @@ def send_photo(chat_id, photo_file_id, caption, reply_markup=None, parse_mode="H
         "chat_id": chat_id,
         "photo": photo_file_id,
         "caption": caption,
-        "parse_mode": parse_mode,
     }
+    if parse_mode:
+        payload["parse_mode"] = parse_mode
     if reply_markup:
         payload["reply_markup"] = reply_markup
     try:
-        return api_call("sendPhoto", payload)
+        res = api_call("sendPhoto", payload)
+        if not res.get("ok") and parse_mode:
+            payload.pop("parse_mode", None)
+            res = api_call("sendPhoto", payload)
+        return res
     except Exception as e:
-        print(f"sendPhoto error for {chat_id}: {e}")
+        print(f"sendPhoto error for {chat_id}: {e}", flush=True)
 
 
 def main_menu_keyboard():
@@ -88,17 +118,27 @@ def main_menu_keyboard():
     }
 
 
+def after_utr_keyboard():
+    return {
+        "inline_keyboard": [
+            [{"text": "💬 Write Message / Concern", "callback_data": "msg_after_utr"}],
+            [{"text": "⏭️ Skip & Submit Ticket", "callback_data": "skip_details"}],
+        ]
+    }
+
+
 def save_ticket(ticket):
-    tickets = []
-    if os.path.exists(TICKETS_FILE):
-        try:
-            with open(TICKETS_FILE, "r", encoding="utf-8") as f:
-                tickets = json.load(f)
-        except Exception:
-            tickets = []
-    tickets.append(ticket)
-    with open(TICKETS_FILE, "w", encoding="utf-8") as f:
-        json.dump(tickets, f, indent=2, ensure_ascii=False)
+    with FILE_LOCK:
+        tickets = []
+        if os.path.exists(TICKETS_FILE):
+            try:
+                with open(TICKETS_FILE, "r", encoding="utf-8") as f:
+                    tickets = json.load(f)
+            except Exception:
+                tickets = []
+        tickets.append(ticket)
+        with open(TICKETS_FILE, "w", encoding="utf-8") as f:
+            json.dump(tickets, f, indent=2, ensure_ascii=False)
 
 
 def gen_ticket_id():
@@ -149,7 +189,7 @@ def handle_text(chat_id, user, text):
             start_message_flow(chat_id)
             return
         SESSIONS.pop(chat_id, None)
-        name = user.get("first_name", "Player")
+        name = html.escape(user.get("first_name", "Player"))
         send_message(
             chat_id,
             f"👋 Welcome <b>{name}</b> to <b>BDG Official Support Bot</b>!\n\n"
@@ -167,7 +207,7 @@ def handle_text(chat_id, user, text):
         SESSIONS.pop(chat_id, None)
         send_message(
             chat_id,
-            "❌ Ticket cancelled. Choose an option below:",
+            "❌ Cancelled. Choose an option below:",
             reply_markup=main_menu_keyboard(),
         )
         return
@@ -202,13 +242,12 @@ def handle_text(chat_id, user, text):
         sess["step"] = "details"
         send_message(
             chat_id,
-            "📎 Send a <b>Screenshot</b> or type any extra details (or send <code>skip</code>):",
+            "📎 Would you like to add a <b>message / concern</b> or <b>screenshot</b>?\n\n"
+            "Tap a button below, or send your message / screenshot directly:",
+            reply_markup=after_utr_keyboard(),
         )
-    elif step == "details":
+    elif step in ("details", "concern_message"):
         data["details"] = "" if text.lower() == "skip" else text
-        finalize_ticket(chat_id, user, data)
-    elif step == "concern_message":
-        data["details"] = text
         finalize_ticket(chat_id, user, data)
 
 
@@ -226,9 +265,49 @@ def admin_ticket_keyboard(ticket_id, user_chat_id):
     }
 
 
+def _forward_to_admin(ticket_id, chat_id, user, full_name, data, issue_label, created_at):
+    if not ADMIN_CHAT_ID:
+        return
+    safe_name = html.escape(full_name)
+    user_link = f'<a href="tg://user?id={chat_id}">{safe_name}</a>'
+    uname = f"@{html.escape(user['username'])}" if user.get("username") else "Not set"
+    if data.get("type") == "message":
+        admin_text = (
+            f"💬 <b>New BDG User Message</b>\n\n"
+            f"🎫 <b>Ticket ID:</b> <code>{ticket_id}</code>\n"
+            f"👤 <b>User:</b> {user_link}\n"
+            f"🆔 <b>Telegram User ID:</b> <code>{chat_id}</code>\n"
+            f"📛 <b>Username:</b> {uname}\n"
+            f"📝 <b>Message:</b> {html.escape(data.get('details') or '-')}\n"
+            f"🕒 <b>Time:</b> {created_at}\n\n"
+            f"💡 <i>Reply to this message or tap a button below to respond.</i>"
+        )
+    else:
+        admin_text = (
+            f"📩 <b>New BDG Ticket</b>\n\n"
+            f"🎫 <b>Ticket ID:</b> <code>{ticket_id}</code>\n"
+            f"📌 <b>Issue:</b> {issue_label}\n"
+            f"👤 <b>User:</b> {user_link}\n"
+            f"🆔 <b>Telegram User ID:</b> <code>{chat_id}</code>\n"
+            f"📛 <b>Username:</b> {uname}\n"
+            f"🎮 <b>Game UID:</b> <code>{html.escape(str(data.get('uid')))}</code>\n"
+            f"💰 <b>Amount:</b> ₹{html.escape(str(data.get('amount')))}\n"
+            f"🔢 <b>Reference:</b> <code>{html.escape(str(data.get('reference')))}</code>\n"
+            f"📝 <b>Message / Details:</b> {html.escape(data.get('details') or '-')}\n"
+            f"🕒 <b>Time:</b> {created_at}\n\n"
+            f"💡 <i>Reply to this message or tap a button below to notify the user.</i>"
+        )
+    kb = admin_ticket_keyboard(ticket_id, chat_id)
+    if data.get("photo_file_id"):
+        send_photo(ADMIN_CHAT_ID, data["photo_file_id"], admin_text, reply_markup=kb)
+    else:
+        send_message(ADMIN_CHAT_ID, admin_text, reply_markup=kb)
+
+
 def finalize_ticket(chat_id, user, data):
     ticket_id = gen_ticket_id()
     full_name = f"{user.get('first_name', '')} {user.get('last_name', '')}".strip() or "Player"
+    created_at = time.strftime("%Y-%m-%d %H:%M:%S")
     record = {
         "ticket_id": ticket_id,
         "chat_id": chat_id,
@@ -239,9 +318,8 @@ def finalize_ticket(chat_id, user, data):
         "amount": data.get("amount"),
         "reference": data.get("reference"),
         "details": data.get("details", ""),
-        "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "created_at": created_at,
     }
-    save_ticket(record)
     SESSIONS.pop(chat_id, None)
 
     if data.get("type") == "message":
@@ -256,6 +334,7 @@ def finalize_ticket(chat_id, user, data):
         )
     else:
         issue_label = "Deposit Not Received" if data["type"] == "deposit" else "Withdrawal Not Received"
+        msg_line = f"\n📝 <b>Message:</b> {html.escape(data.get('details'))}" if data.get("details") else ""
         send_message(
             chat_id,
             f"✅ <b>Ticket Submitted Successfully!</b>\n\n"
@@ -263,44 +342,18 @@ def finalize_ticket(chat_id, user, data):
             f"📌 <b>Issue:</b> {issue_label}\n"
             f"🆔 <b>User ID:</b> <code>{html.escape(str(data.get('uid')))}</code>\n"
             f"💰 <b>Amount:</b> ₹{html.escape(str(data.get('amount')))}\n"
-            f"🔢 <b>Reference:</b> <code>{html.escape(str(data.get('reference')))}</code>\n\n"
+            f"🔢 <b>Reference:</b> <code>{html.escape(str(data.get('reference')))}</code>"
+            f"{msg_line}\n\n"
             "⏳ Our team is reviewing your request. Most tickets are solved in <b>3–10 minutes</b>.",
             reply_markup=main_menu_keyboard(),
         )
 
-    if ADMIN_CHAT_ID:
-        safe_name = html.escape(full_name)
-        user_link = f'<a href="tg://user?id={chat_id}">{safe_name}</a>'
-        uname = f" (@{html.escape(user['username'])})" if user.get("username") else " (no @username)"
-        if data.get("type") == "message":
-            admin_text = (
-                f"💬 <b>New BDG User Message</b>\n\n"
-                f"🎫 <b>Ticket ID:</b> <code>{ticket_id}</code>\n"
-                f"👤 <b>User:</b> {user_link}{uname}\n"
-                f"🆔 <b>Chat ID:</b> <code>{chat_id}</code>\n"
-                f"📝 <b>Message:</b> {html.escape(data.get('details') or '-')}\n"
-                f"🕒 <b>Time:</b> {record['created_at']}\n\n"
-                f"💡 <i>Reply to this message or tap a button below to respond to the user.</i>"
-            )
-        else:
-            admin_text = (
-                f"📩 <b>New BDG Ticket</b>\n\n"
-                f"🎫 <b>Ticket ID:</b> <code>{ticket_id}</code>\n"
-                f"📌 <b>Issue:</b> {issue_label}\n"
-                f"👤 <b>User:</b> {user_link}{uname}\n"
-                f"🆔 <b>Chat ID:</b> <code>{chat_id}</code>\n"
-                f"🎮 <b>Game UID:</b> <code>{html.escape(str(data.get('uid')))}</code>\n"
-                f"💰 <b>Amount:</b> ₹{html.escape(str(data.get('amount')))}\n"
-                f"🔢 <b>Reference:</b> <code>{html.escape(str(data.get('reference')))}</code>\n"
-                f"📝 <b>Details:</b> {html.escape(data.get('details') or '-')}\n"
-                f"🕒 <b>Time:</b> {record['created_at']}\n\n"
-                f"💡 <i>Reply to this message or tap a button below to notify the user.</i>"
-            )
-        kb = admin_ticket_keyboard(ticket_id, chat_id)
-        if data.get("photo_file_id"):
-            send_photo(ADMIN_CHAT_ID, data["photo_file_id"], admin_text, reply_markup=kb)
-        else:
-            send_message(ADMIN_CHAT_ID, admin_text, reply_markup=kb)
+    threading.Thread(target=save_ticket, args=(record,), daemon=True).start()
+    threading.Thread(
+        target=_forward_to_admin,
+        args=(ticket_id, chat_id, user, full_name, data, issue_label, created_at),
+        daemon=True,
+    ).start()
 
 
 def handle_admin_reply(msg):
@@ -323,7 +376,7 @@ def handle_admin_reply(msg):
     replied = msg.get("reply_to_message")
     if replied:
         src = replied.get("text") or replied.get("caption") or ""
-        m_cid = re.search(r"Chat ID:\s*(\d+)", src)
+        m_cid = re.search(r"(?:Telegram User ID|Chat ID):\s*(\d+)", src)
         m_tid = re.search(r"Ticket ID:\s*(BDG-[A-Z0-9]+)", src)
         if m_cid:
             target_id = int(m_cid.group(1))
@@ -339,15 +392,21 @@ def handle_admin_reply(msg):
     return False
 
 
-def handle_callback(cb):
-    cb_id = cb["id"]
-    msg = cb.get("message", {})
-    chat_id = msg.get("chat", {}).get("id")
-    data = cb.get("data", "")
+def _answer_cb_async(cb_id):
     try:
         api_call("answerCallbackQuery", {"callback_query_id": cb_id})
     except Exception:
         pass
+
+
+def handle_callback(cb):
+    cb_id = cb["id"]
+    threading.Thread(target=_answer_cb_async, args=(cb_id,), daemon=True).start()
+
+    msg = cb.get("message", {})
+    chat_id = msg.get("chat", {}).get("id")
+    user = cb.get("from", {})
+    data = cb.get("data", "")
 
     if not chat_id:
         return
@@ -357,6 +416,20 @@ def handle_callback(cb):
         start_issue_flow(chat_id, "withdraw")
     elif data == "issue_message":
         start_message_flow(chat_id)
+    elif data == "msg_after_utr":
+        sess = SESSIONS.get(chat_id)
+        if sess and sess.get("step") == "details":
+            send_message(
+                chat_id,
+                "💬 Please write your <b>message / concern</b> clearly in your own words (or send a screenshot):",
+            )
+        else:
+            start_message_flow(chat_id)
+    elif data == "skip_details":
+        sess = SESSIONS.get(chat_id)
+        if sess and sess.get("step") == "details":
+            sess["data"]["details"] = ""
+            finalize_ticket(chat_id, user, sess["data"])
     elif data.startswith(("ack_ok|", "ack_proc|", "ack_rej|")) and str(chat_id) == ADMIN_CHAT_ID:
         action, ticket_id, target_str = data.split("|", 2)
         target_id = int(target_str)
@@ -384,15 +457,15 @@ def handle_callback(cb):
 def main():
     me = api_call("getMe")
     bot_user = me.get("result", {}).get("username", "unknown")
-    print(f"BDG Support Bot running as @{bot_user} ...")
+    print(f"BDG Support Bot running as @{bot_user} ...", flush=True)
     offset = 0
     while True:
         try:
-            res = api_call("getUpdates", {"offset": offset, "timeout": 25}, timeout=35)
+            res = api_call("getUpdates", {"offset": offset, "timeout": 25})
             for upd in res.get("result", []):
                 offset = upd["update_id"] + 1
                 if "callback_query" in upd:
-                    handle_callback(upd["callback_query"])
+                    threading.Thread(target=handle_callback, args=(upd["callback_query"],), daemon=True).start()
                 elif "message" in upd:
                     msg = upd["message"]
                     if handle_admin_reply(msg):
@@ -400,17 +473,14 @@ def main():
                     chat_id = msg["chat"]["id"]
                     user = msg.get("from", {})
                     if "text" in msg:
-                        handle_text(chat_id, user, msg["text"])
+                        threading.Thread(target=handle_text, args=(chat_id, user, msg["text"]), daemon=True).start()
                     elif "photo" in msg and chat_id in SESSIONS and SESSIONS[chat_id]["step"] in ("details", "concern_message"):
                         data = SESSIONS[chat_id]["data"]
                         data["photo_file_id"] = msg["photo"][-1]["file_id"]
                         data["details"] = f"[Photo attached] {msg.get('caption', '')}".strip()
-                        finalize_ticket(chat_id, user, data)
-        except urllib.error.URLError as e:
-            print("Network error, retrying in 3s:", e)
-            time.sleep(3)
+                        threading.Thread(target=finalize_ticket, args=(chat_id, user, data), daemon=True).start()
         except Exception as e:
-            print("Loop error:", e)
+            print("Loop error, retrying in 2s:", e, flush=True)
             time.sleep(2)
 
 
