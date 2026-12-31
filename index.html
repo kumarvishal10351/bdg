@@ -3,8 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BDG · Official Access Hub</title>
+<title>BDG · Official Access Hub &amp; Domain Checker</title>
+<meta name="description" content="Official BDG access hub. Verify official BDG Game &amp; BDG WIN domains, check live WinGo trends, download the app, and reach 24/7 deposit &amp; withdrawal support.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bdgoficial.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bdgoficial.com/">
+<meta property="og:title" content="BDG · Official Access Hub &amp; Domain Checker">
+<meta property="og:description" content="Verify official BDG domains, access BDG Game and BDG WIN, view WinGo trends, and get 24/7 ticket support.">
+<meta property="og:image" content="https://bdgoficial.com/images/bdggame.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BDG · Official Access Hub">
+<meta name="twitter:description" content="Official BDG domain checker, WinGo trends, guides, and 24/7 support.">
 <link rel="icon" href="images/bdggame.png" type="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I verify an official BDG domain?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Check a Domain tool on this page. Paste any link to confirm whether it belongs to the official BDG list before signing in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I get help with a deposit or withdrawal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap the Deposit / Withdrawal Support banner to open @Bdgofficialassitant_bot on Telegram and submit your User ID, Amount, and UTR or Order number."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I check live WinGo trends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open the WinGo Trend tile in the Getting Started section to view live period results and number statistics."
+      }
+    }
+  ]
+}
+</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -44,6 +87,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input{font:inherit}
 :focus-visible{outline:3px solid var(--gold-1);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .wrap{width:100%;max-width:var(--page-max);margin:0 auto;
   padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
@@ -349,6 +393,7 @@ input{font:inherit}
 <body>
 
 <div class="wrap">
+  <h1 class="sr-only">BDG Official Access Hub — Verified Domains, WinGo Trend &amp; Support</h1>
   <div class="shell">
 
   <!-- TOP BAR -->
@@ -520,64 +565,64 @@ const DEFAULT_DOMAINS = [
 ];
 
 const OFFICIAL_DOMAIN_SET = new Set([
-  "bdg3.cc", "bdgwin89.com", "bdggame.com", "bdgwin.com"
+  "bdgoficial.com", "bdg3.cc", "bdgwin89.com", "bdggame.com", "bdgwin.com"
 ]);
 
 const DEFAULT_CONTENT = {
   news: [
     {
-      en: "🏆 Welcome to BDG — voted by Indian players as the Best Gaming Experience & Most Trusted Platform of 2026!",
-      hi: "🏆 BDG में आपका स्वागत है — भारतीय खिलाड़ियों द्वारा 2026 का सर्वश्रेष्ठ गेमिंग अनुभव और सबसे भरोसेमंद प्लेटफ़ॉर्म चुना गया!"
+      en: "🏆 Welcome to BDG — your official access hub for BDG Game & BDG WIN!",
+      hi: "🏆 BDG में आपका स्वागत है — BDG Game और BDG WIN का आधिकारिक प्रवेश केंद्र!"
     },
     {
-      en: "📱 For the best gaming experience, we recommend downloading the official BDG App.",
-      hi: "📱 बेहतरीन गेमिंग अनुभव के लिए, हम आधिकारिक BDG ऐप डाउनलोड करने की सलाह देते हैं।"
+      en: "📱 Get the official BDG App guide for smoother access on Android and iOS.",
+      hi: "📱 Android और iOS पर बेहतर अनुभव के लिए आधिकारिक BDG ऐप गाइड देखें।"
     },
     {
-      en: "🔐 Using BDG on the web? Always verify the domain through our official checker before visiting to ensure you are accessing the official website.",
-      hi: "🔐 वेब पर BDG का उपयोग कर रहे हैं? आधिकारिक वेबसाइट सुनिश्चित करने के लिए विज़िट करने से पहले हमेशा हमारे आधिकारिक चेकर से डोमेन सत्यापित करें।"
+      en: "🔐 Always check any link with our Domain Checker above before signing in.",
+      hi: "🔐 साइन इन करने से पहले हमेशा ऊपर दिए गए डोमेन चेकर से लिंक की जांच करें।"
     }
   ],
   faq: {
     title: { en: "About Us", hi: "हमारे बारे में" },
     intro: {
-      en: "BDG is a premier Indian online gaming platform. We put player experience and interests first, delivering smoother gameplay and competitive rewards through continuously evolving technology, while prioritizing player privacy, fund security, and Responsible Gaming.",
-      hi: "BDG एक प्रमुख भारतीय ऑनलाइन गेमिंग प्लेटफ़ॉर्म है। हम खिलाड़ी के अनुभव और हितों को सबसे पहले रखते हैं, और खिलाड़ी की गोपनीयता, धन की सुरक्षा और ज़िम्मेदार गेमिंग को प्राथमिकता देते हैं।"
+      en: "BDG Official Access Hub helps players verify authentic BDG Game and BDG WIN domains, view live WinGo trend tools, read step-by-step guides, and reach 24/7 Telegram ticket support while encouraging responsible 18+ play.",
+      hi: "BDG आधिकारिक प्रवेश केंद्र खिलाड़ियों को असली BDG Game और BDG WIN डोमेन सत्यापित करने, लाइव WinGo ट्रेंड देखने, गाइड पढ़ने और 24/7 टेलीग्राम टिकट सहायता पाने में मदद करता है।"
     },
     items: [
       {
-        q: { en: "🎯 Why choose us?", hi: "🎯 हमें क्यों चुनें?" },
+        q: { en: "🎯 What is BDG Access Hub?", hi: "🎯 BDG एक्सेस हब क्या है?" },
         a: {
-          en: "Backed by a strong and trusted reputation, we have operated continuously since 2019. We provide military-grade protection for customer funds and private information, while our industry-leading win-win partnership program has helped create countless success stories.",
-          hi: "एक मजबूत और भरोसेमंद प्रतिष्ठा के साथ, हम 2019 से लगातार काम कर रहे हैं। हम ग्राहकों के धन और निजी जानकारी के लिए मिलिट्री-ग्रेड सुरक्षा प्रदान करते हैं।"
+          en: "This page is the central directory for BDG Game and BDG WIN. It provides verified official links, a live domain checker, player and agent guides, and direct ticket support.",
+          hi: "यह पेज BDG Game और BDG WIN का मुख्य केंद्र है। यहां सत्यापित आधिकारिक लिंक, लाइव डोमेन चेकर, गाइड और सीधा टिकट सपोर्ट मिलता है।"
         }
       },
       {
-        q: { en: "🔐 Bank-Level Data Protection", hi: "🔐 बैंक-स्तरीय डेटा सुरक्षा" },
+        q: { en: "🔐 How do I verify an official domain?", hi: "🔐 आधिकारिक डोमेन कैसे जांचें?" },
         a: {
-          en: "Your privacy and fund security are our top priorities. We use military-grade encryption and international security standards to protect your personal and financial information, backed by 24/7 security monitoring.",
-          hi: "आपकी गोपनीयता और धन की सुरक्षा हमारी सर्वोच्च प्राथमिकता है। हम 24/7 सुरक्षा निगरानी के साथ मिलिट्री-ग्रेड एन्क्रिप्शन और अंतरराष्ट्रीय सुरक्षा मानकों का उपयोग करते हैं।"
+          en: "Paste any domain or URL into the Check a Domain box above and tap Verify. Only sign in on domains confirmed as official.",
+          hi: "ऊपर दिए गए डोमेन चेकर बॉक्स में कोई भी लिंक डालें और सत्यापित करें पर टैप करें। केवल आधिकारिक डोमेन पर ही लॉगिन करें।"
         }
       },
       {
-        q: { en: "🛡️ Security & Reliability You Can Trust", hi: "🛡️ भरोसेमंद सुरक्षा और विश्वसनीयता" },
+        q: { en: "🎫 How do I report a deposit or withdrawal issue?", hi: "🎫 डिपॉजिट या निकासी की समस्या कैसे दर्ज करें?" },
         a: {
-          en: "With advanced security infrastructure and a proven track record, BDG guarantees a gaming experience that is both enjoyable and completely secure. Our platform serves millions of satisfied users across Asia with a 99.9% uptime guarantee.",
-          hi: "उन्नत सुरक्षा बुनियादी ढांचे और सिद्ध ट्रैक रिकॉर्ड के साथ, BDG 99.9% अपटाइम गारंटी के साथ पूरी तरह सुरक्षित गेमिंग अनुभव की गारंटी देता है।"
+          en: "Tap the Deposit / Withdrawal Support banner on this page to open @Bdgofficialassitant_bot on Telegram and submit your User ID, Amount, and UTR or Order number.",
+          hi: "इस पेज पर डिपॉजिट / निकासी सहायता बैनर पर टैप करके टेलीग्राम पर @Bdgofficialassitant_bot खोलें और अपनी UID, राशि और UTR/ऑर्डर नंबर भेजें।"
         }
       },
       {
-        q: { en: "💰 Leading Commission Rates Up to 2%", hi: "💰 2% तक अग्रणी कमीशन दरें" },
+        q: { en: "📊 How can I view live WinGo trends?", hi: "📊 लाइव WinGo ट्रेंड कैसे देखें?" },
         a: {
-          en: "Join thousands of successful partners who have made BDG their platform of choice. Enjoy exclusive benefits, expert support, and the highest commission rates in the industry.",
-          hi: "हजारों सफल भागीदारों से जुड़ें जिन्होंने BDG को अपना पसंदीदा प्लेटफ़ॉर्म बनाया है। उद्योग में उच्चतम कमीशन दरों और विशेषज्ञ सहायता का आनंद लें।"
+          en: "Tap the WinGo Trend tile under Getting Started to open the live chart and recent period statistics directly on this page.",
+          hi: "शुरुआत करें सेक्शन में WinGo ट्रेंड पर टैप करें और इसी पेज पर लाइव चार्ट और हाल के परिणाम देखें।"
         }
       },
       {
-        q: { en: "🌟 Award-Winning Customer Support", hi: "🌟 पुरस्कार विजेता ग्राहक सहायता" },
+        q: { en: "🌟 How do I contact support?", hi: "🌟 सहायता से संपर्क कैसे करें?" },
         a: {
-          en: "Our multilingual support team is available 24/7. With an average response time of under 30 seconds and a 98% satisfaction rate, we guarantee your questions are answered quickly and professionally.",
-          hi: "हमारी बहुभाषी सहायता टीम 24/7 उपलब्ध है। 30 सेकंड से कम के औसत प्रतिक्रिया समय और 98% संतुष्टि दर के साथ, हम त्वरित और पेशेवर उत्तर की गारंटी देते हैं।"
+          en: "Use the Support button on the right edge of your screen or open @Bdgofficialassitant_bot on Telegram anytime for 24/7 ticket assistance.",
+          hi: "स्क्रीन के दाईं ओर सहायता बटन दबाएं या 24/7 टिकट सहायता के लिए टेलीग्राम पर @Bdgofficialassitant_bot खोलें।"
         }
       }
     ]
@@ -586,7 +631,7 @@ const DEFAULT_CONTENT = {
     facebook: "https://facebook.com/",
     instagram: "https://instagram.com/",
     whatsapp: "https://wa.me/",
-    telegram: "https://t.me/"
+    telegram: "https://t.me/Bdgofficialassitant_bot"
   },
   support: "https://t.me/Bdgofficialassitant_bot"
 };
@@ -602,7 +647,7 @@ const CHANNELS = [
   { icon:"facebook",  name:"Facebook",  url:"https://facebook.com/",  color:"var(--fb)" },
   { icon:"instagram", name:"Instagram", url:"https://instagram.com/", color:"linear-gradient(135deg,#F9CE34,#EE2A7B,#6228D7)" },
   { icon:"whatsapp",  name:"WhatsApp",  url:"https://wa.me/",         color:"var(--wa)" },
-  { icon:"telegram",  name:"Telegram",  url:"https://t.me/",          color:"var(--tg)" },
+  { icon:"telegram",  name:"Telegram",  url:"https://t.me/Bdgofficialassitant_bot", color:"var(--tg)" },
 ];
 
 const SUPPORT_URL = "https://t.me/Bdgofficialassitant_bot";
@@ -788,7 +833,7 @@ function renderGroup(){
     const sq = `<div class="glogo-sq ripple">${inner}</div>`;
     const body = `${sq}<span class="glogo-name">${g.name}</span>`;
     return g.url && g.url!=="#"
-      ? `<a class="glogo" href="${g.url}" target="_blank" rel="noopener">${body}</a>`
+      ? `<a class="glogo" href="${g.url}" target="_blank" rel="noopener nofollow">${body}</a>`
       : `<div class="glogo">${body}</div>`;
   }).join("");
 }
@@ -872,7 +917,7 @@ function renderLines(){
       </div>
       <div class="line-actions">
         <button class="icobtn" data-copy="${d.url}" aria-label="Copy">${svg(ICONS.copy)}</button>
-        <a class="gobtn ripple" href="${d.url}" target="_blank" rel="noopener">${svg(ICONS.arrow,2.4)}</a>
+        <a class="gobtn ripple" href="${d.url}" target="_blank" rel="noopener nofollow">${svg(ICONS.arrow,2.4)}</a>
       </div>
     </div>`).join("");
 }
